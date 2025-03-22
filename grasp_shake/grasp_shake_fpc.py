@@ -1,7 +1,3 @@
-
-# IMPORTANT: Requires open SSH Tunnel ssh -L 5555:localhost:5555 user@hal-9000.lis.tu-berlin.de
-
-import time
 import yaml
 import zmq
 import pickle
@@ -36,7 +32,19 @@ class ShapnetObjects:
     LAMP = 12
     def __init__(self, path_to_shapenet:str):
         self.path = path_to_shapenet
-        
+
+    @classmethod
+    def items(cls):
+        return ((k, v) for k, v in cls.__dict__.items() if not k.startswith("__") and k.isupper())
+
+    @classmethod
+    def keys(cls):
+        return (k for k, _ in cls.items())
+
+    @classmethod
+    def values(cls):
+        return (v for _, v in cls.items())
+    
     def scale_mesh_points(self, vertices, scale_factor):
         """
         Scale the mesh points (vertices) by the specified scale factor.
@@ -432,7 +440,17 @@ def dynamic_import(model_name, module_name, experiment_dir):
             raise ImportError(f"Model class '{model_name}' not found in module '{module_name}'")
     else:
         raise FileNotFoundError(f"Model file '{model_file_path}' not found.")
+    
+def displayPcl(pcl: np.ndarray) -> None:
+   
+    C.addFrame('pcl') \
+        .setPosition([0,0,1]) \
+        .setPointCloud(pcl, [255,0,0])
+    # C.view(True, 'displayPcl method')
 
+
+    
+    C.view(True, 'CGN grasp')
 if __name__ == "__main__":
     if torch.cuda.is_available():
         print("CUDA is available! 🎉")
@@ -449,111 +467,117 @@ if __name__ == "__main__":
    
     CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"experiment.yaml"))
     MODEL = CONFIG['MODEL']['name']
-
+    MODEL_SPEC = CONFIG['MODEL']['spec']
+    MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
     if MODEL == "ContactGraspNet":
-        model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
+        if MODEL_SPEC == 'ptv2':
+            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+        elif MODEL_SPEC == 'ptv3':
+            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+        else:
+            model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
     elif MODEL == "GSNet":
         model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
     elif MODEL == "OriginalContactGraspNet":
-        model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
+        model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
         NotImplementedError("OriginalContactGraspNet is not implemented")
     
     print(ry.compiled())
     C = ry.Config()
-    C.addFile(ry.raiPath('../rai-robotModels/scenarios/pandaSingleTopFrontCam.g'))
+    C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
+
+    ry.params_add({
+        'physx/angularDamping': 0.1,
+        'physx/defaultFriction': 3.,  #reduce -> slip
+        'physx/defaultRestitution': .7, #quit bouncy
+        'physx/motorKp': 1000.,
+        'physx/motorKd': 100.,
+        'botsim/hyperSpeed': 1.,
+        'botsim/verbose': 0}) #1 to see simulation display (not just sync'ed config); 4 to see physx internal model
+    
     scene_objects = ShapnetObjects(DATA_PATH)
 
+    SG = ry.DataGen.ShapenetGrasps()
+    SG.setOptions()
+    
 
     C.addFrame('marker').setPosition([0.0,0.0,0.0])
 
-    path = scene_objects.get_path_to_object(ShapnetObjects.CHAIR2)
-    chair1 = C.addFrame('chair1', '', f'mesh_decomp: <{path}>') \
-    .setPosition([.0, .3, 0.9]) \
-    .setQuaternion([1, 1, 1, 0]) \
-    .setMass(.3)
+    # path = scene_objects.get_path_to_object(ShapnetObjects.LAMP)
+    # chair1 = C.addFrame('chair1', '', f'mesh_decomp: <{path}>') \
+    # .setPosition([.0, .3, 0.9]) \
+    # .setQuaternion([1, 1, 1, 0]) \
+    # .setMass(.3)
 
     
-    bot = ry.BotOp(C, useRealRobot=False)
-    bot.sync(C, 2)
-    C.view(True)
-    model = model_object()
+    model = model_object(ckpt_dir=MODEL_CKPT)
+    
+    for object in ShapnetObjects.values():
 
-    for i in range(10):
-        rgb, depth, points = bot.getImageDepthPcl('topCamera')
+        SG.loadObject(shape=object, rndPose=False)
+        SG.getConfig().view(True, 'after obj loaded')
+   
+        pcl = SG.getPointCloud()
 
-        pcloud= convert_to_set(points)
+        displayPcl(pcl)
         
-
-        boundary = remove_boundary_points(points)
         
         # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
-        grasps, pcl = model.predict(pcloud)
+        grasps, pcl = model.predict(pcl)
+        #np.savez('grasps.npz', grasps=grasps)
+        #grasps = np.load('grasps.npz', allow_pickle=True)['grasps']
         #o3d_visualize(grasps[0], pcl)
         if len(grasps)==0:
             print("No grasps found")
             continue
         
-        
-
-
         grasp_rotation = grasps[0]['rotation']
-        grasp_translation = grasps[0]['translation']
         grasp_depth = grasps[0]['depth'] if grasps[0]['depth'] is not None else 0.0
-        grasp_width = grasps[0]['width'] if grasps[0]['width'] is not None else 0.0
-        print(grasp_rotation,grasp_translation, grasp_depth)
+        grasp_translation = grasps[0]['translation'] #grasp_depth
 
-        cam = C.addFrame('topCamera').setShape(ry.ST.marker, [.1])
-        # if client_input['model_id'] == TF_CONTACT_GRASPNET:
-        #     output = tf_cgn.inference(client_input['point_cloud'], boundary_pts=client_input['boundary_pts'])
-        grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-        
-        
         if MODEL == "ContactGraspNet":
             quat_trafo = getQuaternionFromRotation(0,180,0)
         elif MODEL == "GSNet":
             quat_trafo = getQuaternionFromRotation(90,-90,0)
         elif MODEL == "OriginalContactGraspNet":
-            quat_trafo = getQuaternionFromRotation(0,0,180)    
-    
-        way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
-        way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp_depth-0.01])
-
-        path = getKomoPath(C, np.array([f'{way1=}'.split('=')[0], f'{way2=}'.split('=')[0]])) #TOdo fix quirky string
-        print(path.shape)
-
-        back_path = np.concatenate([path[0], C.getJointState()]) .reshape([2, C.getJointDimension()])
-        print(back_path)
-
-
+            quat_trafo = getQuaternionFromRotation(0,0,180)
         
-        C.view()
-
-        bot.home(C)
-
-        # open gripper
-        bot.gripperMove(ry.ArgWord._left, +1., .5)
-        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
-
-        # send a spline for execution, and wait til it's done
-        bot.move(path, [2.])
-        bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
-
-        # close gripper
-        bot.gripperMove(ry.ArgWord._left,grasp_width, .5)
-        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
-
-        # send a spline for execution, and wait til it's done
-        bot.move(back_path, [0.8]) #very fast upward motion!
-        bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
-
-        # open gripper
-        bot.gripperMove(ry.ArgWord._left, +1., .5)
-        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
         
-        # wait for keypress
-        bot.sync(C, 2)
-    bot.wait(C, forKeyPressed=True, forTimeToEnd=False)
+        C.addFrame('pcl') \
+        .setPosition([0,0,1]) \
+        .setPointCloud(pcl, [255,0,0])
+        
+        # if client_input['model_id'] == TF_CONTACT_GRASPNET:
+        #     output = tf_cgn.inference(client_input['point_cloud'], boundary_pts=client_input['boundary_pts'])
+        grasp_goal = C.addFrame('grasp','pcl' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
+        # C.view(True, 'CGN grasp')
+        
 
+        # C.addFrame('grasp') \
+        # .setShape(ry.ST.marker, [.3]) \
+        # .setPosition(pose[0:3]) \
+        # .setQuaternion(pose[3:7])
 
-    # print all params used, esp PhysX related:
-    ry.params_print()
+        # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
+        offset_rotation = getQuaternionFromRotation(-90,0,0)
+        gripper_quat= QuaternionProduct(grasp_goal.getQuaternion(),offset_rotation)
+        C.getFrame('gripper_base') \
+        .setPosition(grasp_goal.getPosition()) \
+        .setQuaternion(gripper_quat)
+
+        pose = np.concatenate([grasp_goal.getPosition(), gripper_quat])
+        C.view(True, 'CGN grasp')
+        
+        SG.getConfig().view(True, 'after gripper pose set')
+        f = SG.getConfig().getFrame('gripper_base')
+        offset_pos = grasp_goal.getPosition() 
+        #offset_pos[2] += 0.06
+        f.setPosition(offset_pos).setQuaternion(gripper_quat)
+        print('gripper pose:', f.getPosition())
+        print('gripper pose:', C.getFrame('gripper_base').getPosition())
+
+        SG.getConfig().view(True, 'after gripper pose fixed by Sayantan')
+
+        scores = SG.evaluateGrasp()
+        print(f'valid: {min(scores)>0.}\n  scores: {scores}\n')
+        SG.getConfig().view(True, 'after evaluation')

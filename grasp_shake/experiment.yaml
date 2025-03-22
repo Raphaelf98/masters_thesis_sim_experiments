@@ -1,9 +1,11 @@
 MODEL:
   name: "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  spec: "ptv2"
   config:
-  checkpoint:
+  ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-196-196-bs6-lr
   log:
 EXPERIMENT:
   name: grasp_shake
-  objects: 
-    - name: cube
+  
+
+  

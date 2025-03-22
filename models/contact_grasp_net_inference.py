@@ -24,25 +24,34 @@ from contact_grasp_net.contact_graspnet_predictor import GraspPredictor
 
 
 class ContactGraspNetInference:
-    def __init__(self):
-        parser = argparse.ArgumentParser()
-        parser.add_argument('--ckpt_dir', default='checkpoints/test_model', help='Log dir')
-        parser.add_argument('--np_path', default='/test_data/7.npy', help='Input data: npz/npy file with keys either "depth" & camera matrix "K" or just point cloud "pc" in meters. Optionally, a 2D "segmap"')
-        parser.add_argument('--K', default=None, help='Flat Camera Matrix, pass as "[fx, 0, cx, 0, fy, cy, 0, 0 ,1]"')
-        parser.add_argument('--z_range', default=[0.1,0.2], help='Z value threshold to crop the input point cloud') #inactive
-        parser.add_argument('--local_regions', action='store_true', default=True, help='Crop 3D local regions around given segments.')
-        parser.add_argument('--filter_grasps', action='store_true', default=True,  help='Filter grasp contacts according to segmap.')
-        parser.add_argument('--skip_border_objects', action='store_true', default=True,  help='When extracting local_regions, ignore segments at depth map boundary.')
-        parser.add_argument('--forward_passes', type=int, default=1,  help='Run multiple parallel forward passes to mesh_utils more potential contact points.')
-        parser.add_argument('--arg_configs', nargs="*", type=str, default=[], help='overwrite config parameters')
+    def __init__(
+        self,
+        name: str = None,
+        ckpt_dir: str = 'checkpoints/ptv2-adam-sa',
+        np_path: str = '/test_data/7.npy',
+        K: list[float]  = None,
+        z_range: list[float] = [0.1, 0.2],  # inactive
+        local_regions: bool = True,
+        filter_grasps: bool = True,
+        skip_border_objects: bool = True,
+        forward_passes: int = 1,
+        single_obj: bool = False,
+    ):
+        self.name = name
+        self.ckpt_dir = ckpt_dir
+        self.np_path = np_path
+        self.K = K
+        self.z_range = z_range
+        self.local_regions = local_regions
+        self.filter_grasps = filter_grasps
+        self.skip_border_objects = skip_border_objects
+        self.forward_passes = forward_passes
+        self.single_obj = single_obj
     
-        parser.add_argument('--single_obj', action='store_true', default=False,  help='Grasps only for a single object.')
     
-        FLAGS = parser.parse_args()
-    
-        MODEL_DIR =os.path.join(CONTACT_DIR,  str(FLAGS.ckpt_dir))
+        MODEL_DIR =os.path.join(CONTACT_DIR,  str(self.ckpt_dir))
         #$\FLAGS.np_path = BASE_DIR + FLAGS.np_path
-        global_config = config_parser.load_config_inference(MODEL_DIR, batch_size=FLAGS.forward_passes,arg_configs=FLAGS.arg_configs, save=True)
+        global_config = config_parser.load_config_inference(MODEL_DIR, batch_size=self.forward_passes, save=True)
 
         print(global_config)
         self.grasp_estimator = self.cgn_create_model(global_config=global_config,
@@ -64,7 +73,6 @@ class ContactGraspNetInference:
             print('No model checkpoint found')
             raise
 
-        # os.makedirs('results', exist_ok=True)
 
         return grasp_estimator
     def predict(self,
