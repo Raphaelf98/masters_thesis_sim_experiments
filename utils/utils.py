@@ -301,15 +301,12 @@ def dynamic_import(model_name, module_name, experiment_dir):
             raise ImportError(f"Model class '{model_name}' not found in module '{module_name}'")
     else:
         raise FileNotFoundError(f"Model file '{model_file_path}' not found.")
-CONTACT_GRASPNET = 0
-GSNET = 1
-TF_CONTACT_GRASPNET = 2
-   
+
 def get_model_quat_offset(model):
-    if TF_CONTACT_GRASPNET == model:
+    if model == "ContactGraspNet":
         quat_trafo = getQuaternionFromRotation(0,180,0)
-    elif GSNET == model:
+    elif model == "GSNet":
         quat_trafo = getQuaternionFromRotation(90,-90,0)
-    elif CONTACT_GRASPNET == model:
+    elif model == "OriginalContactGraspNet":
         quat_trafo = getQuaternionFromRotation(0,0,180)
     return quat_trafo

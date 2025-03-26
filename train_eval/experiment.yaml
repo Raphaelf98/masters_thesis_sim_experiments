@@ -1,0 +1,16 @@
+MODEL:
+  name: "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  spec: "ptv2"
+  config:
+  ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
+  log:
+EXPERIMENT:
+  name: grasp_shake
+VISUALIZATION:
+  visualize_candidates_o3d: True
+  visualize_best_o3d: False
+  visualize_view: True
+  
+  
+
+  

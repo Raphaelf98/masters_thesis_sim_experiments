@@ -97,11 +97,22 @@ class ContactGraspNetInference:
     
 
         # Reorder predicted grasps based on scores
+        # Check if we need to reorder (skip if there's only one grasp)
+        
         for key in pred_grasps_cam.keys():
+            if len(pred_grasps_cam[key]) <= 1:
+                if len(pred_grasps_cam[key]) == 1:
+                    gripper_openings[key] = [gripper_openings[key]] 
+                    continue
+                continue
+            
             sorted_indices = np.argsort(scores[key])[::-1]
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
             gripper_openings[key] = gripper_openings[key][sorted_indices]
+        # contact_pts[key] = contact_pts[key][sorted_indices]
+        
+            
             # contact_pts[key] = contact_pts[key][sorted_indices]
         if visualize:
             self.visualize_grasps(pcl,pred_grasps_cam,scores)
