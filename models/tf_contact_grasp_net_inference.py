@@ -30,19 +30,12 @@ from contact_graspnet.contact_grasp_estimator import GraspEstimator
 from contact_graspnet.visualization_utils import visualize_grasps, show_image
 
 class TFContactGraspNetInference:
-    def __init__(self):
-        parser = argparse.ArgumentParser()
-        parser.add_argument('--ckpt_dir', default='/home/raphael/thesis/contact_graspnet/checkpoints/scene_test_2048_bs3_hor_sigma_001', help='Log dir [default: checkpoints/scene_test_2048_bs3_hor_sigma_001]')
-        # parser.add_argument('--ckpt_dir', default='/home/raphael/thesis/contact_graspnet/checkpoints/custom_trained', help='Log dir [default: checkpoints/scene_test_2048_bs3_hor_sigma_001]')
-
-        parser.add_argument('--forward_passes', type=int, default=1,  help='Run multiple parallel forward passes to mesh_utils more potential contact points.')
-        parser.add_argument('--arg_configs', nargs="*", type=str, default=[], help='overwrite config parameters')
-        FLAGS = parser.parse_args()
-
-        self.global_config = config_utils.load_config(FLAGS.ckpt_dir, batch_size=FLAGS.forward_passes, arg_configs=FLAGS.arg_configs)
-        self.checkpoint_dir = FLAGS.ckpt_dir
-        print(str(self.global_config))
-        print('pid: %s'%(str(os.getpid())))
+    def __init__(self,  ckpt_dir: str ):
+        
+        self.checkpoint_dir = ckpt_dir
+        self.global_config = config_utils.load_config(self.checkpoint_dir, batch_size=1)
+        
+        
          # Build the model
         self.grasp_estimator = GraspEstimator(self.global_config)
         self.grasp_estimator.build_network()

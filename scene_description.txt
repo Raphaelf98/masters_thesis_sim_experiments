@@ -1,0 +1,57 @@
+Object used for testing
+difficult:
+0 shelf
+1 lamp stading
+2 mesh basket
+4 pentagonal vase 
+21 star 
+27 pencil
+32 plate
+73 Ubar 
+104 torus
+137 microscope
+173 swing chair
+236 pig
+346 complicated globe
+432 dog
+488 ape 
+491 madonna
+500 google
+503 table complicated
+615 chair complicated
+663 pan
+730 wobly vase 
+760 cheese
+769 plant
+781 plant
+medium:
+7 cylinder
+13 laundry detergant
+19 vase round
+28 lamp small
+46 bowl
+63 bottle
+84 bottle 2
+100 battery
+108 pill
+114 banana
+589 champagne flute
+675 tetra pack
+717 laundry detergant
+784 book
+easy:
+15 speaker(box)
+25 box 
+30 other box
+42 cylinder
+58 other box
+66 box
+76 cube
+79 can
+81 book
+91 sphere
+92 rubics cube
+130 cuboid
+179 mug 
+441 cuboid
+680 mug 

@@ -10,7 +10,7 @@ import os
 import importlib.util
 import sys
 import robotic as ry
-
+import trimesh
 def scale_mesh_points( vertices, scale_factor):
         """
         Scale the mesh points (vertices) by the specified scale factor.
@@ -253,7 +253,19 @@ def QuaternionProduct(q1, q2):
 
     return np.array([w, x, y, z])
 
+def rotate_mesh(mesh: trimesh.Trimesh, alpha: float, beta: float, gamma: float):
+    # Get rotation matrix from Euler angles
+    r = R.from_euler('zyx', [alpha, beta, gamma], degrees=True)
+    rotation_matrix = r.as_matrix()
 
+    # Construct 4x4 transformation matrix
+    transform = np.eye(4)
+    transform[:3, :3] = rotation_matrix
+
+    # Apply rotation
+    mesh_rotated = mesh.copy()
+    mesh_rotated.apply_transform(transform)
+    return mesh_rotated
 
 
 # Function to read mesh data from HDF5 and set it in a Framprint(request_card_processing(pcloud))e object

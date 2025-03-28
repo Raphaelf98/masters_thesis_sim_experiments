@@ -9,22 +9,38 @@ from collections import defaultdict
 from utils import *
 import trimesh as tri
 import rtree
+import shutil
+from utils.utils import getQuaternionFromRotation, rotate_mesh
+
 class ShapenetSceneBuilder:
-    def __init__(self, path_to_shapenet: str, object_workspace_ratio=0.1,  seed: int = 200):
+    def __init__(self, path_to_shapenet: str, shapenet_config: dict, seed: int = 22):
+        self.object_workspace_ratio = shapenet_config['OBJECTS']['object_workspace_ratio']
+        self.set_true_mass =shapenet_config['OBJECTS']['load_true_mass']
+        self.scale_mass = shapenet_config['OBJECTS']['scale_mass']
+        self.default_mass = shapenet_config['OBJECTS']['default_mass']
+        self.centering = shapenet_config['SETTINGS']['position_centering']
+        self.center_radius = shapenet_config['SETTINGS']['centering_radius']
+        self.rng = np.random.default_rng(seed)
         self.path = path_to_shapenet
+        #workspace related stuff
         self.workspace_origin = []
         self.workspace_dims = []
-        self.rng = np.random.default_rng(seed)
+        self.trapezoidal_workspace = False
+
         self.placed_aabbs = []
         self.placed_meshes = []
         self.placed_positions = []
+        self.rotations = []
+        self.masses=[]
         self.object_idcs=[]
         self.object_colors = []
         self.vertex_colors = []
         self.o3d_meshes = []
         self.camera_center = []
-        self.trapezoidal_workspace = False
-        self.object_workspace_ratio =object_workspace_ratio
+        self.updated_h5s = []
+        self.files = []
+        
+        
     def set_workspace_rectangular(self, workspace_origin: list[float]=None, workspace_dims: list[float]=None):
         self.workspace_origin = workspace_origin
         self.workspace_dims = workspace_dims
@@ -41,6 +57,19 @@ class ShapenetSceneBuilder:
         self.workspace_origin=[x_mean,y_mean , self.workspace_z ]
         
         return self.workspace_origin
+    def print_h5_keys(self, h5_path: str):
+        """
+        Recursively prints all keys (groups and datasets) in an HDF5 file.
+
+        Parameters:
+        - h5_path (str): Path to the HDF5 file.
+        """
+        def recursive_print(name, obj):
+            print(name)
+
+        with h5py.File(h5_path, 'r') as f:
+            print(f"Keys in '{h5_path}':")
+            f.visititems(recursive_print)
     def set_workspace_body(self, corners: np.ndarray, camera_center: np.ndarray):
         """
         Define a 3D workspace body using four corners and a camera center.
@@ -80,7 +109,16 @@ class ShapenetSceneBuilder:
         self.placed_aabbs = []
         self.placed_meshes = []
         self.placed_positions = []
+        self.rotations = []
+        self.masses=[]
         self.object_idcs=[]
+        self.object_colors = []
+        self.vertex_colors = []
+        self.o3d_meshes = []
+       
+        self.updated_h5s = []
+        self.files = []
+
     def sample_surface_position(self, size: np.ndarray) -> np.ndarray:
         x_min = self.workspace_origin[0]
         y_min = self.workspace_origin[1]
@@ -98,66 +136,235 @@ class ShapenetSceneBuilder:
                 return True
         return False
     
+    # def sample_surface_position_from_corners(self, size: np.ndarray, centering=False) -> np.ndarray:
+    #     """
+    #     Sample a position within a non-rectangular workspace defined by four corner points.
+        
+    #     Parameters
+    #     ----------
+    #     size : np.ndarray
+    #         Size of the object to place [x, y, z]
+    #     corners : np.ndarray
+    #         Four corner points of the workspace, shape (4, 3)
+    #         Expected order: [top_left, top_right, bottom_left, bottom_right]
+            
+    #     Returns
+    #     -------
+    #     np.ndarray
+    #         Sampled position [x, y, z]
+    #     """
+    #     top_left = self.corners[0]
+    #     top_right = self.corners[1]
+    #     bottom_left = self.corners[2]
+    #     bottom_right = self.corners[3]
+
+    #     # Sample two random values between 0 and 1
+    #     u = self.rng.uniform(0.0, 1.0)
+    #     v = self.rng.uniform(0.0, 1.0)
+        
+    #     # Adjust for object size to ensure it stays within bounds
+    #     # Create margins based on object size
+    #     margin_u = size[0] / (np.linalg.norm(top_right - top_left) + 1e-6)
+    #     margin_v = size[1] / (np.linalg.norm(bottom_left - top_left) + 1e-6)
+        
+    #     # Adjust sampling range to account for object size
+    #     u = margin_u + u * (1 - 2 * margin_u)
+    #     v = margin_v + v * (1 - 2 * margin_v)
+        
+    #     # Bilinear interpolation to get position within quadrilateral
+    #     position = (1 - u) * (1 - v) * top_left + \
+    #                u * (1 - v) * top_right + \
+    #                (1 - u) * v * bottom_left + \
+    #                u * v * bottom_right
+        
+    #     # Set z value using workspace origin
+    #     position[2] = self.workspace_z + (size[2] / 2) 
+        
+    #     return position
     def sample_surface_position_from_corners(self, size: np.ndarray) -> np.ndarray:
         """
         Sample a position within a non-rectangular workspace defined by four corner points.
-        
+
         Parameters
         ----------
         size : np.ndarray
             Size of the object to place [x, y, z]
-        corners : np.ndarray
-            Four corner points of the workspace, shape (4, 3)
-            Expected order: [top_left, top_right, bottom_left, bottom_right]
-            
+        centering : bool
+            If True, sample around the center of the workspace instead of the whole area
+        center_radius : float
+            Radius around the center to constrain sampling when centering=True
+
         Returns
         -------
         np.ndarray
             Sampled position [x, y, z]
         """
+        if self.centering:
+            # Sample in a disk around the workspace center
+            center = np.array(self.workspace_origin)
+            angle = self.rng.uniform(0, 2 * np.pi)
+            radius = self.rng.uniform(0, self.center_radius)
+
+            dx = radius * np.cos(angle)
+            dy = radius * np.sin(angle)
+            dz = size[2] / 2
+
+            position = center + np.array([dx, dy, dz])
+            return position
+
+        # Sample uniformly across full trapezoidal surface
         top_left = self.corners[0]
         top_right = self.corners[1]
         bottom_left = self.corners[2]
         bottom_right = self.corners[3]
 
-        # Sample two random values between 0 and 1
         u = self.rng.uniform(0.0, 1.0)
         v = self.rng.uniform(0.0, 1.0)
-        
-        # Adjust for object size to ensure it stays within bounds
-        # Create margins based on object size
+
         margin_u = size[0] / (np.linalg.norm(top_right - top_left) + 1e-6)
         margin_v = size[1] / (np.linalg.norm(bottom_left - top_left) + 1e-6)
-        
-        # Adjust sampling range to account for object size
+
         u = margin_u + u * (1 - 2 * margin_u)
         v = margin_v + v * (1 - 2 * margin_v)
-        
-        # Bilinear interpolation to get position within quadrilateral
+
         position = (1 - u) * (1 - v) * top_left + \
-                   u * (1 - v) * top_right + \
-                   (1 - u) * v * bottom_left + \
-                   u * v * bottom_right
-        
-        # Set z value using workspace origin
-        position[2] = self.workspace_z + (size[2] / 2) 
-        
+                u * (1 - v) * top_right + \
+                (1 - u) * v * bottom_left + \
+                u * v * bottom_right
+
+        # position[2] = self.workspace_z + (size[2] / 2)
+
         return position
+    def update_h5_with_trimesh(self, mesh_decomp: trimesh.Trimesh, mesh: trimesh.Trimesh, source_h5_path: str, target_dir: str):
+        """
+        Copies an existing HDF5 file and updates 'mesh_decomp/vertices' and 'mesh_decomp/faces'
+        datasets with data from a given trimesh.Trimesh object.
+
+        Parameters:
+        - mesh: trimesh.Trimesh object with .vertices and .faces
+        - source_h5_path: path to the existing HDF5 file
+        - target_dir: directory where the copy of the file should be saved
+
+        Returns:
+        - target_h5_path: path to the new HDF5 file
+        """
+        assert isinstance(mesh, trimesh.Trimesh), "mesh must be a trimesh.Trimesh object"
+        assert isinstance(mesh_decomp, trimesh.Trimesh), "mesh must be a trimesh.Trimesh object"
+        assert os.path.exists(source_h5_path), f"File not found: {source_h5_path}"
+        assert os.path.isdir(target_dir), f"Target directory does not exist: {target_dir}"
+
+        filename = os.path.basename(source_h5_path)
+        target_h5_path = os.path.join(target_dir, filename)
+
+        # Copy the file
+        shutil.copy2(source_h5_path, target_h5_path)
+
+        # Update the datasets
+        with h5py.File(target_h5_path, 'a') as f:
+            if 'decomp/vertices' in f:
+                del f['decomp/vertices']
+            if 'decomp/faces' in f:
+                del f['decomp/faces']
+            if 'mesh/vertices' in f:
+                del f['mesh/vertices']
+            if 'mesh/faces' in f:
+                del f['mesh/faces']
+           
+            f.create_dataset('decomp/vertices', data=mesh_decomp.vertices, compression='gzip')
+            f.create_dataset('decomp/faces', data=mesh_decomp.faces, compression='gzip')
+            f.create_dataset('mesh/vertices', data=mesh.vertices, compression='gzip')
+            f.create_dataset('mesh/faces', data=mesh.faces, compression='gzip')
+        return target_h5_path
+    def preview_meshes_one_by_one(self, max_objects=800):
+    
+
+        idx = [0]  # mutable index for callback
+        mesh = self.get_mesh_from_file(idx[0])
+        if mesh is None:
+            print(f"Could not load mesh at index {idx[0]}")
+            return
+
+        vis = o3d.visualization.VisualizerWithKeyCallback()
+        vis.create_window(window_name="Mesh Preview", width=800, height=600)
+
+        current_mesh = o3d.geometry.TriangleMesh()
+        current_mesh.vertices = o3d.utility.Vector3dVector(mesh.vertices)
+        current_mesh.triangles = o3d.utility.Vector3iVector(mesh.faces)
+        current_mesh.compute_vertex_normals()
+        vis.add_geometry(current_mesh)
+
+        def next_mesh(vis):
+            idx[0] += 1
+            if idx[0] >= max_objects:
+                print("Reached the end of mesh list.")
+                vis.destroy_window()
+                return False
+
+            try:
+                mesh = self.get_mesh_from_file(idx[0])
+                current_mesh.vertices = o3d.utility.Vector3dVector(mesh.vertices)
+                current_mesh.triangles = o3d.utility.Vector3iVector(mesh.faces)
+                current_mesh.compute_vertex_normals()
+                current_mesh.paint_uniform_color([0.6, 0.6, 0.6])
+                vis.update_geometry(current_mesh)
+                vis.poll_events()
+                vis.update_renderer()
+                print(f"Loaded mesh index: {idx[0]}")
+            except Exception as e:
+                print(f"Failed to load mesh {idx[0]}: {e}")
+            return False
+
+        # Register spacebar (key code 32) to load the next mesh
+        vis.register_key_callback(32, next_mesh)
+
+        print("Press SPACEBAR to load the next mesh.")
+        vis.run()
+        vis.destroy_window()
+    def preview_mesh_at_index(self, index: int):
+        """
+        Preview a single mesh at a specific index using Open3D.
+
+        Parameters:
+        - index (int): Index of the mesh to load and display.
+        """
+        try:
+            mesh = self.get_mesh_from_file(index)
+            if mesh is None:
+                print(f"Mesh at index {index} could not be loaded.")
+                return
+
+            # Convert to Open3D TriangleMesh
+            o3d_mesh = o3d.geometry.TriangleMesh()
+            o3d_mesh.vertices = o3d.utility.Vector3dVector(mesh.vertices)
+            o3d_mesh.triangles = o3d.utility.Vector3iVector(mesh.faces)
+            o3d_mesh.compute_vertex_normals()
+            o3d_mesh.paint_uniform_color([0.6, 0.6, 0.6])
+
+            print(f"Displaying mesh at index {index}")
+            o3d.visualization.draw_geometries([o3d_mesh], window_name=f"Mesh {index}")
+
+        except Exception as e:
+            print(f"Error displaying mesh at index {index}: {e}")
 
     def load_mesh_from_file(self, object_id: int) -> trimesh.Trimesh:
         
         file_path = self.get_path_to_object(object_id)
         import h5py
+        # self.print_h5_keys(file_path)
         with h5py.File(file_path, "r") as h5:
             # print(h5["mesh"].keys())
             # print(h5["decomp"].keys())
             vertices = h5["mesh/vertices"][:]
             faces = h5["mesh/faces"][:]
+            decomp_parts = h5["decomp/parts"][:]
+            decomp_vertices = h5["decomp/vertices"][:]
+            decomp_faces = h5["decomp/faces"][:]
+            mass = h5["inertia/mass"][:][0]
             if "colors" in h5["decomp"].keys():
                 color = h5["decomp/colors"][:]
             else:
                 color = None
-        return trimesh.Trimesh(vertices=vertices, faces=faces, process=False), color
+        return trimesh.Trimesh(vertices=decomp_vertices, faces=decomp_faces, process=False),trimesh.Trimesh(vertices=vertices, faces=faces, process=False), color, mass
     def is_inside_workspace_body(self, mesh: trimesh.Trimesh) -> bool:
         """
         Check if a mesh is fully inside the 3D workspace volume defined by a convex hull
@@ -232,6 +439,7 @@ class ShapenetSceneBuilder:
 
             # Check if all AABB corners are inside the workspace polygon
             from matplotlib.path import Path
+           
             path = Path(workspace_poly)
             return np.all(path.contains_points(corners_aabb))
 
@@ -244,33 +452,56 @@ class ShapenetSceneBuilder:
 
             return (aabb[0, 0] >= min_x and aabb[1, 0] <= max_x and
                     aabb[0, 1] >= min_y and aabb[1, 1] <= max_y)
+   
+    def get_mesh_from_file(self, object_id: int) -> trimesh.Trimesh:
+        decomp_mesh,mesh, colors, mass = self.load_mesh_from_file(object_id)
+        return mesh, mass
+
+    def place_object(self, object_id: int, scale: float= 0, rotation=None, max_attempts: int = 200) -> bool:
+        decomp_mesh,mesh, colors,mass = self.load_mesh_from_file(object_id)
+   
+        if self.object_workspace_ratio is not None:
+            max_object_dim = self.object_workspace_ratio * self.workspace_dims[0]
+            decomp_mesh = self.scale_to_fit(decomp_mesh, max_object_dim)
+            mesh = self.scale_to_fit(mesh, max_object_dim)
+
+        if scale > 0:
+            decomp_mesh.apply_scale(scale)
+            mesh.apply_scale(scale)
+            if self.scale_mass:
+                mass = mass*scale
+
+        if rotation is not None:    
+            mesh_rotated = rotate_mesh(mesh, *rotation)
+            decomp_mesh_rotated = rotate_mesh(decomp_mesh, *rotation)
         
-    def place_object(self, object_id: int, max_attempts: int = 200) -> bool:
-        mesh, colors = self.load_mesh_from_file(object_id)
-        max_object_dim = self.object_workspace_ratio * self.workspace_dims[0]
-        mesh = self.scale_to_fit(mesh, max_object_dim)
-        # if colors.max() > 1.0:
-        #     colors = colors / 255.0  # Normalize if in 0–255
-        # avg_color = colors.mean(axis=0)
 
         for attempt in range(max_attempts):
             size = mesh.extents
             if self.trapezoidal_workspace:
-                position = self.sample_surface_position_from_corners(size).flatten()
+                position_xy = self.sample_surface_position_from_corners(size).flatten()
                 
             else:
-                position = self.sample_surface_position(size)
+                position_xy = self.sample_surface_position(size)
 
             # Calculate the current center of the mesh
             mesh_center = (mesh.bounds[0] + mesh.bounds[1]) / 2.0
             
             # Calculate the translation offset needed to move the center to the sampled position
-            offset = position - mesh_center
+            offset = position_xy - mesh_center
             
             # Create a copy and translate by the offset
-            mesh_translated = mesh.copy()
-            mesh_translated.apply_translation(offset)
-            
+            mesh_translated = mesh_rotated.copy()
+            # Translate XY to the sampled position
+            mesh_center_xy = (mesh_translated.bounds[0][:2] + mesh_translated.bounds[1][:2]) / 2.0
+            xy_offset = position_xy[:2] - mesh_center_xy
+            mesh_translated.apply_translation([*xy_offset, 0.0])
+
+            # Compute how much to shift Z so the bottom touches the support surface
+            min_z = mesh_translated.bounds[0][2]
+            z_offset = self.workspace_z - min_z
+            mesh_translated.apply_translation([0.0, 0.0, z_offset])
+            position = mesh_translated.bounds.mean(axis=0) 
             # Check for collision
             aabb = np.vstack((mesh_translated.bounds[0], mesh_translated.bounds[1]))
             
@@ -282,19 +513,26 @@ class ShapenetSceneBuilder:
                 
                     if self.is_inside_workspace_body(mesh_translated):
                         # mesh.visual.colors = (colors * 255).astype(np.uint8)  # store in trimesh for consistency
-                        self.placed_meshes.append(mesh_translated)
+                        self.placed_meshes.append(mesh)
                         self.placed_aabbs.append(aabb)
                         self.placed_positions.append(position)
                         self.object_idcs.append(object_id)
                         self.object_colors.append(colors)
+                        self.updated_h5s.append(self.update_h5_with_trimesh(decomp_mesh, mesh, self.get_path_to_object(object_id), "shapenet/tmp"))
+                        self.masses.append(mass)
+                        if rotation is not None: 
+                            self.rotations.append(rotation)
                         return True
                 else:
                     # mesh.visual.colors = (colors * 255).astype(np.uint8)  # store in trimesh for consistency
-                    self.placed_meshes.append(mesh_translated)
+                    self.placed_meshes.append(mesh)
                     self.placed_aabbs.append(aabb)
                     self.placed_positions.append(position)
                     self.object_idcs.append(object_id)
                     self.object_colors.append(colors)
+                    self.masses.append(mass)
+                    if rotation is not None: 
+                            self.rotations.append(rotation)
                     return True
 
         print(f"Failed to place object {object_id} after {max_attempts} attempts.")
@@ -318,6 +556,41 @@ class ShapenetSceneBuilder:
             vertex_colors[vid] = np.mean(colors, axis=0)
 
         return vertex_colors
+    def log_scene_details(self, object_config: dict):
+        """
+        Log object placement details including name, position, rotation, translation, scale, and mass.
+        
+        Parameters
+        ----------
+        object_config : dict
+            Dictionary with object names as keys and attributes like idx, scale, etc.
+        """
+        print("\n=== Scene Object Placement Log ===")
+        for i, object_id in enumerate(self.object_idcs):
+            # Find the object name from the config dict
+            object_name = None
+            for name, data in object_config.items():
+                if data['idx'] == object_id:
+                    object_name = name
+                    break
+
+            if object_name is None:
+                object_name = f"unknown_{object_id}"
+
+            position = self.placed_positions[i]
+            rotation = self.rotations[i] if i < len(self.rotations) else (0, 0, 0)
+            translation = position - self.workspace_origin
+            scale = object_config[object_name].get('scale', 1.0)
+            mass = self.masses[i]
+
+            print(f"Object:     {object_name}")
+            print(f"  Index:      {object_id}")
+            print(f"  Position:   {position}")
+            print(f"  Rotation:   {rotation}")
+            print(f"  Translation:{translation}")
+            print(f"  Scaling:    {scale}")
+            print(f"  Mass:       {mass:.4f}")
+            print("-----------------------------------")
     def render_scene(self):
         
         for i, mesh in enumerate(self.placed_meshes):
@@ -373,8 +646,8 @@ class ShapenetSceneBuilder:
         o3d.visualization.draw_geometries(self.o3d_meshes)
 
     def get_object_id(self, obj_idx : int) -> str:
-        files = self.get_filenames_in_directory()
-        return files[obj_idx]
+        self.files = self.get_filenames_in_directory()
+        return self.files[obj_idx]
     def get_filenames_in_directory(self) -> list:
         """
         Retrieves all filenames in the specified directory.
@@ -407,15 +680,42 @@ class ShapenetSceneBuilder:
         for object_idx in range(len(self.object_idcs)):
 
             vert, tri, col = self.get_vertices_faces_by_index(object_idx)
-            print(f'mesh_{self.object_idcs[object_idx]}')
-            C.addFrame(f'mesh_{self.object_idcs[object_idx]}').setMesh(vert,tri).setMass(-1).setContact(1)  #.setQuaternion(getQuaternionFromRotation(-67,0,0)).setPosition(self.placed_positions[object_idx])
-        return C
+            frames =[]
+            # print(f'mesh_{self.object_idcs[object_idx]}')
+            # print(f'/shapenet/models/{self.files[object_idx]}')
+            with h5py.File(self.updated_h5s[object_idx], "r") as h5:
+                # print(h5["mesh"].keys())
+                # print(h5["decomp"].keys())
+                vertices = h5["mesh/vertices"][:]
+                faces = h5["mesh/faces"][:]
+                decomp_vertices = h5["decomp/vertices"][:]
+                decomp_faces = h5["decomp/faces"][:]
+                decomp_mesh = trimesh.Trimesh(vertices=decomp_vertices, faces=decomp_faces, process=False)
+                mesh= trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
+                # print("COPY decomp mesh extends", decomp_mesh.extents)
+                # print("COPY mesh extends", mesh.extents)
+                if "colors" in h5["decomp"].keys():
+                    color = h5["decomp/colors"][:]
+                else:
+                    color = None
+            # print("COPY h5 PATH ", self.updated_h5s[object_idx])
+            if self.set_true_mass:
+                mass = self.masses[object_idx]
+            else:
+                mass = self.default_mass
+            if self.rotations:
+                alpha, beta, gamma = self.rotations[object_idx]
+            else:
+                alpha, beta, gamma = 0, 0, 0
+            
+            C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
+            frames.append(f'mesh_{self.object_idcs[object_idx]}')
+        return frames
     
     def get_vertices_faces_by_index(self, index: int) -> tuple[np.ndarray, np.ndarray]:
         """
         Returns the vertices and faces for a specific placed object.
-
-        Parameters
+s        Parameters
         ----------
         index : int
             The index of the placed object in the scene.

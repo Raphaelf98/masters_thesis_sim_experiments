@@ -54,7 +54,7 @@ if __name__ == "__main__":
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
-
+    PHYSIX = CONFIG['PHYSX']
     if MODEL == "ContactGraspNet":
         if MODEL_SPEC == 'ptv2':
             pass
@@ -67,20 +67,20 @@ if __name__ == "__main__":
         model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
     elif MODEL == "OriginalContactGraspNet":
         model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
-        NotImplementedError("OriginalContactGraspNet is not implemented")
+        # NotImplementedError("OriginalContactGraspNet is not implemented")
    
     print(ry.compiled())
     
-    
-    
 
-    
-    
     model = model_object(ckpt_dir=MODEL_CKPT)
     object_settings = SCENES["OBJECTS"]
-    builder = ShapenetSceneBuilder(DATA_PATH, object_workspace_ratio=object_settings['object_workspace_ratio'])#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
+    object_workspace_ratio=object_settings['object_workspace_ratio']
+    builder = ShapenetSceneBuilder(DATA_PATH,object_workspace_ratio )#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
     C = ry.Config()
+    ry.params_add(PHYSIX)
+
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+    
     bot = ry.BotOp(C, useRealRobot=False)
     bot.sync(C, 2)
     _, _, points = bot.getImageDepthPcl("topCamera")
@@ -105,14 +105,19 @@ if __name__ == "__main__":
     C.addFrame('bottom_right').setPosition(ws_coors_I[3]).setShape(ry.ST.marker, [.1])
     pcloud= convert_to_set(points)
     C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-    C.view(True)
+    if VISUALIZE_VIEW:
+            C.view(True)
+    else:
+        C.view(False)
     scene = SCENES["SCENES"]['scene2']
     
     builder.place_multiple_objects(scene)
     builder.render_scene()
     builder.add_objects_to_scene(C)
-    C.view(True)
-    
+    if VISUALIZE_VIEW:
+            C.view(True)
+    else:
+        C.view(False)
     print("Workspace corners in camera frame: ", ws_coors_I)
     for scene in SCENES["SCENES"].values():
         C = ry.Config()
@@ -120,25 +125,11 @@ if __name__ == "__main__":
 
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
 
-        # ry.params_add({
-        #     # 'physx/zGravity': True,
-        #     'physx/angularDamping': 0.1,
-        #     'physx/defaultFriction': 1.,  #reduce -> slip
-        #     'physx/defaultRestitution': .7, #quit bouncy
-        #     'physx/motorKp': 1000.,
-        #     'physx/motorKd': 100.,
-        #     'botsim/hyperSpeed': 1.,
-        #     'botsim/verbose': 0}) #1 to see simulation display (not just sync'ed config); 4 to see physx internal model
         builder.place_multiple_objects(scene)
         builder.render_scene()
         builder.add_objects_to_scene(C)
-        
-        # mpoints1, mcolors = loadMeshFromH5(scene_objects.get_path_to_object(object))
-
-        # chair1 = C.addFrame('chair1', '', f'mesh: <{path}>') \
-        # .setPosition([.0, .3, 0.9]) \
-        # .setQuaternion([1, 1, 1, 0]) \
-        # .setMass(.3)
+        builder.delete_scene()
+      
         C.view(False)
 
         bot = ry.BotOp(C, useRealRobot=False)
@@ -148,51 +139,42 @@ if __name__ == "__main__":
         else:
             C.view(False)
 
-        image, depth, points = bot.getImageDepthPcl("topCamera")
-        # boundary_points = remove_boundary_points(points)
-
-        pcloud= convert_to_set(points)
-        C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-        builder.delete_scene()
-        if VISUALIZE_VIEW:
-            C.view(True)
-        else:
-            C.view(False)
-
         while True:
+            image, depth, points = bot.getImageDepthPcl("topCamera")
+            boundary_points = remove_boundary_points(points)
+
+            pcloud= convert_to_set(points)
+            C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
+        
+            if VISUALIZE_VIEW:
+                C.view(True)
+            else:
+                C.view(False)
+
+        
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
-            grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
-            #np.savez('grasps.npz', grasps=grasps)
-            # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
-            if VISUALIZE_BEST:
-                o3d_visualize(grasps[0], pcl)
-            if len(grasps)==0:
-                print("No grasps found")
-                continue
-            
-            grasp_rotation = grasps[0]['rotation']
-            grasp_depth = grasps[0]['depth'] if grasps[0]['depth'] is not None else 0.0
-            grasp_translation = grasps[0]['translation'] #grasp_depth
-            grasp_width = grasps[0]['width']
-            # TODO: exchange with Manipulationplanner
-            # path, back_path = planner.get_komo_path(C, grasp_rotation, grasp_translation,  grasp_depth)
-            # planner.robot_grasp(C, bot,path, back_path, grasp_width)
-            
-            grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-            C.view(True)
-            quat_trafo = get_model_quat_offset(MODEL)
-            way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
-            way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp_depth-0.01])
-            try:
-                path, back_path = planner.plan(C, grasp_rotation, grasp_translation,  grasp_depth)
+            while True:
+                bot.sync(C, 2)
+                grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+
+                np.savez('grasps.npz', grasps=grasps)
+                # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
+                if VISUALIZE_BEST:
+                    o3d_visualize(grasps[0], pcl)
+                if len(grasps)==0:
+                    print("No grasps found")
+                    continue
+                path, back_path = planner.plan(C, grasps, boundary_points)
+                if path is None and back_path is None:
+                    print('running inference again')
+                    continue
+                C.view(True)
                 # path, back_path = planner.get_komo_path(C, grasp_rotation, grasp_translation,  grasp_depth)
-                planner.execute(C, bot, path, back_path, grasp_width=grasp_width)
-                # planner.robot_grasp(C, path, back_path)
-                break
-            except:
-                print("Grasp failed")
-                continue
-        # time.sleep(2)
+                if planner.execute(C, bot, path, back_path, grasp_width=0.01):
+                    time.sleep(2)
+                    break
+                    # planner.robot_grasp(C, path, back_path)
+            
         
         del bot
         del C 

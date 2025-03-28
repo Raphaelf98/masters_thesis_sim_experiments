@@ -1,16 +1,38 @@
 MODEL:
-  name: "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  name: "ContactGraspNet" #"OriginalContactGraspNet"   #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
   spec: #"ptv2"
   config:
-  ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
+  ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
 EXPERIMENT:
   name: grasp_shake
+  scene_path: scenes/grasp_shake_scene.yaml
+  shake_plan:
+    x_range: [-0.1, 0.1]
+    y_range: [-0.1, 0.1]
+    z_range: [-0.1, 0.1]
+    center: [0.0, 0.0, 0.9]
+   
+  success_threshold: 0.05
 VISUALIZATION:
-  visualize_candidates_o3d: False
+  visualize_candidates_o3d: True
   visualize_best_o3d: False
-  visualize_view: True
-  
-  
-
+  visualize_view: False
+RAI:
+  using_real_robot: False
+  robot_scenario: scenarios/pandaSingleTopFrontCam.g
+  real_camera_frame: realsense_cam_frame
+  simulation_camera_frame: topCamera
+  gripper: l_gripper
+PHYSX:
+  angularDamping: 0.1
+  defaultFriction: 2.0       # reduce -> slip
+  defaultRestitution: 0.3    # quit bouncy
+  motorKp: 1000.0
+  motorKd: 100.0
+  gripperKp: 1000.0           # reduce -> slip
+  gripperKd: 100.0
+BOTSIM:
+  verbose: 0
+SEED: 100
   

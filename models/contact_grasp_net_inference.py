@@ -110,6 +110,7 @@ class ContactGraspNetInference:
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
             gripper_openings[key] = gripper_openings[key][sorted_indices]
+            contact_pts[key] = contact_pts[key][sorted_indices]
         # contact_pts[key] = contact_pts[key][sorted_indices]
         
             
@@ -123,6 +124,7 @@ class ContactGraspNetInference:
             grasp_array = pred_grasps_cam[key]
             scores_array = scores[key]
             gripper_openings_array = gripper_openings[key]
+            contact_pts_array = contact_pts[key]
 
             for i in range(len(grasp_array)):
                 uni_grasp_list.append({
@@ -132,7 +134,8 @@ class ContactGraspNetInference:
                         'rotation': grasp_array[i][:3,:3],
                         'score': scores_array[i],
                         'translation': grasp_array[i][:3,3],
-                        'width': gripper_openings_array[i]
+                        'width': gripper_openings_array[i],
+                        'contact_pts': contact_pts_array[i]
                     })
         return  uni_grasp_list,pcl
     

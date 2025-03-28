@@ -30,8 +30,8 @@ from utils.shapenet import ShapenetSceneBuilder
 from utils.grasp_planner import GraspPlanner
 from utils.utils import *
 from dataclasses import dataclass
-
-
+from utils.summary import Summary
+from utils.summary import ExperimentLog
 if __name__ == "__main__":
     if torch.cuda.is_available():
         print("CUDA is available! 🎉")
@@ -47,14 +47,18 @@ if __name__ == "__main__":
     model_file_path = base_path / "conatact_graspnet_model.py"
    
     CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"experiment.yaml"))
-    SCENES = load_config(os.path.join(EXPERIMENT_DIR,"scenes.yaml"))
+    SHAPENET_CONFIG = load_config(os.path.join(EXPERIMENT_DIR,"scenes.yaml"))
     MODEL = CONFIG['MODEL']['name']
     MODEL_SPEC = CONFIG['MODEL']['spec']
     MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
-
+    RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
+    OBJECTS = SHAPENET_CONFIG["SCENES"]['evaluation']
+    PHYSIX = CONFIG['PHYSX']
+    SEED = CONFIG['SEED']
+    model_object = None
     if MODEL == "ContactGraspNet":
         if MODEL_SPEC == 'ptv2':
             pass
@@ -71,14 +75,12 @@ if __name__ == "__main__":
    
     print(ry.compiled())
     
+    if model_object:
+        model = model_object(ckpt_dir=MODEL_CKPT)
     
-    
+    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
+    summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
 
-    
-    
-    model = model_object(ckpt_dir=MODEL_CKPT)
-    
-    builder = ShapenetSceneBuilder(DATA_PATH, 0.3)#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
     C = ry.Config()
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
     bot = ry.BotOp(C, useRealRobot=False)
@@ -105,134 +107,78 @@ if __name__ == "__main__":
     C.addFrame('bottom_right').setPosition(ws_coors_I[3]).setShape(ry.ST.marker, [.1])
     pcloud= convert_to_set(points)
     C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-    C.view(True)
-    objects = SCENES["SCENES"]['evaluation']
-    builder.place_multiple_objects(objects)
-    builder.render_scene()
-    builder.add_objects_to_scene(C)
-    C.view(True)
-    
+    C.view(not RUN_HEADLESS)
+        
+    # builder.place_object(OBJECTS['cube']['idx'],OBJECTS['cube']['scale'], OBJECTS['cube']['rotation'])
+    # builder.render_scene()
+    # builder.add_objects_to_scene(C)
+    # builder.log_scene_details(OBJECTS)
+    # C.view(not RUN_HEADLESS)
+        
     print("Workspace corners in camera frame: ", ws_coors_I)
     
-    C = ry.Config()
-    planner = GraspPlanner(C, MODEL)
-    C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-    # ry.params_add({
-    #     # 'physx/zGravity': True,
-    #     'physx/angularDamping': 0.1,
-    #     'physx/defaultFriction': 1.,  #reduce -> slip
-    #     'physx/defaultRestitution': .7, #quit bouncy
-    #     'physx/motorKp': 1000.,
-    #     'physx/motorKd': 100.,
-    #     'botsim/hyperSpeed': 1.,
-    #     'botsim/verbose': 0}) #1 to see simulation display (not just sync'ed config); 4 to see physx internal model
+    
     builder.delete_scene()
-    for object in objects:
-        builder.place_multiple_objects([object])
-        builder.render_scene()
-        builder.add_objects_to_scene(C)
-
-        # mpoints1, mcolors = loadMeshFromH5(scene_objects.get_path_to_object(object))
-        # chair1 = C.addFrame('chair1', '', f'mesh: <{path}>') \
-        # .setPosition([.0, .3, 0.9]) \
-        # .setQuaternion([1, 1, 1, 0]) \
-        # .setMass(.3)
-        C.view(True)
+    for name, object in OBJECTS.items():
+        experiment_log = ExperimentLog(name, object)
+        C = ry.Config()
+        ry.params_add(PHYSIX)
+        planner = GraspPlanner(C, log=experiment_log, MODEL=MODEL) 
+        
+        C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
         bot = ry.BotOp(C, useRealRobot=False)
         bot.sync(C, 2)
-        if VISUALIZE_VIEW:
+        object_idx = object["idx"]
+        object_scale = object["scale"]
+        object_rotation = object["rotation"]
+        
+        builder.place_object(object_idx, object_scale, object_rotation)
+        builder.render_scene()
+        frame = builder.add_objects_to_scene(C)
+        builder.delete_scene()
+     
+        C.view(not RUN_HEADLESS)
+        bot = ry.BotOp(C, useRealRobot=False)
+        bot.sync(C, 2)
+        if VISUALIZE_VIEW and not RUN_HEADLESS:
             C.view(True)
         else:
             C.view(False)
         image, depth, points = bot.getImageDepthPcl("topCamera")
-        # boundary_points = remove_boundary_points(points)
+        boundary_points = remove_boundary_points(points)
         pcloud= convert_to_set(points)
         C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-        builder.delete_scene()
-        if VISUALIZE_VIEW:
+        
+        if VISUALIZE_VIEW and not RUN_HEADLESS:
             C.view(True)
         else:
             C.view(False)
-        while True:
-            # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
+        for i in range(3):
             grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+            experiment_log.log_inference_count()
             #np.savez('grasps.npz', grasps=grasps)
             # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
-            if VISUALIZE_BEST:
+            if VISUALIZE_BEST and not RUN_HEADLESS:
                 o3d_visualize(grasps[0], pcl)
             if len(grasps)==0:
                 print("No grasps found")
                 continue
-            
-            grasp_rotation = grasps[0]['rotation']
-            grasp_depth = grasps[0]['depth'] if grasps[0]['depth'] is not None else 0.0
-            grasp_translation = grasps[0]['translation'] #grasp_depth
-            grasp_width = grasps[0]['width']
-            # TODO: exchange with Manipulationplanner
-            # path, back_path = planner.get_komo_path(C, grasp_rotation, grasp_translation,  grasp_depth)
-            # planner.robot_grasp(C, bot,path, back_path, grasp_width)
-
-            grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-            C.view(True)
-            quat_trafo = get_model_quat_offset(MODEL)
-            way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
-            way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp_depth-0.01])
-            try:
-                path, back_path = planner.plan(C, grasp_rotation, grasp_translation,  grasp_depth)
-                planner.execute(C, bot, path, back_path)
-                break
-            except:
-                print("Grasp failed")
+           
+            path, back_path = planner.plan(C,grasps, boundary_points=boundary_points, VIEW=not RUN_HEADLESS)
+            if path is None and back_path is None:
+                print('running inference again')    
                 continue
+               
+            planner.execute(C, bot, path, back_path, grasp_width=0.01)
+            planner.evaluate_grasp(C,frame)
+            time.sleep(2)
+            print('Grasp was successful')
+            break
         # time.sleep(2)
-
+        summary.add_experiment(experiment_log)
         del bot
         del C 
         time.sleep(2)
-    # C.view(True)
-    # if MODEL == "ContactGraspNet":
-    #     quat_trafo = getQuaternionFromRotation(0,180,0)
-    # elif MODEL == "GSNet":
-    #     quat_trafo = getQuaternionFromRotation(90,-90,0)
-    # elif MODEL == "OriginalContactGraspNet":
-    #     quat_trafo = getQuaternionFromRotation(0,0,180)
+    summary.summary()
     
-    # grasp_goal = C.addFrame('grasp','pcl' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-    '''
-    # if client_input['model_id'] == TF_CONTACT_GRASPNET:
-    #     output = tf_cgn.inference(client_input['point_cloud'], boundary_pts=client_input['boundary_pts'])
-    # C.view(True, 'CGN grasp')
     
-    grasp_goal = C.addFrame('grasp','pcl' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-    # C.addFrame('grasp') \
-    # .setShape(ry.ST.marker, [.3]) \
-    # .setPosition(pose[0:3]) \
-    # .setQuaternion(pose[3:7])
-    # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
-    offset_rotation = getQuaternionFromRotation(-90,0,0)
-    gripper_quat= QuaternionProduct(grasp_goal.getQuaternion(),offset_rotation)
-    # C.getFrame('l_gripper') \
-    # .setPosition(grasp_goal.getPosition()) \
-    # .setQuaternion(gripper_quat)
-    C.addFrame('pre_grasp') \
-    .setPosition(grasp_goal.getPosition()) \
-    .setQuaternion(gripper_quat).setShape(ry.ST.marker, [.1])
-    pose = np.concatenate([grasp_goal.getPosition(), gripper_quat])
-    C.view(True)
-    
-    way2 = C.addFrame('way2','pre_grasp').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp_depth])
-    path_forth, path_back = planner.plan(C, 'way2',grasp_depth )
-    planner.execute(C, bot, path_forth, path_back)    
-    # SG.getConfig().view(True, 'after gripper pose set')
-    # f = SG.getConfig().getFrame('l_gripper')
-    # offset_pos = grasp_goal.getPosition() 
-    # #offset_pos[2] += 0.06
-    # f.setPosition(offset_pos).setQuaternion(gripper_quat)
-    # print('gripper pose:', f.getPosition())
-    # print('gripper pose:', C.getFrame('l_gripper').getPosition())
-    # SG.getConfig().view(True, 'after gripper pose fixed by Sayantan')
-    # scores = SG.evaluateGrasp()
-    # print(f'valid: {min(scores)>0.}\n  scores: {scores}\n')
-    # SG.getConfig().view(True, 'after evaluation')'
-    '''
-        

@@ -88,9 +88,10 @@ class ContactFormerInference:
         # os.makedirs('results', exist_ok=True)
 
         return grasp_estimator
+    
     def predict(self,
             pcl,
-            forward_passes=1, visualize=False
+            forward_passes=1, boundary_pts=None, visualize=False
         ):
 
         pred_grasps_cam, scores, contact_pts, gripper_openings = self.grasp_estimator.predict_scene_grasps(
@@ -111,11 +112,19 @@ class ContactFormerInference:
 
         # Reorder predicted grasps based on scores
         for key in pred_grasps_cam.keys():
+            if len(pred_grasps_cam[key]) <= 1:
+                if len(pred_grasps_cam[key]) == 1:
+                    gripper_openings[key] = [gripper_openings[key]] 
+                    continue
+                continue
             sorted_indices = np.argsort(scores[key])[::-1]
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
             gripper_openings[key] = gripper_openings[key][sorted_indices]
+            contact_pts[key] = contact_pts[key][sorted_indices]
             # contact_pts[key] = contact_pts[key][sorted_indices]
+        if boundary_pts is not None:
+            pred_grasps_cam, scores = self.remove_boundary_grasps(pred_grasps_cam,scores, boundary_pts)
         if visualize:
             self.visualize_grasps(pcl,pred_grasps_cam,scores)
         # grasps = {'pred_grasps_cam': pred_grasps_cam, 'scores':scores,'gripper_openings': gripper_openings}
@@ -125,6 +134,7 @@ class ContactFormerInference:
             grasp_array = pred_grasps_cam[key]
             scores_array = scores[key]
             gripper_openings_array = gripper_openings[key]
+            contact_pts_array = contact_pts[key]
 
             for i in range(len(grasp_array)):
                 uni_grasp_list.append({
@@ -134,7 +144,8 @@ class ContactFormerInference:
                         'rotation': grasp_array[i][:3,:3],
                         'score': scores_array[i],
                         'translation': grasp_array[i][:3,3],
-                        'width': gripper_openings_array[i]
+                        'width': gripper_openings_array[i],
+                        'contact_pts': contact_pts_array[i]
                     })
         return  uni_grasp_list,pcl
     
