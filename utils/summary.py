@@ -40,6 +40,7 @@ class ExperimentLog:
             "name": name,
             "scene": scene,
             "num_inferences": 0,
+            "count_per_scene": 0,
             "boundary_grasps": [],
             "total_grasps": [],
             "komo_cost": [],
@@ -49,7 +50,8 @@ class ExperimentLog:
 
     def log_inference_count(self):
         self.data["num_inferences"] += 1
-
+    def log_grasp_count_per_scene(self):
+        self.data["count_per_scene"] += 1
     def log_grasps(self, total_grasps, boundary_grasps, optimal_grasp):  
         self.data["total_grasps"].append(total_grasps)
         self.data["boundary_grasps"].append(boundary_grasps)

@@ -255,6 +255,7 @@ def QuaternionProduct(q1, q2):
 
 def rotate_mesh(mesh: trimesh.Trimesh, alpha: float, beta: float, gamma: float):
     # Get rotation matrix from Euler angles
+    
     r = R.from_euler('zyx', [alpha, beta, gamma], degrees=True)
     rotation_matrix = r.as_matrix()
 

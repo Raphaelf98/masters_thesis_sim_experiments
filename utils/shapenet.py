@@ -10,16 +10,16 @@ from utils import *
 import trimesh as tri
 import rtree
 import shutil
-from utils.utils import getQuaternionFromRotation, rotate_mesh
+from utils.utils import getQuaternionFromRotation, rotate_mesh, convert_to_set
 
 class ShapenetSceneBuilder:
     def __init__(self, path_to_shapenet: str, shapenet_config: dict, seed: int = 22):
-        self.object_workspace_ratio = shapenet_config['OBJECTS']['object_workspace_ratio']
-        self.set_true_mass =shapenet_config['OBJECTS']['load_true_mass']
-        self.scale_mass = shapenet_config['OBJECTS']['scale_mass']
-        self.default_mass = shapenet_config['OBJECTS']['default_mass']
-        self.centering = shapenet_config['SETTINGS']['position_centering']
-        self.center_radius = shapenet_config['SETTINGS']['centering_radius']
+        self.object_workspace_ratio = shapenet_config.get('OBJECTS', {}).get('object_workspace_ratio')
+        self.set_true_mass = shapenet_config.get('OBJECTS', {}).get('load_true_mass')
+        self.scale_mass = shapenet_config.get('OBJECTS', {}).get('scale_mass')
+        self.default_mass = shapenet_config.get('OBJECTS', {}).get('default_mass')
+        self.centering = shapenet_config.get('SETTINGS', {}).get('position_centering')
+        self.center_radius = shapenet_config.get('SETTINGS', {}).get('centering_radius')
         self.rng = np.random.default_rng(seed)
         self.path = path_to_shapenet
         #workspace related stuff
@@ -39,8 +39,45 @@ class ShapenetSceneBuilder:
         self.camera_center = []
         self.updated_h5s = []
         self.files = []
+
+    def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=True):
+        _, _, points = bot.getImageDepthPcl("topCamera")
+        camera_center = C.getFrame("topCamera").getPosition()
+        top_right = points[0,-1,:]
+        top_left = points[0,0,:]
+        bottom_right = points[-1,-1,:]
+        bottom_left = points[-1,0,:]
+        top_right = np.append(top_right, 1).reshape((4,1))
+        top_left = np.append(top_left, 1).reshape((4,1))
+        bottom_right = np.append(bottom_right, 1).reshape((4,1))
+        bottom_left = np.append(bottom_left, 1).reshape((4,1))
+        ws_coors = np.array([top_left, top_right, bottom_left,  bottom_right])
+        H_I_C = C.getFrame("topCamera").getTransform()
+        ws_coors_I = np.matmul(H_I_C, ws_coors)
+        ws_coors_I = ws_coors_I[:,:3]
+        center = self.set_workspace_body([ws_coors_I[0].flatten() , ws_coors_I[1].flatten() , ws_coors_I[2].flatten() , ws_coors_I[3].flatten()], camera_center=camera_center)
+        C.addFrame('center').setPosition(center).setShape(ry.ST.marker, [.1])
+        C.addFrame('top_left').setPosition(ws_coors_I[0]).setShape(ry.ST.marker, [.1])
+        C.addFrame('top_right').setPosition(ws_coors_I[1]).setShape(ry.ST.marker, [.1])
+        C.addFrame('bottom_left').setPosition(ws_coors_I[2]).setShape(ry.ST.marker, [.1])
+        C.addFrame('bottom_right').setPosition(ws_coors_I[3]).setShape(ry.ST.marker, [.1])
+        pcloud= convert_to_set(points)
+        C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
+        if VISUALIZE_VIEW:
+            C.view(True)
+        else:
+            C.view(False)
+        # scene = SCENES["SCENES"]['scene2']
         
-        
+        # builder.place_multiple_objects(scene)
+        # builder.render_scene()
+        # builder.add_objects_to_scene(C)
+        if VISUALIZE_VIEW:
+            C.view(True)
+        else:
+            C.view(False)
+        print("Workspace corners in camera frame: ", ws_coors_I)
+
     def set_workspace_rectangular(self, workspace_origin: list[float]=None, workspace_dims: list[float]=None):
         self.workspace_origin = workspace_origin
         self.workspace_dims = workspace_dims
@@ -457,7 +494,7 @@ class ShapenetSceneBuilder:
         decomp_mesh,mesh, colors, mass = self.load_mesh_from_file(object_id)
         return mesh, mass
 
-    def place_object(self, object_id: int, scale: float= 0, rotation=None, max_attempts: int = 200) -> bool:
+    def place_object(self, object_id: int, scale: float= 0, rotation=[0, 0, 0], max_attempts: int = 200) -> bool:
         decomp_mesh,mesh, colors,mass = self.load_mesh_from_file(object_id)
    
         if self.object_workspace_ratio is not None:
@@ -471,9 +508,9 @@ class ShapenetSceneBuilder:
             if self.scale_mass:
                 mass = mass*scale
 
-        if rotation is not None:    
-            mesh_rotated = rotate_mesh(mesh, *rotation)
-            decomp_mesh_rotated = rotate_mesh(decomp_mesh, *rotation)
+        
+        mesh_rotated = rotate_mesh(mesh, *rotation)
+        decomp_mesh_rotated = rotate_mesh(decomp_mesh, *rotation)
         
 
         for attempt in range(max_attempts):

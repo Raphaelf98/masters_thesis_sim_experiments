@@ -46,8 +46,8 @@ if __name__ == "__main__":
     transformer_config_path = base_path / "transformer_config.yaml"
     model_file_path = base_path / "conatact_graspnet_model.py"
    
-    CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"experiment.yaml"))
-    SHAPENET_CONFIG = load_config(os.path.join(EXPERIMENT_DIR,"scenes.yaml"))
+    CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"train_eval_experiment.yaml"))
+    SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"train_eval_scenes.yaml"))
     MODEL = CONFIG['MODEL']['name']
     MODEL_SPEC = CONFIG['MODEL']['spec']
     MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
@@ -85,42 +85,14 @@ if __name__ == "__main__":
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
     bot = ry.BotOp(C, useRealRobot=False)
     bot.sync(C, 2)
-    _, _, points = bot.getImageDepthPcl("topCamera")
-    camera_center = C.getFrame("topCamera").getPosition()
-    top_right = points[0,-1,:]
-    top_left = points[0,0,:]
-    bottom_right = points[-1,-1,:]
-    bottom_left = points[-1,0,:]
-    top_right = np.append(top_right, 1).reshape((4,1))
-    top_left = np.append(top_left, 1).reshape((4,1))
-    bottom_right = np.append(bottom_right, 1).reshape((4,1))
-    bottom_left = np.append(bottom_left, 1).reshape((4,1))
-    ws_coors = np.array([top_left, top_right, bottom_left,  bottom_right])
-    H_I_C = C.getFrame("topCamera").getTransform()
-    ws_coors_I = np.matmul(H_I_C, ws_coors)
-    ws_coors_I = ws_coors_I[:,:3]
-    center = builder.set_workspace_body([ws_coors_I[0].flatten() , ws_coors_I[1].flatten() , ws_coors_I[2].flatten() , ws_coors_I[3].flatten()], camera_center=camera_center)
-    C.addFrame('center').setPosition(center).setShape(ry.ST.marker, [.1])
-    C.addFrame('top_left').setPosition(ws_coors_I[0]).setShape(ry.ST.marker, [.1])
-    C.addFrame('top_right').setPosition(ws_coors_I[1]).setShape(ry.ST.marker, [.1])
-    C.addFrame('bottom_left').setPosition(ws_coors_I[2]).setShape(ry.ST.marker, [.1])
-    C.addFrame('bottom_right').setPosition(ws_coors_I[3]).setShape(ry.ST.marker, [.1])
-    pcloud= convert_to_set(points)
-    C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-    C.view(not RUN_HEADLESS)
-        
-    # builder.place_object(OBJECTS['cube']['idx'],OBJECTS['cube']['scale'], OBJECTS['cube']['rotation'])
-    # builder.render_scene()
-    # builder.add_objects_to_scene(C)
-    # builder.log_scene_details(OBJECTS)
-    # C.view(not RUN_HEADLESS)
-        
-    print("Workspace corners in camera frame: ", ws_coors_I)
+
     
+    builder.initialize_workspace(C,bot=bot)
+        
     
-    builder.delete_scene()
     for name, object in OBJECTS.items():
         experiment_log = ExperimentLog(name, object)
+        
         C = ry.Config()
         ry.params_add(PHYSIX)
         planner = GraspPlanner(C, log=experiment_log, MODEL=MODEL) 
@@ -128,6 +100,7 @@ if __name__ == "__main__":
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
         bot = ry.BotOp(C, useRealRobot=False)
         bot.sync(C, 2)
+        
         object_idx = object["idx"]
         object_scale = object["scale"]
         object_rotation = object["rotation"]

@@ -5,12 +5,16 @@ MODEL:
   ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
 EXPERIMENT:
-  name: grasp_shake
-  scene_path: scenes/grasp_shake_scene.yaml
-  drop_position: [0.9, 0.3, 0.9]
+  name: table_clear
+  scene_path: table_clear/table_clear_scenes.yaml
+  drop_position: [0.8, -.3, 1.0]
+  drop_valid_radius: 0.1
   success_threshold: 0.05
+  max_grasp_attempts: 1
+  max_inference_attempts: 3
+  log_dir: log
 VISUALIZATION:
-  visualize_candidates_o3d: True
+  visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
 RAI:
@@ -19,9 +23,10 @@ RAI:
   real_camera_frame: realsense_cam_frame
   simulation_camera_frame: topCamera
   gripper: l_gripper
+  gripper_grasp_direction_offset: 0.01
 PHYSX:
   angularDamping: 0.1
-  defaultFriction: 2.0       # reduce -> slip
+  defaultFriction: 1.0       # reduce -> slip
   defaultRestitution: 0.3    # quit bouncy
   motorKp: 1000.0
   motorKd: 100.0
@@ -29,5 +34,5 @@ PHYSX:
   gripperKd: 100.0
 BOTSIM:
   verbose: 0
-SEED: 100
+SEED: 101
   
