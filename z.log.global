@@ -1,5 +1,5 @@
 ** compiled at:     Jan 25 2025 18:40:29
-** execution start: 2025-03-29 15:35:38:419506
+** execution start: 2025-03-30 14:41:47:693354
 graph.cpp:initParameters:1511(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1518(3)  - failed
 graph.cpp:initParameters:1524(3) opening base config file '/root/local/rai/../local.cfg'
@@ -120,196 +120,426 @@ util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '
 util.cpp:getIs:1072(3) opening input file 'finger.ply'
 util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
 util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
 bot.cpp:~BotOp:135(0) shutting down BotOp...
 simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
 simulation.cpp:~Simulation:155(0) shutting down Simulation
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_16: {  pose: [-0.0158916, 0.217856, 0.713033, 0.992546, 0, 0, 0.121869], shape: mesh, mass: 0.506497, inertia: [0.00282079 -6.37115e-05 -2.73845e-05 0.00265798 -0.000160542 0.00162903], mesh_decomp: <shapenet/tmp/8150d4e919381c64e1ecc02d6acf021b.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_77: {  pose: [0.0184941, 0.227687, 0.694381, 0.837542, -0.383022, -0.321394, 0.220281], shape: mesh, mass: 0.00125971, inertia: [1.97212e-06 -1.33563e-08 5.19028e-09 1.44919e-06 -8.35345e-09 1.9639e-06], mesh_decomp: <shapenet/tmp/5c506f3bb48d9a0d83b6df504de60d62.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_26: {  pose: [-0.0570195, 0.222918, 0.694204, 0.866025, 0, 0, 0.5], shape: mesh, mass: 0.000856405, inertia: [1.70228e-06 -7.94215e-09 -2.67174e-07 2.43941e-06 1.66985e-08 8.35413e-07], mesh_decomp: <shapenet/tmp/b2770011448264d330334efc12f98ae8.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_43: {  pose: [0.0156913, 0.176826, 0.661293], shape: mesh, mass: 0.00303259, inertia: [4.53951e-07 2.55777e-08 -6.36693e-09 5.1707e-07 -4.87915e-09 5.50211e-07], mesh_decomp: <shapenet/tmp/10433e5bd8fa2a337b00c7b93209c459.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_67: {  pose: [0.0170909, 0.219256, 0.70048, 0.5, 0.5, 0.5, 0.5], shape: mesh, mass: 0.00760704, inertia: [2.30715e-05 4.23516e-22 -6.47924e-07 2.15297e-05 4.23516e-22 3.68167e-05], mesh_decomp: <shapenet/tmp/b3bf04a02a596b139220647403cfb896.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path 'shapenet/tmp' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:681(-1) DON'T DO THAT! PhysX can only properly handle (compound) inertias if transformed to diagonal tensor
+ frame:mesh_80: {  pose: [-0.0111957, 0.20887, 0.725586], shape: mesh, mass: 0.044718, inertia: [0.000178894 -9.20489e-07 3.67233e-08 0.000180033 -1.08141e-06 4.77675e-05], mesh_decomp: <shapenet/tmp/aeea9367551df34e8ff23e7e19499284.shape.h5> }
+
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:155(0) shutting down Simulation
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'
+util.cpp:cd_file:1043(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1072(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1072(3) opening input file 'panda.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link0.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link1.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link2.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link3.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link4.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link5.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link6.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'link7.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'hand.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1072(3) opening input file 'finger.ply'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis/thesis_experiments'

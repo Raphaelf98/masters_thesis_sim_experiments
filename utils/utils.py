@@ -11,6 +11,52 @@ import importlib.util
 import sys
 import robotic as ry
 import trimesh
+class RemoteModelClient:
+    def __init__(self, launcher_port=6000, server_host="127.0.0.1"):
+        self.launcher_address = f"tcp://{server_host}:{launcher_port}"
+        self.model_ports = {}  # Maps model_id to active port
+
+    def launch_model_server(self, model_id):
+        """
+        Request the remote launcher to start the model server (if not running).
+        Stores the returned port for future communication.
+        """
+        context = zmq.Context()
+        socket = context.socket(zmq.REQ)
+        socket.connect(self.launcher_address)
+        
+        socket.send(pickle.dumps({'model_id': model_id}))
+        response = pickle.loads(socket.recv())
+        
+        if response.get('status') == 'running':
+            self.model_ports[model_id] = response['port']
+            print(f"Model {model_id} running at port {response['port']}")
+        else:
+            raise RuntimeError(f"Failed to launch model {model_id}: {response.get('message')}")
+
+    def request_inference(self, model_id, input_pcd, boundary=None):
+        """
+        Send a point cloud to the already-running model server.
+        Automatically launches the server if it's not already tracked.
+        """
+        if model_id not in self.model_ports:
+            self.launch_model_server(model_id)
+
+        port = self.model_ports[model_id]
+        context = zmq.Context()
+        socket = context.socket(zmq.REQ)
+        socket.connect(f"tcp://127.0.0.1:{port}")
+
+        payload = {
+            'model_id': model_id,
+            'point_cloud': input_pcd,
+            'boundary_pts': boundary
+        }
+
+        socket.send(pickle.dumps(payload))
+        reply = pickle.loads(socket.recv())
+        return reply
+
 def scale_mesh_points( vertices, scale_factor):
         """
         Scale the mesh points (vertices) by the specified scale factor.

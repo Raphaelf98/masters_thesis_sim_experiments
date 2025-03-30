@@ -162,6 +162,48 @@ class GraspPlanner:
         self.MODEL = MODEL
         self.mode = mode
         
+    def launch_model_server(self, model_id):
+        """
+        Request the remote launcher to start the model server (if not running).
+        Stores the returned port for future communication.
+        """
+        context = zmq.Context()
+        socket = context.socket(zmq.REQ)
+        socket.connect(self.launcher_address)
+        
+        socket.send(pickle.dumps({'model_id': model_id}))
+        response = pickle.loads(socket.recv())
+        
+        if response.get('status') == 'running':
+            self.model_ports[model_id] = response['port']
+            print(f"Model {model_id} running at port {response['port']}")
+        else:
+            raise RuntimeError(f"Failed to launch model {model_id}: {response.get('message')}")
+
+    def request_inference(self, model_id, input_pcd, boundary=None):
+        """
+        Send a point cloud to the already-running model server.
+        Automatically launches the server if it's not already tracked.
+        """
+        if model_id not in self.model_ports:
+            self.launch_model_server(model_id)
+
+        port = self.model_ports[model_id]
+        context = zmq.Context()
+        socket = context.socket(zmq.REQ)
+        socket.connect(f"tcp://127.0.0.1:{port}")
+
+        payload = {
+            'model_id': model_id,
+            'point_cloud': input_pcd,
+            'boundary_pts': boundary
+        }
+
+        socket.send(pickle.dumps(payload))
+        reply = pickle.loads(socket.recv())
+        return reply
+
+
 
     def plan(self, C, grasps, boundary_points=None,  VIEW=False):
         grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
@@ -212,9 +254,55 @@ class GraspPlanner:
     
         return motion1.path, motion2.path
     
-    def pick_drop_plan(self, C, grasps, boundary_points=None):
+    def pick_drop_plan(self, C, grasps, boundary_points=None, drop_point=None,  VIEW=False):
+        grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        if grasp is None:
+            return None, None
+        C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
+        C.view(VIEW)
+        grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
+        quat_trafo = get_model_quat_offset(self.MODEL)
+        way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
+        way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp['depth']-0.01])
+        way3 = C.addFrame('drop_point, way2').setShape(ry.ST.marker, [.1]).setPosition(drop_point).setQuaternion(getQuaternionFromRotation(0,0,90))
         
-        return 0
+        C.view(VIEW)
+        ways = ry.KOMO_ManipulationHelper()
+        ways.setup_sequence(C, 2, 1e-2, 1e-1,True,True, False)
+        #ways.grasp_box(1., 'l_gripper', 'obj', 'l_palm', 'x', .02)
+        
+        
+        ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
+        ways.addObjective([2.], ry.FS.poseDiff, ['l_gripper', 'drop_point'], ry.OT.eq, scale=[1e1]) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
+        #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
+        ret = ways.solve(0)
+        print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
+        
+        # ways.view(True)
+        if not ret.feasible:
+            print(ways.report(True,plotOverTime=True))
+            
+            C.view(False)
+            return None, None
+    
+        motion1 = ways.sub_motion(0)
+        motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+        ret = motion1.solve(0)
+        # motion1.view(True)
+        if not ret.feasible:
+            print(ways.report(True,plotOverTime=True))
+            C.view(False)
+            return None, None
+    
+        motion2 = ways.sub_motion(1)
+        ret = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+        # motion2.view(True)
+        if not ret.feasible:
+            print(ways.report(True,plotOverTime=True))
+            C.view(False)
+            return None, None
+    
+        return motion1.path, motion2.path
     def table_clear_plan(self, C, grasps, drop_position=None, boundary_points=None, VIEW=True):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
         grasp = grasps[0]
@@ -421,6 +509,38 @@ class GraspPlanner:
         # for t in range(5):
             # bot.sync(C, .1)
         return True
+    def execute(self,C, bot, path1, path2, grasp_width):
+    
+        # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
+        # bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        bot.move(path1, [3])
+        bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
+
+        if self.mode=="real":
+            bot.gripperClose(ry.ArgWord._left) #fast closing
+            bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        else:
+   
+            bot.gripperMove(ry.ArgWord._left, 0.0, .5)
+            bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+            
+        bot.move(path2, [3]) #fast upward motion
+        while bot.getTimeToEnd()>0:
+            bot.sync(C, .1)
+        # bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
+    
+        # for t in range(5): #wait a sec
+            # bot.sync(C, .1)
+    
+        bot.gripperMove(ry._left, .07, .5) #normal opening
+        while not bot.gripperDone(ry._left):
+            bot.sync(C, .1)
+        
+        # bot.wait(C, forKeyPressed=False, forTimeToEnd=True, forGripper=True)
+    
+        # for t in range(5):
+            # bot.sync(C, .1)
+        # return True
     def execute(self,C, bot, path1, path2, grasp_width):
     
         # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening

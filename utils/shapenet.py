@@ -100,7 +100,7 @@ class ShapenetSceneBuilder:
 
         Parameters:
         - h5_path (str): Path to the HDF5 file.
-        """
+        # """
         def recursive_print(name, obj):
             print(name)
 
