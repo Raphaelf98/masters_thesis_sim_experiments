@@ -744,7 +744,6 @@ class ShapenetSceneBuilder:
                 alpha, beta, gamma = self.rotations[object_idx]
             else:
                 alpha, beta, gamma = 0, 0, 0
-            
             C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
         return frames

@@ -143,7 +143,7 @@ if __name__ == "__main__":
                 continue
                
             planner.execute(C, bot, path, back_path, grasp_width=0.01)
-            planner.evaluate_grasp(C,frame)
+            planner.evaluate_train_eval_grasp(C,frame)
             time.sleep(2)
             print('Grasp was successful')
             break

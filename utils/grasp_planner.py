@@ -123,7 +123,7 @@ class GraspPolicy:
         filtered_grasps = self.remove_boundary_grasps(grasps, boundary_points)
 
         optimal_grasp = None
-
+        return filtered_grasps[0]   
         print(f'filtered #{len(grasps) - len(filtered_grasps)} in total')
         if len(filtered_grasps) == 0:
             if self.log is not None:
@@ -492,7 +492,7 @@ class GraspPlanner:
             bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
 
         for path in paths[1:]:     
-            bot.move(path, [3]) #fast upward motion
+            bot.move(path, [2]) #fast upward motion
             while bot.getTimeToEnd()>0:
                 bot.sync(C, .1)
         # bot.wait(C, forKeyPressed=False, forTimeToEnd=True)

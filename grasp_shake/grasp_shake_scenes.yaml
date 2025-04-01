@@ -2,7 +2,7 @@
 SCENES:
   scenes:
     scene1:
-      - 80
+      - 77
       - 47
       - 676
       - 718
@@ -57,7 +57,7 @@ SCENES:
       rotation: [45, 0, 0]
 OBJECTS:
   object_workspace_ratio: 0.2
-  load_true_mass: False
+  load_true_mass: True
   scale_mass: True
   default_mass: -1
 

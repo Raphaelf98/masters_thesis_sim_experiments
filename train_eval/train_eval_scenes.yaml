@@ -38,7 +38,7 @@ SCENES:
       rotation: [60, 0, 0]
     cylinder:
       idx: 43
-      scale: 0.25
+      scale: 0.4
       rotation: [0, 0, 0]
     box2:
       idx: 67

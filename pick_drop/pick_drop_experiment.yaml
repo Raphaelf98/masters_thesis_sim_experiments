@@ -1,10 +1,10 @@
 MODEL:
-  name: "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
-  spec: "ptv2"
+  name: "GSNet" # "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  spec: #"ptv2"
   config:
   ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
-  run_remote_inference: True
+  run_remote_inference: False
 EXPERIMENT:
   name: pick_drop
   scene_path: scenes/pick_drop_scene.yaml

@@ -39,7 +39,7 @@ class UniversalGrasp:
         width :float
 
 class GSNetInference:
-    def __init__(self):
+    def __init__(self, ckpt_dir):
         parser = argparse.ArgumentParser()
         parser.add_argument('--dataset_root', default='/home/raphael/thesis/graspness_implementation/graspnet')
         parser.add_argument('--checkpoint_path', default='/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar')
@@ -135,7 +135,8 @@ class GSNetInference:
                 'rotation': grasp.rotation_matrix,
                 'score': grasp.score,
                 'translation': grasp.translation,
-                'width': grasp.width
+                'width': grasp.width,
+                'contact_pts': grasp.translation
             })
         
         if visualize:
