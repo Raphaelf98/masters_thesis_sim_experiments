@@ -30,6 +30,8 @@ from utils.utils import *
 from dataclasses import dataclass
 from utils.summary import Summary
 from utils.summary import ExperimentLog
+from utils.remote_client import RemoteModelClient
+
 if __name__ == "__main__":
 
    
@@ -62,24 +64,33 @@ if __name__ == "__main__":
         else:
             print("CUDA is not available. Please check your installation.")
         if MODEL == "ContactGraspNet":
-            if MODEL_SPEC == 'ptv2':
-                pass
-                model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
-            elif MODEL_SPEC == 'ptv3':
-                model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
-            else:
-                model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
+            model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
+
+        elif MODEL == "ContactFormer":
+            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+
         elif MODEL == "GSNet":
             model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
+
         elif MODEL == "OriginalContactGraspNet":
             model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
+
             NotImplementedError("OriginalContactGraspNet is not implemented")
         if model_object:
             model = model_object(ckpt_dir=MODEL_CKPT)
     else:
         print('running remote inference')
         inference_client = RemoteModelClient()
-        inference_client.launch_model_server(0)
+        if MODEL == 'ContactGraspNet':
+            MODEL = 0
+        elif MODEL == 'GSNet':
+            MODEL = 1
+        elif MODEL == 'OriginalContactGraspNet':
+            MODEL = 2
+        elif MODEL == 'ContactFormer':
+            MODEL = 3
+        inference_client.launch_model_server(MODEL)
+
     print(ry.compiled())
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
     summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
@@ -132,7 +143,7 @@ if __name__ == "__main__":
         for i in range(3):
             if CONFIG['EXPERIMENT']['run_remote_inference']:
                 print('running remote inference')
-                grasps = inference_client.request_inference(0, points)
+                grasps = inference_client.request_inference(MODEL, pcloud)
             else: 
                 grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
             experiment_log.log_inference_count()

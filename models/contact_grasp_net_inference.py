@@ -5,16 +5,16 @@ import argparse
 import os
 import sys
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-CONTACT_DIR = os.path.join(os.path.dirname(ROOT_DIR), "contact_graspnet_pt")
+CONTACT_DIR = os.path.join(ROOT_DIR, "contact_graspnet_pt")
 
-
-DATA_PATH = CONTACT_DIR + "/shapenet/models"
-sys.path.append(os.path.join(CONTACT_DIR+"/contact_grasp_net"))
-
+sys.path.append(os.path.join(CONTACT_DIR ,"contact_grasp_net"))
 sys.path.append(CONTACT_DIR)
+
+MODEL_DIR=   ROOT_DIR+"/contact_graspnet_pt/checkpoints/test_model"
+
 from contact_grasp_net import config_parser
 
 from contact_grasp_net.visualization_utils_o3d import visualize_grasps, show_image
@@ -27,7 +27,7 @@ class ContactGraspNetInference:
     def __init__(
         self,
         name: str = None,
-        ckpt_dir: str = 'checkpoints/ptv2-adam-sa',
+        ckpt_dir: str = MODEL_DIR,
         np_path: str = '/test_data/7.npy',
         K: list[float]  = None,
         z_range: list[float] = [0.1, 0.2],  # inactive

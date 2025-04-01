@@ -159,9 +159,11 @@ class GraspPlanner:
         grasp_policies = {"boundary_grasps" : False, "kinematic_cost": True, "target_mask":False}
         self.log = log
         self.policy = GraspPolicy(C, grasp_policies, MODEL, experiment_log=self.log, camera_frame='topCamera')
-        self.MODEL = MODEL
-        self.mode = mode
+        self.MODEL = self.build_model(MODEL)
         
+        self.mode = mode
+    def build_model(self, model):
+        pass
     def launch_model_server(self, model_id):
         """
         Request the remote launcher to start the model server (if not running).

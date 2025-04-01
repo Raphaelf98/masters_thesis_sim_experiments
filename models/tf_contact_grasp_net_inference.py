@@ -5,10 +5,14 @@ import numpy as np
 import time
 import glob
 import cv2
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-sys.path.append(os.path.join(BASE_DIR+"/contact_graspnet/contact_grasp_net"))
-sys.path.append(os.path.join(BASE_DIR+"/contact_graspnet"))
+CONTACT_DIR = os.path.join(ROOT_DIR, "contact_graspnet")
+
+sys.path.append(os.path.join(CONTACT_DIR ,"contact_grasp_net"))
+sys.path.append(CONTACT_DIR)
+
 import tensorflow.compat.v1 as tf
 tf.disable_eager_execution()
 # physical_devices = tf.config.experimental.list_physical_devices('GPU')
@@ -66,7 +70,7 @@ class TFContactGraspNetInference:
             scores[key] = scores[key][filtered_indices]
         return pred_grasps_cam, scores
     
-    def inference(self, pc_full, boundary_pts=None, visualize=False):
+    def predict(self, pc_full, boundary_pts=None, visualize=False):
         """
         Predict 6-DoF grasp distribution for given model and input data
 

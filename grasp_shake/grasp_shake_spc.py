@@ -32,6 +32,7 @@ from utils.utils import *
 from dataclasses import dataclass
 from utils.summary import Summary
 from utils.summary import ExperimentLog
+from utils.remote_client import RemoteClient
 
 if __name__ == "__main__":
     if torch.cuda.is_available():
@@ -59,6 +60,7 @@ if __name__ == "__main__":
     RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
     PHYSIX = CONFIG['PHYSX']
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
+    
     if MODEL == "ContactGraspNet":
         if MODEL_SPEC == 'ptv2':
             pass

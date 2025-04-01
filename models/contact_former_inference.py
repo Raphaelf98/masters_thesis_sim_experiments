@@ -5,10 +5,10 @@ import argparse
 import os
 import sys
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-CONTACT_DIR = os.path.join(os.path.dirname(ROOT_DIR), "contact_former")
+CONTACT_DIR = os.path.join(ROOT_DIR, "contact_former")
 
 
 DATA_PATH = CONTACT_DIR + "/shapenet/models"
@@ -28,7 +28,7 @@ class ContactFormerInference:
     def __init__(
         self,
         name: str = 'ptv2',
-        ckpt_dir: str = 'checkpoints/ptv2-adam-sa',
+        ckpt_dir: str = '/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa',
         np_path: str = '/test_data/7.npy',
         K: list[float] = None,
         z_range: list[float] = [0.1, 0.2],  # inactive
