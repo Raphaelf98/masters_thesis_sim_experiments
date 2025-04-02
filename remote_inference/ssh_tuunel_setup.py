@@ -11,10 +11,10 @@ REMOTE_HOST = "hal-9000.lis.tu-berlin.de"
 # Port mapping (local_port, remote_port)
 PORTS = [
     (5555, 5555),
-    (6010, 6010),  # TFContactGraspNet
-    (6011, 6011),  # GSNet
-    (6012, 6012),  # ContactGraspNet
-    (6013, 6013),  # ContactFormer
+    (5556, 5556),  # TFContactGraspNet
+    (5557, 5557),  # GSNet
+    (5558, 5558),  # ContactGraspNet
+    (5559, 5559),  # ContactFormer
 ]
 
 def is_port_in_use(port):

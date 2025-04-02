@@ -12,10 +12,10 @@ import psutil
 
 # -------- Configuration --------
 MODEL_CONFIGS = {
-    0: ('original_contact_graspnet_env', '/home/raphael/thesis/thesis_experiments/remote_inference/tf_contact_grasp_net_inference.py', 6010),
-    1: ('graspness_cuda_env', '/home/raphael/thesis/thesis_experiments/remote_inference/gsnet_inference.py', 6011),
-    2: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_grasp_net_inference.py', 6012),
-    3: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_former_inference.py', 6013),
+    0: ('original_contact_graspnet_env', '/home/raphael/thesis/thesis_experiments/remote_inference/tf_contact_grasp_net_inference.py', 5556),
+    1: ('graspness_cuda_env', '/home/raphael/thesis/thesis_experiments/remote_inference/gsnet_inference.py', 5557),
+    2: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_grasp_net_inference.py', 5558),
+    3: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_former_inference.py', 5559),
 }
 
 LAUNCHER_PORT = 5555
