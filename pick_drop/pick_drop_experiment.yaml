@@ -10,6 +10,7 @@ EXPERIMENT:
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
   drop_point: [0.0, 0.3, 0.9]
+  run_remote_inference: True
 VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False

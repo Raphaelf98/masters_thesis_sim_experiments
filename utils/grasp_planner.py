@@ -47,7 +47,9 @@ class GraspPolicy:
         print("Removing boundary grasps...")
 
         filtered_grasps = []
+
         for grasp in grasps:
+            print(type(grasp))
             translation = grasp['contact_pts']
             dists = np.linalg.norm(boundary_pts - translation, axis=1)
             if np.any(dists < threshold):

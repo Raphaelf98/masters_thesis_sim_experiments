@@ -7,6 +7,7 @@ REMOTE_HOST = "hal-9000.lis.tu-berlin.de"
 
 # Port mapping (local_port, remote_port)
 PORTS = [
+     (5555, 5555),
     (6000, 6000),  # TFContactGraspNet
     (6007, 6007),  # GSNet
     (6002, 6002),  # ContactGraspNet
