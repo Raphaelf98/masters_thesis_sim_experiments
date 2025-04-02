@@ -19,6 +19,14 @@ class RemoteModelClient:
         """
         Ask the launcher to ensure the model is running.
         """
+        if model_id == 'ContactGraspNet':
+            model_id = 0
+        elif model_id == 'GSNet':
+            model_id = 1
+        elif model_id == 'OriginalContactGraspNet':
+            model_id = 2
+        elif model_id == 'ContactFormer':
+            model_id = 3
         context = zmq.Context()
         socket = context.socket(zmq.REQ)
         socket.connect(self.launcher_address)
@@ -36,6 +44,14 @@ class RemoteModelClient:
         """
         Send point cloud to the model-specific port (hardcoded).
         """
+        if model_id == 'ContactGraspNet':
+            model_id = 0
+        elif model_id == 'GSNet':
+            model_id = 1
+        elif model_id == 'OriginalContactGraspNet':
+            model_id = 2
+        elif model_id == 'ContactFormer':
+            model_id = 3
         if model_id not in MODEL_PORTS:
             raise ValueError(f"[Client] Unknown model ID {model_id}. Valid IDs: {list(MODEL_PORTS.keys())}")
 

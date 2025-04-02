@@ -88,7 +88,7 @@ class TFContactGraspNetInference:
 
        
         print('Generating Grasps...')
-        pred_grasps_cam, scores, contact_pts, gripper_openings = self.grasp_estimator.predict_scene_grasps(self.sess, pc_full) 
+        pred_grasps_cam, scores, contact_pts, _ = self.grasp_estimator.predict_scene_grasps(self.sess, pc_full) 
 
 
         # Visualize results     
@@ -97,7 +97,7 @@ class TFContactGraspNetInference:
             sorted_indices = np.argsort(scores[key])[::-1]
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
-            gripper_openings[key] = gripper_openings[key][sorted_indices]
+            # gripper_openings[key] = gripper_openings[key][sorted_indices]
 
         uni_grasp_list = []
         if boundary_pts is not None:
@@ -108,7 +108,7 @@ class TFContactGraspNetInference:
             #TODO figure out depth, height, object_id
             grasp_array = pred_grasps_cam[key]
             scores_array = scores[key]
-            gripper_openings_array = gripper_openings[key]
+            # gripper_openings_array = gripper_openings[key]
 
             contact_pts_array = contact_pts[key]
             for i in range(len(grasp_array)):
@@ -119,7 +119,7 @@ class TFContactGraspNetInference:
                             'rotation': grasp_array[i][:3,:3],
                             'score': scores_array[i],
                             'translation': grasp_array[i][:3,3],
-                            'width': gripper_openings_array[i],
+                            'width': None,
                             'contact_pts': contact_pts_array[i]
                         })
         

@@ -320,8 +320,20 @@ def dynamic_import(model_name, module_name, experiment_dir):
 def get_model_quat_offset(model):
     if model == "ContactGraspNet":
         quat_trafo = getQuaternionFromRotation(0,180,0)
+    if model == "ContactFormer":
+        quat_trafo = getQuaternionFromRotation(0,180,0)
     elif model == "GSNet":
         quat_trafo = getQuaternionFromRotation(90,-90,0)
     elif model == "OriginalContactGraspNet":
         quat_trafo = getQuaternionFromRotation(0,0,180)
     return quat_trafo
+def get_model_grasp_offset(model):
+    if model == "ContactGraspNet":
+        grasp_offset = 0.01
+    if model == "ContactFormer":
+        grasp_offset = 0.01
+    elif model == "GSNet":
+        grasp_offset = 0
+    elif model == "OriginalContactGraspNet":
+        grasp_offset = 0.01
+    return grasp_offset

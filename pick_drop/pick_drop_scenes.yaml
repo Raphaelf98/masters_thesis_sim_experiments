@@ -24,38 +24,38 @@ SCENES:
       - 4
       - 5
   evaluation:
-    speaker:
-      idx: 16
-      scale: 1 #0.12
-      rotation: [14, 0, 0]
-    cube:
-      idx: 77
-      scale: 1.0
-      rotation: [10, -45, -45]
-    box:
-      idx: 26
-      scale: 0.7
-      rotation: [60, 0, 0]
-    cylinder:
-      idx: 43
-      scale: 0.25
-      rotation: [0, 0, 0]
-    box2:
-      idx: 67
-      scale: 0.8
-      rotation: [90, 90, 0]
-    can:
-      idx: 80
-      scale: 1.2
-      rotation: [0, 0, 0]
-    book:
-      idx: 82
-      scale: 1.4
-      rotation: [90, 80, 0]
-    mug:
-      idx: 180
-      scale: 1.0
-      rotation: [90, 0, 0]
+    # speaker:
+    #   idx: 16
+    #   scale: 1 #0.12
+    #   rotation: [14, 0, 0]
+    # cube:
+    #   idx: 77
+    #   scale: 1.0
+    #   rotation: [10, -45, -45]
+    # box:
+    #   idx: 26
+    #   scale: 0.7
+    #   rotation: [60, 0, 0]
+    # cylinder:
+    #   idx: 43
+    #   scale: 0.25
+    #   rotation: [0, 0, 0]
+    # box2:
+    #   idx: 67
+    #   scale: 0.8
+    #   rotation: [90, 90, 0]
+    # can:
+    #   idx: 80
+    #   scale: 1.2
+    #   rotation: [0, 0, 0]
+    # book:
+    #   idx: 82
+    #   scale: 1.4
+    #   rotation: [90, 80, 0]
+    # mug:
+    #   idx: 180
+    #   scale: 1.0
+    #   rotation: [90, 0, 0]
     bottle:
       idx: 85
       scale: 1.6

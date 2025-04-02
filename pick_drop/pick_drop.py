@@ -81,14 +81,7 @@ if __name__ == "__main__":
     else:
         print('running remote inference')
         inference_client = RemoteModelClient()
-        if MODEL == 'ContactGraspNet':
-            MODEL = 0
-        elif MODEL == 'GSNet':
-            MODEL = 1
-        elif MODEL == 'OriginalContactGraspNet':
-            MODEL = 2
-        elif MODEL == 'ContactFormer':
-            MODEL = 3
+        
         inference_client.launch_model_server(MODEL)
 
     print(ry.compiled())
@@ -143,7 +136,7 @@ if __name__ == "__main__":
         for i in range(3):
             if CONFIG['EXPERIMENT']['run_remote_inference']:
                 print('running remote inference')
-                grasps = inference_client.request_inference(MODEL, pcloud)
+                grasps, pcl = inference_client.request_inference(MODEL, pcloud)
             else: 
                 grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
             experiment_log.log_inference_count()
@@ -161,7 +154,7 @@ if __name__ == "__main__":
                 continue
                
             planner.execute(C, bot, path, back_path, grasp_width=0.01)
-            planner.evaluate_grasp(C,frame)
+            planner.evaluate_pick_drop_grasp(C,frame)
             time.sleep(2)
             print('Grasp was successful')
             break

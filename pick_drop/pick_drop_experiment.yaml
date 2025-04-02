@@ -1,5 +1,5 @@
 MODEL:
-  name: "GSNet" # "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  name: "OriginalContactGraspNet" #"ContactGraspNet"  # "GSNet" # #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
   spec: #"ptv2"
   config:
   ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
@@ -12,7 +12,7 @@ EXPERIMENT:
   drop_point: [0.0, 0.3, 0.9]
   run_remote_inference: True
 VISUALIZATION:
-  visualize_candidates_o3d: False
+  visualize_candidates_o3d: True
   visualize_best_o3d: False
   visualize_view: False
   run_headless: True
