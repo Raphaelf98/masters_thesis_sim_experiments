@@ -4,10 +4,10 @@ import pickle
 
 # Static port mapping (must match what's in the server/launcher)
 MODEL_PORTS = {
-    0: 6000,  # TFContactGraspNet
-    1: 6007,  # GSNet
-    2: 6002,  # ContactGraspNet
-    3: 6003,  # ContactFormer
+    0: 5556,  # TFContactGraspNet
+    1: 5557,  # GSNet
+    2: 5558,  # ContactGraspNet
+    3: 5559,  # ContactFormer
 }
 
 class RemoteModelClient:
@@ -19,11 +19,11 @@ class RemoteModelClient:
         """
         Ask the launcher to ensure the model is running.
         """
-        if model_id == 'ContactGraspNet':
+        if model_id == 'OriginalContactGraspNet':
             model_id = 0
         elif model_id == 'GSNet':
             model_id = 1
-        elif model_id == 'OriginalContactGraspNet':
+        elif model_id == 'ContactGraspNet':
             model_id = 2
         elif model_id == 'ContactFormer':
             model_id = 3
@@ -45,11 +45,11 @@ class RemoteModelClient:
         Send point cloud to the model-specific port (hardcoded).
         """
         if model_id == 'ContactGraspNet':
-            model_id = 0
+            model_id = 2
         elif model_id == 'GSNet':
             model_id = 1
         elif model_id == 'OriginalContactGraspNet':
-            model_id = 2
+            model_id = 0
         elif model_id == 'ContactFormer':
             model_id = 3
         if model_id not in MODEL_PORTS:

@@ -1,5 +1,5 @@
 MODEL:
-  name: "OriginalContactGraspNet" #"ContactGraspNet"  # "GSNet" # #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  name: ContactFormer #"GSNet" # "OriginalContactGraspNet" # "ContactGraspNet"  #"ContactGraspNet"  ##"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
   spec: #"ptv2"
   config:
   ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  

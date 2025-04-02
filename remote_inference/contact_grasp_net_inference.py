@@ -38,7 +38,7 @@ while True:
         boundary = data.get('boundary_pts', None)
 
         print("[Model Server] Running inference...")
-        reply = model.cgn_predict(pcd)
+        reply = model.predict(pcd)
 
         # reply = {
         #     'model_identifier': "ContactGraspNet",
