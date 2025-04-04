@@ -11,13 +11,22 @@ import trimesh as tri
 import rtree
 import shutil
 from utils.utils import getQuaternionFromRotation, rotate_mesh, convert_to_set
-
+import time
 class ShapenetSceneBuilder:
-    def __init__(self, path_to_shapenet: str, shapenet_config: dict, seed: int = 22):
+    def __init__(self, path_to_shapenet: str, shapenet_config: dict,load_scene=False, seed: int = 22):
+        if load_scene:
+            self.shapenet_objects = shapenet_config['SCENES']['scenes']
+            self.load_scene = load_scene
+        else:
+            self.shapenet_objects = shapenet_config['SCENES']['evaluation']
+
         self.object_workspace_ratio = shapenet_config.get('OBJECTS', {}).get('object_workspace_ratio')
         self.set_true_mass = shapenet_config.get('OBJECTS', {}).get('load_true_mass')
         self.scale_mass = shapenet_config.get('OBJECTS', {}).get('scale_mass')
         self.default_mass = shapenet_config.get('OBJECTS', {}).get('default_mass')
+        self.load_inertia = shapenet_config.get('OBJECTS', {}).get('load_inertia')
+        self.scale_inertia = shapenet_config.get('OBJECTS', {}).get('load_inertia')
+
         self.centering = shapenet_config.get('SETTINGS', {}).get('position_centering')
         self.center_radius = shapenet_config.get('SETTINGS', {}).get('centering_radius')
         self.rng = np.random.default_rng(seed)
@@ -29,9 +38,12 @@ class ShapenetSceneBuilder:
 
         self.placed_aabbs = []
         self.placed_meshes = []
+        self.meshes = []
         self.placed_positions = []
+        self.convex_parts = []
         self.rotations = []
         self.masses=[]
+        self.inertias = []
         self.object_idcs=[]
         self.object_colors = []
         self.vertex_colors = []
@@ -145,14 +157,16 @@ class ShapenetSceneBuilder:
     def delete_scene(self):
         self.placed_aabbs = []
         self.placed_meshes = []
+        self.meshes = []
         self.placed_positions = []
+        self.convex_parts = []
         self.rotations = []
         self.masses=[]
+        self.inertias = []
         self.object_idcs=[]
         self.object_colors = []
         self.vertex_colors = []
         self.o3d_meshes = []
-       
         self.updated_h5s = []
         self.files = []
 
@@ -313,10 +327,10 @@ class ShapenetSceneBuilder:
             f.create_dataset('mesh/faces', data=mesh.faces, compression='gzip')
         return target_h5_path
     def preview_meshes_one_by_one(self, max_objects=800):
-    
+        idx = [0]
+        last_call_time = [0]
 
-        idx = [0]  # mutable index for callback
-        mesh = self.get_mesh_from_file(idx[0])
+        mesh, _ = self.get_mesh_from_file(idx[0])
         if mesh is None:
             print(f"Could not load mesh at index {idx[0]}")
             return
@@ -331,6 +345,11 @@ class ShapenetSceneBuilder:
         vis.add_geometry(current_mesh)
 
         def next_mesh(vis):
+            now = time.time()
+            if now - last_call_time[0] < 0.2:
+                return False  # Skip if called too soon after the last one
+            last_call_time[0] = now
+
             idx[0] += 1
             if idx[0] >= max_objects:
                 print("Reached the end of mesh list.")
@@ -338,7 +357,7 @@ class ShapenetSceneBuilder:
                 return False
 
             try:
-                mesh = self.get_mesh_from_file(idx[0])
+                mesh, _ = self.get_mesh_from_file(idx[0])
                 current_mesh.vertices = o3d.utility.Vector3dVector(mesh.vertices)
                 current_mesh.triangles = o3d.utility.Vector3iVector(mesh.faces)
                 current_mesh.compute_vertex_normals()
@@ -351,7 +370,6 @@ class ShapenetSceneBuilder:
                 print(f"Failed to load mesh {idx[0]}: {e}")
             return False
 
-        # Register spacebar (key code 32) to load the next mesh
         vis.register_key_callback(32, next_mesh)
 
         print("Press SPACEBAR to load the next mesh.")
@@ -365,11 +383,11 @@ class ShapenetSceneBuilder:
         - index (int): Index of the mesh to load and display.
         """
         try:
-            mesh = self.get_mesh_from_file(index)
+            mesh, _ = self.get_mesh_from_file(index)
             if mesh is None:
                 print(f"Mesh at index {index} could not be loaded.")
                 return
-
+            print(f"Loaded mesh at index {index}: {mesh}")
             # Convert to Open3D TriangleMesh
             o3d_mesh = o3d.geometry.TriangleMesh()
             o3d_mesh.vertices = o3d.utility.Vector3dVector(mesh.vertices)
@@ -396,12 +414,16 @@ class ShapenetSceneBuilder:
             decomp_parts = h5["decomp/parts"][:]
             decomp_vertices = h5["decomp/vertices"][:]
             decomp_faces = h5["decomp/faces"][:]
+            parts = h5["decomp/parts"][:]
             mass = h5["inertia/mass"][:][0]
+            
+            inertia = h5["inertia/tensor"][:]
+
             if "colors" in h5["decomp"].keys():
                 color = h5["decomp/colors"][:]
             else:
                 color = None
-        return trimesh.Trimesh(vertices=decomp_vertices, faces=decomp_faces, process=False),trimesh.Trimesh(vertices=vertices, faces=faces, process=False), color, mass
+        return trimesh.Trimesh(vertices=decomp_vertices, faces=decomp_faces, process=False),trimesh.Trimesh(vertices=vertices, faces=faces, process=False), parts, color, mass, inertia
     def is_inside_workspace_body(self, mesh: trimesh.Trimesh) -> bool:
         """
         Check if a mesh is fully inside the 3D workspace volume defined by a convex hull
@@ -491,11 +513,11 @@ class ShapenetSceneBuilder:
                     aabb[0, 1] >= min_y and aabb[1, 1] <= max_y)
    
     def get_mesh_from_file(self, object_id: int) -> trimesh.Trimesh:
-        decomp_mesh,mesh, colors, mass = self.load_mesh_from_file(object_id)
+        decomp_mesh,mesh, parts, colors, mass, inertia = self.load_mesh_from_file(object_id)
         return mesh, mass
 
     def place_object(self, object_id: int, scale: float= 0, rotation=[0, 0, 0], max_attempts: int = 200) -> bool:
-        decomp_mesh,mesh, colors,mass = self.load_mesh_from_file(object_id)
+        decomp_mesh, mesh, parts, colors, mass, inertia = self.load_mesh_from_file(object_id)
    
         if self.object_workspace_ratio is not None:
             max_object_dim = self.object_workspace_ratio * self.workspace_dims[0]
@@ -507,6 +529,9 @@ class ShapenetSceneBuilder:
             mesh.apply_scale(scale)
             if self.scale_mass:
                 mass = mass*scale
+
+        if self.load_inertia and self.scale_inertia:
+            NotImplementedError("Scaling inertia not implemented yet")
 
         
         mesh_rotated = rotate_mesh(mesh, *rotation)
@@ -555,19 +580,35 @@ class ShapenetSceneBuilder:
                         self.placed_positions.append(position)
                         self.object_idcs.append(object_id)
                         self.object_colors.append(colors)
+                        self.convex_parts.append(parts)
                         self.updated_h5s.append(self.update_h5_with_trimesh(decomp_mesh, mesh, self.get_path_to_object(object_id), "shapenet/tmp"))
-                        self.masses.append(mass)
+                        if self.set_true_mass:
+                            self.masses.append(mass)
+                        else:
+                            self.masses.append(self.default_mass)
+                        if self.load_inertia:
+                            self.inertias.append(inertia)    
+                        else:
+                            self.inertias.append(np.eye(3))
                         if rotation is not None: 
                             self.rotations.append(rotation)
                         return True
                 else:
                     # mesh.visual.colors = (colors * 255).astype(np.uint8)  # store in trimesh for consistency
                     self.placed_meshes.append(mesh)
+                    self.convex_parts.append(parts)
                     self.placed_aabbs.append(aabb)
                     self.placed_positions.append(position)
                     self.object_idcs.append(object_id)
                     self.object_colors.append(colors)
-                    self.masses.append(mass)
+                    if self.set_true_mass:
+                        self.masses.append(mass)
+                    else:
+                        self.masses.append(self.default_mass)
+                    if self.load_inertia:
+                        self.inertias.append(inertia)    
+                    else:
+                        self.inertias.append(np.eye(3))
                     if rotation is not None: 
                             self.rotations.append(rotation)
                     return True
@@ -577,8 +618,12 @@ class ShapenetSceneBuilder:
 
     def place_multiple_objects(self, object_ids: list[int]) -> None:
         
-        for obj_id in object_ids:
-            self.place_object(obj_id)
+        for _, object in object_ids.items():
+            object_idx = object["idx"]
+            object_scale = object["scale"]
+            object_rotation = object["rotation"]
+        
+            self.place_object(object_idx, object_scale, object_rotation)
 
 
     def face_to_vertex_colors(self,vertices, faces, face_colors):
@@ -593,7 +638,7 @@ class ShapenetSceneBuilder:
             vertex_colors[vid] = np.mean(colors, axis=0)
 
         return vertex_colors
-    def log_scene_details(self, object_config: dict):
+    def log_scene_details(self, object_config: dict=None):
         """
         Log object placement details including name, position, rotation, translation, scale, and mass.
         
@@ -617,7 +662,7 @@ class ShapenetSceneBuilder:
             position = self.placed_positions[i]
             rotation = self.rotations[i] if i < len(self.rotations) else (0, 0, 0)
             translation = position - self.workspace_origin
-            scale = object_config[object_name].get('scale', 1.0)
+            scale = object_config [object_name].get('scale', 1.0)
             mass = self.masses[i]
 
             print(f"Object:     {object_name}")
@@ -627,6 +672,7 @@ class ShapenetSceneBuilder:
             print(f"  Translation:{translation}")
             print(f"  Scaling:    {scale}")
             print(f"  Mass:       {mass:.4f}")
+            print(f"  Inertia:    {self.inertias[i]}")
             print("-----------------------------------")
     def render_scene(self):
         
@@ -721,7 +767,7 @@ class ShapenetSceneBuilder:
             # print(f'mesh_{self.object_idcs[object_idx]}')
             # print(f'/shapenet/models/{self.files[object_idx]}')
             with h5py.File(self.updated_h5s[object_idx], "r") as h5:
-                # print(h5["mesh"].keys())
+                print(h5["mesh"].keys())
                 # print(h5["decomp"].keys())
                 vertices = h5["mesh/vertices"][:]
                 faces = h5["mesh/faces"][:]
@@ -744,7 +790,12 @@ class ShapenetSceneBuilder:
                 alpha, beta, gamma = self.rotations[object_idx]
             else:
                 alpha, beta, gamma = 0, 0, 0
-            C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
+            print('OBJECT INERTIA:', self.inertias[object_idx])
+            if ry.__version__ == '0.2.9.dev2':
+                converted_colors = self.object_colors[object_idx]
+                C.addFrame(f'mesh_{self.object_idcs[object_idx]}').setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors).setMass(mass,self.inertias[object_idx]).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
+            else:
+                C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
         return frames
     

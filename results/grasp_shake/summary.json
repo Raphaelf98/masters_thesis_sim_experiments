@@ -1,0 +1,22 @@
+[
+  {
+    "name": "can",
+    "scene": {
+      "idx": 65,
+      "scale": 1,
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "num_inferences": 1,
+    "count_per_scene": 0,
+    "boundary_grasps": [],
+    "total_grasps": [],
+    "komo_cost": [],
+    "optimal_grasps": [],
+    "successful_grasps": 1,
+    "inhand_movement": 0.0001451077953759511
+  }
+]

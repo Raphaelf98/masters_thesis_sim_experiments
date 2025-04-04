@@ -1,5 +1,5 @@
 MODEL:
-  name: ContactFormer #"GSNet" # "OriginalContactGraspNet" # "ContactGraspNet"  #"ContactGraspNet"  ##"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+  name: OriginalContactGraspNet #ContactGraspNet #ContactFormer #"GSNet" # "OriginalContactGraspNet" # "ContactGraspNet"  #"ContactGraspNet"  ##"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
   spec: #"ptv2"
   config:
   ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
@@ -9,22 +9,29 @@ EXPERIMENT:
   name: pick_drop
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
-  drop_point: [0.0, 0.3, 0.9]
+  drop_point: [0.0, 0.3, 1.4]
   run_remote_inference: True
+  max_num_picks : 3
+  max_inference_attempts: 3
+
 VISUALIZATION:
   visualize_candidates_o3d: True
   visualize_best_o3d: False
   visualize_view: False
-  run_headless: True
+  run_headless: False
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
   real_camera_frame: realsense_cam_frame
   simulation_camera_frame: topCamera
   gripper: l_gripper
+  gripper_grasp_direction_offset: 0.01
+BOTOP:
+  time_upward_motion: 3
+  time_approach_motion: 3
 PHYSX:
   angularDamping: 0.1
-  defaultFriction: 2.0       # reduce -> slip
+  defaultFriction: 3.0       # reduce -> slip
   defaultRestitution: 0.3    # quit bouncy
   motorKp: 1000.0
   motorKd: 100.0

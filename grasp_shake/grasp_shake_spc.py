@@ -9,7 +9,6 @@ import argparse
 from pathlib import Path
 import sys
 import importlib.util
-import torch
 import time
 
 
@@ -32,17 +31,10 @@ from utils.utils import *
 from dataclasses import dataclass
 from utils.summary import Summary
 from utils.summary import ExperimentLog
-from utils.remote_client import RemoteClient
+from utils.remote_client import RemoteModelClient
 
 if __name__ == "__main__":
-    if torch.cuda.is_available():
-        print("CUDA is available! 🎉")
-        print(f"CUDA Device Name: {torch.cuda.get_device_name(0)}")
-        print(f"CUDA Device Count: {torch.cuda.device_count()}")
-        print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
-        print("CUDA version:", torch.version.cuda)
-    else:
-        print("CUDA is not available. Please check your installation.")
+   
 
     base_path = Path(__file__).resolve().parent
     transformer_config_path = base_path / "transformer_config.yaml"
@@ -58,50 +50,82 @@ if __name__ == "__main__":
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
     RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
+    OBJECTS = SCENES["SCENES"]['evaluation']
+
     PHYSIX = CONFIG['PHYSX']
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
-    
-    if MODEL == "ContactGraspNet":
-        if MODEL_SPEC == 'ptv2':
-            pass
-            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
-        elif MODEL_SPEC == 'ptv3':
-            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+    SEED = CONFIG['SEED']
+
+    model_object = None
+    if not CONFIG['MODEL']['run_remote_inference']:
+        import torch
+        if torch.cuda.is_available():
+            print("CUDA is available! 🎉")
+            print(f"CUDA Device Name: {torch.cuda.get_device_name(0)}")
+            print(f"CUDA Device Count: {torch.cuda.device_count()}")
+            print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
+            print("CUDA version:", torch.version.cuda)
         else:
+            print("CUDA is not available. Please check your installation.")
+        if MODEL == "ContactGraspNet":
             model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
-    elif MODEL == "GSNet":
-        model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
-    elif MODEL == "OriginalContactGraspNet":
-        model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
-        # NotImplementedError("OriginalContactGraspNet is not implemented")
+
+        elif MODEL == "ContactFormer":
+            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+
+        elif MODEL == "GSNet":
+            model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
+
+        elif MODEL == "OriginalContactGraspNet":
+            model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
+
+            NotImplementedError("OriginalContactGraspNet is not implemented")
+        if model_object:
+            model = model_object(ckpt_dir=MODEL_CKPT)
+    else:
+        print('running remote inference')
+        inference_client = RemoteModelClient()
+        
+        inference_client.launch_model_server(MODEL)
+
    
     print(ry.compiled())
    
-
-    model = model_object(ckpt_dir=MODEL_CKPT)
+    builder = ShapenetSceneBuilder(DATA_PATH, SCENES, load_scene=True)#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
+    summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
     
-    builder = ShapenetSceneBuilder(DATA_PATH, SCENES)#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
     C = ry.Config()
     ry.params_add(PHYSIX)
-     
+
+    # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
     C.addFrame('O').setPosition([0,0,0]).setShape(ry.ST.marker, [.1]).setQuaternion(getQuaternionFromRotation(0,0,90))
      
-    C.view(True)
+    C.view(False)
     bot = ry.BotOp(C, useRealRobot=False)
     bot.sync(C, 2)
     builder.initialize_workspace(C,bot=bot)
-    for name, scene in SCENES["SCENES"]["scenes"].items():
+    del bot
+    del C 
+    time.sleep(2)
+    for name, object in OBJECTS.items():
 
-        experiment_log = ExperimentLog(name, scene)
+        experiment_log = ExperimentLog(name, object)
         C = ry.Config()
-        planner = GraspPlanner(C,log=experiment_log, MODEL=MODEL)
+        planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL)
         ry.params_add(PHYSIX)
+        # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
 
-        builder.place_multiple_objects(scene)
+        object_idx = object["idx"]
+        object_scale = object["scale"]
+        object_rotation = object["rotation"]
+        
+        builder.place_object(object_idx, object_scale, object_rotation)
+
         builder.render_scene()
-        builder.add_objects_to_scene(C)
+        frame = builder.add_objects_to_scene(C)
+        builder.log_scene_details(OBJECTS)
         builder.delete_scene()
       
         C.view(not RUN_HEADLESS)
@@ -113,8 +137,8 @@ if __name__ == "__main__":
             C.view(True)
         else:
             C.view(False)
-
-        while True:
+        put_next_object = False
+        for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
             image, depth, points = bot.getImageDepthPcl("topCamera")
             boundary_points = remove_boundary_points(points)
 
@@ -128,9 +152,16 @@ if __name__ == "__main__":
 
         
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
-            for i in range(EXPERIMENT_CONFIG['max_inference_attempts']):
+            paths = None
+            for _ in range(EXPERIMENT_CONFIG['max_inference_attempts']):
                 bot.sync(C, 2)
-                grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+
+                if CONFIG['MODEL']['run_remote_inference']:
+                    print('running remote inference')
+                    grasps, pcl = inference_client.request_inference(MODEL, pcloud)
+                else: 
+                    grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+
                 experiment_log.log_inference_count()
                 np.savez('grasps.npz', grasps=grasps)
                 # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
@@ -143,68 +174,34 @@ if __name__ == "__main__":
                 if paths is None:
                     print('running inference again - no path could be found' )
                     continue
-
-                C.view(True)
-                # path, back_path = planner.get_komo_path(C, grasp_rotation, grasp_translation,  grasp_depth)
-                if planner.execute_grasp_shake(C, bot,paths):
-                    time.sleep(2)
+                else:
+                    print('Path and grasp found')
                     break
-                    # planner.robot_grasp(C, path, back_path)
+            if paths is None or len(grasps)==0:
+                if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+                    print("No grasps for object found, switching objects .. ")
+                else:        
+                    print("No grasps for object found, regenerate pointcloud .. ")
+                continue
+            else:
+                planner.execute_grasp(C, bot,paths)
+                object_frame = C.getFrame(frame[0]).getPosition()
+                gripper_mesh = C.getFrame('l_gripper').getPosition()
+                pre_shake_offset = np.linalg.norm(object_frame-gripper_mesh)
+                planner.execute_shake(C, bot, paths)
+                grasp_success = planner.evaluate_grasp_shake(C, frame, pre_shake_offset)
+                planner.execute_drop(C, bot)
+                if grasp_success:
+                    break
+                else:
+                    if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+                        print(f"No successful grasps in {CONFIG['EXPERIMENT']['max_num_picks']} attempts for object found, switching objects .. ")
+                    else:
+                        print('Grasp failed, trying again')
             
-        
+        summary.add_experiment(experiment_log)
         del bot
         del C 
         time.sleep(2)
-        # C.view(True)
-        # if MODEL == "ContactGraspNet":
-        #     quat_trafo = getQuaternionFromRotation(0,180,0)
-        # elif MODEL == "GSNet":
-        #     quat_trafo = getQuaternionFromRotation(90,-90,0)
-        # elif MODEL == "OriginalContactGraspNet":
-        #     quat_trafo = getQuaternionFromRotation(0,0,180)
-        
-
-        # grasp_goal = C.addFrame('grasp','pcl' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-        '''
-        # if client_input['model_id'] == TF_CONTACT_GRASPNET:
-        #     output = tf_cgn.inference(client_input['point_cloud'], boundary_pts=client_input['boundary_pts'])
-        # C.view(True, 'CGN grasp')
-        
-        grasp_goal = C.addFrame('grasp','pcl' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
-
-        # C.addFrame('grasp') \
-        # .setShape(ry.ST.marker, [.3]) \
-        # .setPosition(pose[0:3]) \
-        # .setQuaternion(pose[3:7])
-
-        # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
-        offset_rotation = getQuaternionFromRotation(-90,0,0)
-        gripper_quat= QuaternionProduct(grasp_goal.getQuaternion(),offset_rotation)
-
-        # C.getFrame('l_gripper') \
-        # .setPosition(grasp_goal.getPosition()) \
-        # .setQuaternion(gripper_quat)
-        C.addFrame('pre_grasp') \
-        .setPosition(grasp_goal.getPosition()) \
-        .setQuaternion(gripper_quat).setShape(ry.ST.marker, [.1])
-        pose = np.concatenate([grasp_goal.getPosition(), gripper_quat])
-        C.view(True)
-        
-        way2 = C.addFrame('way2','pre_grasp').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp_depth])
-        path_forth, path_back = planner.plan(C, 'way2',grasp_depth )
-        planner.execute(C, bot, path_forth, path_back)    
-        # SG.getConfig().view(True, 'after gripper pose set')
-        # f = SG.getConfig().getFrame('l_gripper')
-        # offset_pos = grasp_goal.getPosition() 
-        # #offset_pos[2] += 0.06
-        # f.setPosition(offset_pos).setQuaternion(gripper_quat)
-        # print('gripper pose:', f.getPosition())
-        # print('gripper pose:', C.getFrame('l_gripper').getPosition())
-
-        # SG.getConfig().view(True, 'after gripper pose fixed by Sayantan')
-
-        # scores = SG.evaluateGrasp()
-        # print(f'valid: {min(scores)>0.}\n  scores: {scores}\n')
-        # SG.getConfig().view(True, 'after evaluation')'
-        '''
-        
+        summary.summary()
+    summary.save()

@@ -45,7 +45,7 @@ class ExperimentLog:
             "total_grasps": [],
             "komo_cost": [],
             "optimal_grasps": [],
-            "successful_grasps": []
+            "successful_grasps": 0
         }
 
     def log_inference_count(self):
@@ -56,12 +56,13 @@ class ExperimentLog:
         self.data["total_grasps"].append(total_grasps)
         self.data["boundary_grasps"].append(boundary_grasps)
         self.data["optimal_grasps"].append(optimal_grasp)
-
+    def log_inhand_movement(self, inhand_movement):
+        self.data["inhand_movement"] = inhand_movement
     def log_komo_cost(self, cost):
         self.data["komo_cost"].append(cost)
 
     def log_successful_grasps(self, metric):
-        self.data["successful_grasps"] = metric
+        self.data["successful_grasps"] += metric
 
     def to_dict(self):
         return self.data
@@ -84,6 +85,7 @@ class Summary:
             print(f"Total Grasps: {len(exp['total_grasps'])}")
             print(f"Boundary Grasps: {len(exp['boundary_grasps'])}")
             print(f"Successful Grasps: {exp['successful_grasps']}")
+            print(f"Inhand Movement: {exp['inhand_movement']}") if 'inhand_movement' in exp else 'N/A'
             print("---")
 
     def save(self, filename="summary.json"):

@@ -51,7 +51,9 @@ if __name__ == "__main__":
     RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
     OBJECTS = SHAPENET_CONFIG["SCENES"]['evaluation']
     PHYSIX = CONFIG['PHYSX']
+    BOTSIM = CONFIG['BOTSIM']
     SEED = CONFIG['SEED']
+    
     model_object = None
     if not CONFIG['EXPERIMENT']['run_remote_inference']:
         import torch
@@ -101,8 +103,17 @@ if __name__ == "__main__":
         experiment_log = ExperimentLog(name, object)
         
         C = ry.Config()
-        ry.params_add(PHYSIX)
-        planner = GraspPlanner(C, log=experiment_log, MODEL=MODEL) 
+        # ry.params_add(PHYSIX )
+        ry.params_add({
+        'physx/angularDamping': 0.1,
+        'physx/defaultFriction': 3.,  #reduce -> slip
+        'physx/defaultRestitution': .7, #quit bouncy
+        'physx/motorKp': 1000.,
+        'physx/motorKd': 100.,
+        'botsim/hyperSpeed': 1.,
+        'botsim/verbose': 4}) #1 to see simulation display (not
+        # ry.params_add(BOTSIM)
+        planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL) 
         
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
         bot = ry.BotOp(C, useRealRobot=False)
@@ -115,54 +126,80 @@ if __name__ == "__main__":
         builder.place_object(object_idx, object_scale, object_rotation)
         builder.render_scene()
         frame = builder.add_objects_to_scene(C)
+        builder.log_scene_details()
         builder.delete_scene()
      
-        C.view(not RUN_HEADLESS)
-        bot = ry.BotOp(C, useRealRobot=False)
-        bot.sync(C, 2)
-        if VISUALIZE_VIEW and not RUN_HEADLESS:
-            C.view(True)
-        else:
-            C.view(False)
-        image, depth, points = bot.getImageDepthPcl("topCamera")
-        boundary_points = remove_boundary_points(points)
-        pcloud= convert_to_set(points)
-        C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
         
-        if VISUALIZE_VIEW and not RUN_HEADLESS:
-            C.view(True)
-        else:
-            C.view(False)
-        for i in range(3):
-            if CONFIG['EXPERIMENT']['run_remote_inference']:
-                print('running remote inference')
-                grasps, pcl = inference_client.request_inference(MODEL, pcloud)
-            else: 
-                grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
-            experiment_log.log_inference_count()
-            #np.savez('grasps.npz', grasps=grasps)
-            # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
-            if VISUALIZE_BEST and not RUN_HEADLESS:
-                o3d_visualize(grasps[0], pcl)
-            if len(grasps)==0:
-                print("No grasps found")
+        for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
+            C.view(not RUN_HEADLESS)
+            bot = ry.BotOp(C, useRealRobot=False)
+            bot.sync(C, 2)
+            if VISUALIZE_VIEW and not RUN_HEADLESS:
+                C.view(True)
+            else:
+                C.view(False)
+            image, depth, points = bot.getImageDepthPcl("topCamera")
+            boundary_points = remove_boundary_points(points)
+            pcloud= convert_to_set(points)
+            C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
+            
+            if VISUALIZE_VIEW and not RUN_HEADLESS:
+                C.view(True)
+            else:
+                C.view(False)
+            path, back_path = None, None
+            for _ in range(CONFIG['EXPERIMENT']['max_inference_attempts']):
+                if CONFIG['EXPERIMENT']['run_remote_inference']:
+                    print('running remote inference')
+                    grasps, pcl = inference_client.request_inference(MODEL, pcloud)
+                else: 
+                    grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+
+                experiment_log.log_inference_count()
+                #np.savez('grasps.npz', grasps=grasps)
+                # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
+                if VISUALIZE_BEST and not RUN_HEADLESS:
+                    o3d_visualize(grasps[0], pcl)
+                if len(grasps)==0:
+                    print("No grasps found ")
+                    continue
+                else:
+                    print("Grasps found")
+                    
+                path, back_path = planner.pick_drop_plan(C,grasps, boundary_points=boundary_points, drop_point=CONFIG['EXPERIMENT']['drop_point'], VIEW=not RUN_HEADLESS)
+                if path is None and back_path is None:
+                    print('running inference again')    
+                    continue
+                else:
+                    print('Path and grasp found')
+                    break
+            
+            if path is None and back_path is None or len(grasps)==0:
+                if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+                    print("No grasps for object found, switching objects .. ")
+                else:        
+                    print("No grasps for object found, regenerate pointcloud .. ")
                 continue
-           
-            path, back_path = planner.pick_drop_plan(C,grasps, boundary_points=boundary_points, drop_point=CONFIG['EXPERIMENT']['drop_point'], VIEW=not RUN_HEADLESS)
-            if path is None and back_path is None:
-                print('running inference again')    
-                continue
-               
-            planner.execute(C, bot, path, back_path, grasp_width=0.01)
-            planner.evaluate_pick_drop_grasp(C,frame)
-            time.sleep(2)
-            print('Grasp was successful')
-            break
+            else:
+                planner.execute_pick(C, bot, path, back_path)
+                grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
+                planner.execute_drop(C, bot)
+                if grasp_success:
+                    print('Grasp successful')
+                    break
+                else:
+                    if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+                        print(f"No successful grasps in {CONFIG['EXPERIMENT']['max_num_picks']} attempts for object found, switching objects .. ")
+                    else:
+                        print('Grasp failed, trying again')
+            
+            
         # time.sleep(2)
         summary.add_experiment(experiment_log)
         del bot
         del C 
         time.sleep(2)
-    summary.summary()
+        summary.summary()
+    summary.save()
     
     

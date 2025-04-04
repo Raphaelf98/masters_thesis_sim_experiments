@@ -9,7 +9,6 @@ import argparse
 from pathlib import Path
 import sys
 import importlib.util
-import torch
 import time
 
 
@@ -30,18 +29,12 @@ from utils.shapenet import ShapenetSceneBuilder
 from utils.grasp_planner import GraspPlanner
 from utils.utils import *
 from dataclasses import dataclass
+from utils.remote_client import RemoteModelClient
 
 from utils.summary import Summary
 from utils.summary import ExperimentLog
+
 if __name__ == "__main__":
-    if torch.cuda.is_available():
-        print("CUDA is available! 🎉")
-        print(f"CUDA Device Name: {torch.cuda.get_device_name(0)}")
-        print(f"CUDA Device Count: {torch.cuda.device_count()}")
-        print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
-        print("CUDA version:", torch.version.cuda)
-    else:
-        print("CUDA is not available. Please check your installation.")
 
     base_path = Path(__file__).resolve().parent
     transformer_config_path = base_path / "transformer_config.yaml"
@@ -55,28 +48,49 @@ if __name__ == "__main__":
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
+    RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
+
     PHYSIX = CONFIG['PHYSX']
+    BOTSIM = CONFIG['BOTSIM']
+    SEED = CONFIG['SEED']
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
     SCENES = SHAPENET_CONFIG["SCENES"]['scenes']
     EXPERIMENT = CONFIG['EXPERIMENT']
-    if MODEL == "ContactGraspNet":
-        if MODEL_SPEC == 'ptv2':
-            pass
-            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
-        elif MODEL_SPEC == 'ptv3':
-            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+    if not CONFIG['EXPERIMENT']['run_remote_inference']:
+        import torch
+        if torch.cuda.is_available():
+            print("CUDA is available! 🎉")
+            print(f"CUDA Device Name: {torch.cuda.get_device_name(0)}")
+            print(f"CUDA Device Count: {torch.cuda.device_count()}")
+            print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
+            print("CUDA version:", torch.version.cuda)
         else:
+            print("CUDA is not available. Please check your installation.")
+        if MODEL == "ContactGraspNet":
             model_object = dynamic_import("ContactGraspNetInference", "contact_grasp_net_inference", MODEL_DIR)
-    elif MODEL == "GSNet":
-        model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
-    elif MODEL == "OriginalContactGraspNet":
-        model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
-        # NotImplementedError("OriginalContactGraspNet is not implemented")
+
+        elif MODEL == "ContactFormer":
+            model_object = dynamic_import("ContactFormerInference", "contact_former_inference", MODEL_DIR)
+
+        elif MODEL == "GSNet":
+            model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
+
+        elif MODEL == "OriginalContactGraspNet":
+            model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
+
+            NotImplementedError("OriginalContactGraspNet is not implemented")
+        if model_object:
+            model = model_object(ckpt_dir=MODEL_CKPT)
+    else:
+        print('running remote inference')
+        inference_client = RemoteModelClient()
+        
+        inference_client.launch_model_server(MODEL)
    
     print(ry.compiled())
     
 
-    model = model_object(ckpt_dir=MODEL_CKPT)
+    
     object_settings = SHAPENET_CONFIG["OBJECTS"]
 
     builder = ShapenetSceneBuilder(DATA_PATH,SHAPENET_CONFIG )
@@ -84,7 +98,6 @@ if __name__ == "__main__":
 
     C = ry.Config()
     ry.params_add(PHYSIX)
-
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
     
     bot = ry.BotOp(C, useRealRobot=False)
@@ -94,13 +107,14 @@ if __name__ == "__main__":
     for name, scene in SCENES.items():
         experiment_log = ExperimentLog(name, scene)
         C = ry.Config()
-        planner = GraspPlanner(C, MODEL=MODEL, log=experiment_log)
+        planner = GraspPlanner(C,CONFIG, MODEL=MODEL, log=experiment_log)
 
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
 
         builder.place_multiple_objects(scene)
         builder.render_scene()
         frames = builder.add_objects_to_scene(C)
+        # builder.log_scene_details()
         builder.delete_scene()
       
         C.view(False)
@@ -126,7 +140,14 @@ if __name__ == "__main__":
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
             for i in range(EXPERIMENT_CONFIG['max_inference_attempts']):
                 bot.sync(C, 2)
-                grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+                if CONFIG['EXPERIMENT']['run_remote_inference']:
+                    print('running remote inference')
+                    grasps, pcl = inference_client.request_inference(MODEL, pcloud)
+                    if grasps is 'status':
+                        print('Error in inference')
+                        continue
+                else: 
+                    grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
                 experiment_log.log_inference_count()
                 np.savez('grasps.npz', grasps=grasps)
                 # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
@@ -135,12 +156,14 @@ if __name__ == "__main__":
                 if len(grasps)==0:
                     print("No grasps found")
                     continue
+                else:
+                    print("Grasps found")
                 path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points)
                 if path1 is None and path2 is None and path3 is None and path4 is None:
                     print('running inference again')
                     continue
                 C.view(True)
-               
+
                 if planner.execute_table_clear(C, bot, path1, path2, path3, path4):
                     time.sleep(2)
                     frames = planner.evaluate_table_clear_grasp(C,frames, drop_position = EXPERIMENT['drop_position'], threshold=EXPERIMENT['drop_valid_radius'])
@@ -152,4 +175,5 @@ if __name__ == "__main__":
         del C 
         time.sleep(2)
     summary.summary()
+    summary.save()
         
