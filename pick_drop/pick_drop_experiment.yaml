@@ -17,7 +17,7 @@ EXPERIMENT:
 VISUALIZATION:
   visualize_candidates_o3d: True
   visualize_best_o3d: False
-  visualize_view: False
+  visualize_view: True
   run_headless: False
 RAI:
   using_real_robot: False

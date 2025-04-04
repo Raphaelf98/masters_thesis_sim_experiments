@@ -793,8 +793,14 @@ class ShapenetSceneBuilder:
             print('OBJECT INERTIA:', self.inertias[object_idx])
             if ry.__version__ == '0.2.9.dev2':
                 converted_colors = self.object_colors[object_idx]
-                C.addFrame(f'mesh_{self.object_idcs[object_idx]}').setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors).setMass(mass,self.inertias[object_idx]).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
+                f = C.addFrame(f'mesh_{self.object_idcs[object_idx]}')
+                f.setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors)
+                f.setMass(mass,self.inertias[object_idx])
+                f.setPosition(self.placed_positions[object_idx])
+                f.setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
+                f.convertDecomposedShapeToChildFrames()             
             else:
+                # C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))
                 C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
         return frames

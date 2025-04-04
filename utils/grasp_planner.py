@@ -413,12 +413,19 @@ class GraspPlanner:
         way_z_11 = way_c - np.array([0,0,z_range/2])
         way_z_2 = way_c + np.array([0,0,z_range])
         way_z_22 = way_c + np.array([0,0,z_range/2])
-        return [way_c, way_x_11, way_x_1, way_x_11, 
-                way_c, way_x_22, way_x_2, way_x_22, 
-                way_c, way_y_11, way_y_1, way_y_11, 
-                way_c, way_y_22, way_y_2, way_y_22, 
-                way_c, way_z_11, way_z_1, way_z_11, 
-                way_c, way_z_22, way_z_2 ,way_z_22, 
+        # return [way_c, way_x_11, way_x_1, way_x_11, 
+        #         way_c, way_x_22, way_x_2, way_x_22, 
+        #         way_c, way_y_11, way_y_1, way_y_11, 
+        #         way_c, way_y_22, way_y_2, way_y_22, 
+        #         way_c, way_z_11, way_z_1, way_z_11, 
+        #         way_c, way_z_22, way_z_2 ,way_z_22, 
+        #         way_c]
+        return [way_c, way_x_1, 
+                way_c, way_x_2, 
+                way_c, way_y_1, 
+                way_c, way_y_2, 
+                way_c, way_z_1, 
+                way_c, way_z_2, 
                 way_c]
     
     def grasp_shake_plan(self, C, grasps, boundary_points=None, shake_plan=None):

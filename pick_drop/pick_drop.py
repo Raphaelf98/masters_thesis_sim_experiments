@@ -17,7 +17,14 @@ import sys
 import h5py
 
 import robotic as ry
-
+ry.params_add({
+        'physx/angularDamping': 0.1,
+        'physx/defaultFriction': 3.,  #reduce -> slip
+        'physx/defaultRestitution': .7, #quit bouncy
+        'physx/motorKp': 1000.,
+        'physx/motorKd': 100.,
+        'botsim/hyperSpeed': 1.,
+        'botsim/verbose': 4})
 GRASP_SHAKE_DIR = os.path.dirname(os.path.abspath(__file__))
 EXPERIMENT_DIR = os.path.dirname(GRASP_SHAKE_DIR)
 MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
@@ -97,21 +104,17 @@ if __name__ == "__main__":
 
     
     builder.initialize_workspace(C,bot=bot)
-        
+    del bot
+    del C
+    time.sleep(2)
     
     for name, object in OBJECTS.items():
         experiment_log = ExperimentLog(name, object)
         
         C = ry.Config()
         # ry.params_add(PHYSIX )
-        ry.params_add({
-        'physx/angularDamping': 0.1,
-        'physx/defaultFriction': 3.,  #reduce -> slip
-        'physx/defaultRestitution': .7, #quit bouncy
-        'physx/motorKp': 1000.,
-        'physx/motorKd': 100.,
-        'botsim/hyperSpeed': 1.,
-        'botsim/verbose': 4}) #1 to see simulation display (not
+         #1 to see simulation display (not
+        ry.params_print()
         # ry.params_add(BOTSIM)
         planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL) 
         
@@ -126,7 +129,7 @@ if __name__ == "__main__":
         builder.place_object(object_idx, object_scale, object_rotation)
         builder.render_scene()
         frame = builder.add_objects_to_scene(C)
-        builder.log_scene_details()
+        # builder.log_scene_details()
         builder.delete_scene()
      
         
