@@ -134,7 +134,7 @@ class GraspPolicy:
 
     def get_optimal_grasp(self, grasps:np.ndarray, boundary_points:np.ndarray):
         filtered_grasps = self.remove_boundary_grasps(grasps, boundary_points)
-        return filtered_grasps[0]
+        # return filtered_grasps[0]
         optimal_grasp = None
         
         print(f'found #{len(grasps) - len(filtered_grasps)} boundary grasps and #{len(grasps)} in total')

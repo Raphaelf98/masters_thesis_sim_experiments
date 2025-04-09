@@ -1,9 +1,9 @@
-MODEL:
-  name: GSNet #ContactFormer #ContactGraspNet #"" #  #"OriginalContactGraspNet" #""  # # "ContactGraspNet" 
-  spec: 
-  config:
-  ckpt_dir: /home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #"/"  # #  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
-  log:
+# MODEL:
+#   name: GSNet #ContactFormer #ContactGraspNet #"" #  #"OriginalContactGraspNet" #""  # # "ContactGraspNet" 
+#   spec: 
+#   config:
+#   ckpt_dir: /home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #"/"  # #  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
+#   log:
 EXPERIMENT:
   name: train_eval
   scene_path: train_eval_scenes.yaml

@@ -10,19 +10,7 @@ SETTINGS:
     - 0.5
     - 0.0
 SCENES:
-  scenes:
-    scene1:
-      - 16
-      - 26
-      - 43
-      - 676
-    scene2:
-      - 0
-      - 1
-      - 2
-      - 3
-      - 4
-      - 5
+  
   primitive_evaluation:
     box1:
       idx: box
@@ -75,10 +63,10 @@ SCENES:
     #   idx: 67
     #   scale: 0.8
     #   rotation: [90, 90, 0]
-    table:
-      idx: 168
-      scale: 1.0
-      rotation: [0, 0, 0]
+    # table:
+    #   idx: 168
+    #   scale: 1.0
+    #   rotation: [0, 0, 0]
     can:
       idx: 80
       scale: 1.0

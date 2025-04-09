@@ -194,51 +194,7 @@ class ShapenetSceneBuilder:
                 return True
         return False
     
-    # def sample_surface_position_from_corners(self, size: np.ndarray, centering=False) -> np.ndarray:
-    #     """
-    #     Sample a position within a non-rectangular workspace defined by four corner points.
-        
-    #     Parameters
-    #     ----------
-    #     size : np.ndarray
-    #         Size of the object to place [x, y, z]
-    #     corners : np.ndarray
-    #         Four corner points of the workspace, shape (4, 3)
-    #         Expected order: [top_left, top_right, bottom_left, bottom_right]
-            
-    #     Returns
-    #     -------
-    #     np.ndarray
-    #         Sampled position [x, y, z]
-    #     """
-    #     top_left = self.corners[0]
-    #     top_right = self.corners[1]
-    #     bottom_left = self.corners[2]
-    #     bottom_right = self.corners[3]
-
-    #     # Sample two random values between 0 and 1
-    #     u = self.rng.uniform(0.0, 1.0)
-    #     v = self.rng.uniform(0.0, 1.0)
-        
-    #     # Adjust for object size to ensure it stays within bounds
-    #     # Create margins based on object size
-    #     margin_u = size[0] / (np.linalg.norm(top_right - top_left) + 1e-6)
-    #     margin_v = size[1] / (np.linalg.norm(bottom_left - top_left) + 1e-6)
-        
-    #     # Adjust sampling range to account for object size
-    #     u = margin_u + u * (1 - 2 * margin_u)
-    #     v = margin_v + v * (1 - 2 * margin_v)
-        
-    #     # Bilinear interpolation to get position within quadrilateral
-    #     position = (1 - u) * (1 - v) * top_left + \
-    #                u * (1 - v) * top_right + \
-    #                (1 - u) * v * bottom_left + \
-    #                u * v * bottom_right
-        
-    #     # Set z value using workspace origin
-    #     position[2] = self.workspace_z + (size[2] / 2) 
-        
-    #     return position
+   
     def sample_surface_position_from_corners(self, size: np.ndarray) -> np.ndarray:
         """
         Sample a position within a non-rectangular workspace defined by four corner points.
