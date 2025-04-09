@@ -1,13 +1,17 @@
 MODEL:
-  name: "ContactGraspNet"  #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
-  spec: "ptv2"
+  name: GSNet #ContactFormer #ContactGraspNet #"" #  #"OriginalContactGraspNet" #""  # # "ContactGraspNet" 
+  spec: 
   config:
-  ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
+  ckpt_dir: /home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #"/"  # #  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
 EXPERIMENT:
-  name: grasp_shake
-  scene_path: scenes/grasp_shake_scene.yaml
-  log_dir: log
+  name: train_eval
+  scene_path: train_eval_scenes.yaml
+  success_threshold: 0.15
+  max_inference_attempts: 3
+  max_num_picks: 1
+  log_dir: /home/raphael/thesis/thesis_experiments/results/train_eval
+  run_as_simulation: False
 VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False
@@ -19,6 +23,9 @@ RAI:
   real_camera_frame: realsense_cam_frame
   simulation_camera_frame: topCamera
   gripper: l_gripper
+BOTOP:
+  time_upward_motion: 3
+  time_approach_motion: 3
 PHYSX:
   angularDamping: 0.1
   defaultFriction: 2.0       # reduce -> slip
@@ -27,7 +34,6 @@ PHYSX:
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip
   gripperKd: 100.0
-
 BOTSIM:
   verbose: 0
 SEED: 100

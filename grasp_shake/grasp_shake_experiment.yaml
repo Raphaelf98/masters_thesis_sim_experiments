@@ -32,7 +32,7 @@ BOTOP:
   time_upward_motion: 3
   time_approach_motion: 3
 PHYSX:
-  hyperSpeed: 1.5
+  hyperSpeed: 1.0
   angularDamping: 0.1
   defaultFriction: 2.0       # reduce -> slip
   defaultRestitution: 0.3    # quit bouncy

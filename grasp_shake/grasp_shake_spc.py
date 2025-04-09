@@ -53,6 +53,8 @@ if __name__ == "__main__":
     OBJECTS = SCENES["SCENES"]['evaluation']
 
     PHYSIX = CONFIG['PHYSX']
+    ry.params_add(PHYSIX)
+    
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
     SEED = CONFIG['SEED']
 
@@ -95,7 +97,6 @@ if __name__ == "__main__":
     summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
     
     C = ry.Config()
-    ry.params_add(PHYSIX)
 
     # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
@@ -113,7 +114,6 @@ if __name__ == "__main__":
         experiment_log = ExperimentLog(name, object)
         C = ry.Config()
         planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL)
-        ry.params_add(PHYSIX)
         # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
 

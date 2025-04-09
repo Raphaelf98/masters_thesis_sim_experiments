@@ -24,12 +24,23 @@ class Simulator:
         # Note: has to be in this specific order because spline has to be for reset state
         self._sim.setState(*self.init_state)
         self._sim.resetSplineRef()
+    def run_gripper(self,
+        n_steps: float,
+        tau: float = 1e-2):
+        width = 0
+        speed = 0.1
+        force = 20
+        self._sim.closeGripper('l_gripper', width=width, speed=speed, force=force)
+        sim_steps = int(n_steps // tau)
+        for i in range(1, sim_steps + 1):
+            self._sim.step([], tau, ry.ControlMode.spline)
+            # self.config.view()
 
     def run_trajectory(
         self,
         path: np.ndarray,
         n_steps: float,
-        tau: float = 5e-3,
+        tau: float = 1e-2,
         real_time: bool = False,
     ) -> [np.ndarray, np.ndarray, np.ndarray, np.ndarray]: # type: ignore
         """Run a trajectory in simulation using the specified KOMO instance.
@@ -55,25 +66,16 @@ class Simulator:
         sim_steps = int(n_steps // tau)
         times = np.linspace(n_steps / path.shape[-2], n_steps, path.shape[-2])
         self._sim.setSplineRef(path=path, times=times)
-
-        xs = np.empty((sim_steps + 1, *self.init_state[0].shape))
-        qs = np.empty((sim_steps + 1, *self.init_state[1].shape))
-        xdots = np.empty((sim_steps + 1, *self.init_state[2].shape))
-        qdots = np.empty((sim_steps + 1, *self.init_state[3].shape))
-        xs[0], qs[0], xdots[0], qdots[0] = self._sim.getState()
-        assert np.allclose(xs[0], self.init_state[0]), (
-            "Init state must match env. init, "
-            f"but difference is large at "
-            f"{np.argwhere((xs[0] - self.init_state[0]) > .1)}"
-        )
+        
+       
+        
         for i in range(1, sim_steps + 1):
             self._sim.step([], tau, ry.ControlMode.spline)
-            xs[i], qs[i], xdots[i], qdots[i] = self._sim.getState()
             if real_time:
-                time.sleep(1e-2)
-            #self.config.view()
+                time.sleep(tau)
+            # self.config.view()
 
         # Reset simulation and environments (no need yet) 
         # self.reset()
 
-        return xs, qs, xdots, qdots
+        return 0

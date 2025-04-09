@@ -1,51 +1,107 @@
 ** compiled at:     Mar 31 2025 09:48:48
-** execution start: 2025-04-04 15:48:21:999189
+** execution start: 2025-04-09 17:15:53:705136
 graph.cpp:initParameters:1513(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1520(3)  - failed
 graph.cpp:initParameters:1526(3) opening base config file '/root/local/rai/../local.cfg'
 graph.cpp:initParameters:1532(3)  - failed
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/LIS/thesis_experiments'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
 util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'panda.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
 util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link0.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link1.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link2.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link3.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link4.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link5.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link6.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'link7.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'hand.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:getIs:1076(3) opening input file 'finger.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/LIS/thesis_experiments'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
+kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
+kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
+kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
+kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
+kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
 kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
 kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
 kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
@@ -93,18 +149,8 @@ kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within Phys
 bot.cpp:~BotOp:135(0) shutting down BotOp...
 simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
 simulation.cpp:~Simulation:158(0) shutting down Simulation
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/LIS/thesis_experiments'
-util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'panda.g'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/anaconda3/envs/robolab/lib/python3.12/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/LIS/thesis_experiments'
+qhull.cpp:getHull:366(-1) qh_new_qhull error - exitcode 2
+qhull.cpp:getHull:366(-1) qh_new_qhull error - exitcode 2
 kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
 kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
 kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
@@ -148,178 +194,130 @@ kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' 
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
 kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
-kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
-kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
-kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
-kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
-kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
-kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
-kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
-kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
-kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
-kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addLink:298(0) adding link 'mesh_168' as dynamic with 62 shapes ( mesh_168_0 mesh_168_1 mesh_168_2 mesh_168_3 mesh_168_4 mesh_168_5 mesh_168_6 mesh_168_7 mesh_168_8 mesh_168_9 mesh_168_10 mesh_168_11 mesh_168_12 mesh_168_13 mesh_168_14 mesh_168_15 mesh_168_16 mesh_168_17 mesh_168_18 mesh_168_19 mesh_168_20 mesh_168_21 mesh_168_22 mesh_168_23 mesh_168_24 mesh_168_25 mesh_168_26 mesh_168_27 mesh_168_28 mesh_168_29 mesh_168_30 mesh_168_32 mesh_168_33 mesh_168_34 mesh_168_36 mesh_168_37 mesh_168_38 mesh_168_39 mesh_168_40 mesh_168_41 mesh_168_42 mesh_168_43 mesh_168_44 mesh_168_45 mesh_168_46 mesh_168_47 mesh_168_48 mesh_168_49 mesh_168_50 mesh_168_51 mesh_168_52 mesh_168_53 mesh_168_54 mesh_168_55 mesh_168_56 mesh_168_57 mesh_168_58 mesh_168_59 mesh_168_60 mesh_168_61 mesh_168_62 mesh_168_63) and mass 0.00361258
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_0' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_1' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_2' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_3' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_4' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_5' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_6' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
-kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_7' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_8' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_9' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_10' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
-kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
-kin_physx.cpp:addLink:298(0) adding link 'mesh_169' as dynamic with 64 shapes ( mesh_169_0 mesh_169_1 mesh_169_2 mesh_169_3 mesh_169_4 mesh_169_5 mesh_169_6 mesh_169_7 mesh_169_8 mesh_169_9 mesh_169_10 mesh_169_11 mesh_169_12 mesh_169_13 mesh_169_14 mesh_169_15 mesh_169_16 mesh_169_17 mesh_169_18 mesh_169_19 mesh_169_20 mesh_169_21 mesh_169_22 mesh_169_23 mesh_169_24 mesh_169_25 mesh_169_26 mesh_169_27 mesh_169_28 mesh_169_29 mesh_169_30 mesh_169_31 mesh_169_32 mesh_169_33 mesh_169_34 mesh_169_35 mesh_169_36 mesh_169_37 mesh_169_38 mesh_169_39 mesh_169_40 mesh_169_41 mesh_169_42 mesh_169_43 mesh_169_44 mesh_169_45 mesh_169_46 mesh_169_47 mesh_169_48 mesh_169_49 mesh_169_50 mesh_169_51 mesh_169_52 mesh_169_53 mesh_169_54 mesh_169_55 mesh_169_56 mesh_169_57 mesh_169_58 mesh_169_59 mesh_169_60 mesh_169_61 mesh_169_62 mesh_169_63) and mass 0.00049644
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_11' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_12' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_13' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_14' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_15' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_16' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_17' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_18' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_19' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_20' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_21' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_22' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_23' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_24' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_25' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_26' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_27' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_28' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_29' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_30' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_32' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_33' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_34' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_36' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_37' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_38' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_39' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_40' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_41' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_42' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_43' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_44' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_45' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_46' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_47' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_48' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_49' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_50' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_51' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_52' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_53' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_54' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_55' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_56' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_57' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_58' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_59' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_60' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_61' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_62' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_50' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_51' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_52' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_53' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_54' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_55' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_56' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_57' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_58' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_59' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_60' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_61' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_62' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_169_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_168_63' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
 bot.cpp:~BotOp:135(0) shutting down BotOp...
@@ -327,3 +325,353 @@ simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
 simulation.cpp:~Simulation:158(0) shutting down Simulation
 simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.9
 simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:1 speed:0.5
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
+kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
+kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
+kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
+kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
+kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
+kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
+kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
+kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
+kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
+kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:addLink:298(0) adding link 'mesh_80' as dynamic with 64 shapes ( mesh_80_0 mesh_80_1 mesh_80_2 mesh_80_3 mesh_80_4 mesh_80_5 mesh_80_6 mesh_80_7 mesh_80_8 mesh_80_9 mesh_80_10 mesh_80_11 mesh_80_12 mesh_80_13 mesh_80_14 mesh_80_15 mesh_80_16 mesh_80_17 mesh_80_18 mesh_80_19 mesh_80_20 mesh_80_21 mesh_80_22 mesh_80_23 mesh_80_24 mesh_80_25 mesh_80_26 mesh_80_27 mesh_80_28 mesh_80_29 mesh_80_30 mesh_80_31 mesh_80_32 mesh_80_33 mesh_80_34 mesh_80_35 mesh_80_36 mesh_80_37 mesh_80_38 mesh_80_39 mesh_80_40 mesh_80_41 mesh_80_42 mesh_80_43 mesh_80_44 mesh_80_45 mesh_80_46 mesh_80_47 mesh_80_48 mesh_80_49 mesh_80_50 mesh_80_51 mesh_80_52 mesh_80_53 mesh_80_54 mesh_80_55 mesh_80_56 mesh_80_57 mesh_80_58 mesh_80_59 mesh_80_60 mesh_80_61 mesh_80_62 mesh_80_63) and mass 0.037265
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_80_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.9
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:1 speed:0.5
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/graspness_cuda_env/lib/python3.9/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
+kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
+kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
+kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
+kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
+kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
+kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
+kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
+kin_physx.cpp:addLink:298(0) adding link 'world' as static with 1 shapes ( table)
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
+kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
+kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
+kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:addLink:298(0) adding link 'mesh_box' as dynamic with 1 shapes ( mesh_box) and mass 0.05
+kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'mesh_box' (ssBox)
+kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.9
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:1 speed:0.5
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation

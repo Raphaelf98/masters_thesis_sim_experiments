@@ -43,7 +43,7 @@ class GSNetInference:
     def __init__(
         self,
         dataset_root="/home/raphael/thesis/graspness_implementation/graspnet",
-        checkpoint_path="/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar",
+        ckpt_dir="/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar",
         dump_dir="/home/raphael/thesis/model_playground/gsnet_log",
         seed_feat_dim=512,
         camera="realsense",
@@ -58,7 +58,7 @@ class GSNetInference:
         index="0000"
     ):
         self.dataset_root = dataset_root
-        self.checkpoint_path = checkpoint_path
+        self.checkpoint_path = ckpt_dir
         self.dump_dir = dump_dir
         self.seed_feat_dim = seed_feat_dim
         self.camera = camera
@@ -73,6 +73,19 @@ class GSNetInference:
         self.index = index
         if not os.path.exists(self.dump_dir):
             os.makedirs(self.dump_dir)
+        
+        self.net = GraspNet(seed_feat_dim=self.seed_feat_dim, is_training=False)
+        print(f'Model has {sum(p.numel() for p in self.net.parameters() if p.requires_grad)} Parameters')
+    
+        self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        self.net.to(self.device)
+        # Load checkpoint
+        checkpoint = torch.load(self.checkpoint_path)
+        self.net.load_state_dict(checkpoint['model_state_dict'])
+        start_epoch = checkpoint['epoch']
+        print("-> loaded checkpoint %s (epoch: %d)" % (self.checkpoint_path, start_epoch))
+
+        self.net.eval()
 
     def predict(self, pcl, visualize=False):
 
@@ -90,28 +103,31 @@ class GSNetInference:
                 }
         
         batch_data = minkowski_collate_fn([data_input])
-        net = GraspNet(seed_feat_dim=self.seed_feat_dim, is_training=False)
-        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        net.to(device)
-        # Load checkpoint
-        checkpoint = torch.load(self.checkpoint_path)
-        net.load_state_dict(checkpoint['model_state_dict'])
-        start_epoch = checkpoint['epoch']
-        print("-> loaded checkpoint %s (epoch: %d)" % (self.checkpoint_path, start_epoch))
+        # net = GraspNet(seed_feat_dim=self.seed_feat_dim, is_training=False)
+        # print(f'Model has {sum(p.numel() for p in net.parameters() if p.requires_grad)} Parameters')
+    
+        # device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        # net.to(device)
+        # # Load checkpoint
+        # checkpoint = torch.load(self.checkpoint_path)
+        # net.load_state_dict(checkpoint['model_state_dict'])
+        # start_epoch = checkpoint['epoch']
+        # print("-> loaded checkpoint %s (epoch: %d)" % (self.checkpoint_path, start_epoch))
 
-        net.eval()
+        # net.eval()
+
         tic = time.time()
 
         for key in batch_data:
             if 'list' in key:
                 for i in range(len(batch_data[key])):
                     for j in range(len(batch_data[key][i])):
-                        batch_data[key][i][j] = batch_data[key][i][j].to(device)
+                        batch_data[key][i][j] = batch_data[key][i][j].to(self.device)
             else:
-                batch_data[key] = batch_data[key].to(device)
+                batch_data[key] = batch_data[key].to(self.device)
         # Forward pass
         with torch.no_grad():
-            end_points = net(batch_data)
+            end_points = self.net(batch_data)
             grasp_preds = pred_decode(end_points)
 
         preds = grasp_preds[0].detach().cpu().numpy()

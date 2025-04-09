@@ -51,7 +51,10 @@ class ShapenetSceneBuilder:
         self.camera_center = []
         self.updated_h5s = []
         self.files = []
-
+        # ry primitve objects
+        self.object_ids = []
+        self.primitive_scale = []
+        self.dimensions = []
     def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=True):
         _, _, points = bot.getImageDepthPcl("topCamera")
         camera_center = C.getFrame("topCamera").getPosition()
@@ -78,7 +81,8 @@ class ShapenetSceneBuilder:
         if VISUALIZE_VIEW:
             C.view(True)
         else:
-            C.view(False)
+            pass
+            #C.view(False)
         # scene = SCENES["SCENES"]['scene2']
         
         # builder.place_multiple_objects(scene)
@@ -87,7 +91,8 @@ class ShapenetSceneBuilder:
         if VISUALIZE_VIEW:
             C.view(True)
         else:
-            C.view(False)
+            pass
+            #C.view(False)
         print("Workspace corners in camera frame: ", ws_coors_I)
 
     def set_workspace_rectangular(self, workspace_origin: list[float]=None, workspace_dims: list[float]=None):
@@ -169,7 +174,9 @@ class ShapenetSceneBuilder:
         self.o3d_meshes = []
         self.updated_h5s = []
         self.files = []
-
+        self.object_ids = []
+        self.primitive_scale = []
+        self.dimensions = []
     def sample_surface_position(self, size: np.ndarray) -> np.ndarray:
         x_min = self.workspace_origin[0]
         y_min = self.workspace_origin[1]
@@ -258,7 +265,7 @@ class ShapenetSceneBuilder:
 
             dx = radius * np.cos(angle)
             dy = radius * np.sin(angle)
-            dz = size[2] / 2
+            dz = size
 
             position = center + np.array([dx, dy, dz])
             return position
@@ -615,7 +622,14 @@ class ShapenetSceneBuilder:
 
         print(f"Failed to place object {object_id} after {max_attempts} attempts.")
         return False
-
+    def place_primitive_object(self, object_id: int, primitive_dimensions: float= 0, rotation=[0, 0, 0], mass=0.1) -> bool:
+        position = self.sample_surface_position_from_corners(size=0.1)
+        self.placed_positions.append(position)
+        self.object_ids.append(object_id)
+        self.rotations.append(rotation)
+        self.dimensions.append(primitive_dimensions)
+        self.object_idcs.append(object_id)
+        self.masses.append(mass)
     def place_multiple_objects(self, object_ids: list[int]) -> None:
         
         for _, object in object_ids.items():
@@ -648,6 +662,7 @@ class ShapenetSceneBuilder:
             Dictionary with object names as keys and attributes like idx, scale, etc.
         """
         print("\n=== Scene Object Placement Log ===")
+        scene_data = {}
         for i, object_id in enumerate(self.object_idcs):
             # Find the object name from the config dict
             object_name = None
@@ -664,6 +679,10 @@ class ShapenetSceneBuilder:
             translation = position - self.workspace_origin
             scale = object_config [object_name].get('scale', 1.0)
             mass = self.masses[i]
+            if len(self.inertias) > 0:
+                inertia = self.inertias[i].tolist() if isinstance(self.inertias[i], np.ndarray) else self.inertias[i]
+            else:
+                inertia = np.eye(3).tolist()
 
             print(f"Object:     {object_name}")
             print(f"  Index:      {object_id}")
@@ -672,8 +691,18 @@ class ShapenetSceneBuilder:
             print(f"  Translation:{translation}")
             print(f"  Scaling:    {scale}")
             print(f"  Mass:       {mass:.4f}")
-            print(f"  Inertia:    {self.inertias[i]}")
+            print(f"  Inertia:    {inertia}")
             print("-----------------------------------")
+            scene_data[object_name] = {
+            "index": object_id,
+            "position": position,
+            "rotation": rotation,
+            "translation": translation,
+            "scale": scale,
+            "mass": float(mass),
+            "inertia": inertia
+            }
+        return scene_data
     def render_scene(self):
         
         for i, mesh in enumerate(self.placed_meshes):
@@ -762,7 +791,7 @@ class ShapenetSceneBuilder:
         
         for object_idx in range(len(self.object_idcs)):
 
-            vert, tri, col = self.get_vertices_faces_by_index(object_idx)
+            # vert, tri, col = self.get_vertices_faces_by_index(object_idx)
             frames =[]
             # print(f'mesh_{self.object_idcs[object_idx]}')
             # print(f'/shapenet/models/{self.files[object_idx]}')
@@ -804,7 +833,48 @@ class ShapenetSceneBuilder:
                 C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
         return frames
-    
+    def add_primitive_objects_to_scene(self, C: ry.Config) -> None:
+        """
+        Adds an object to the RAI scene.
+
+        :param C: RAI configuration object.
+        :param object_id: ID of the object to add.
+        """
+        
+        
+        for i, object_id in enumerate(self.object_ids):
+
+            
+            frames =[]
+            frame_id = f'mesh_{object_id}'
+            if self.rotations:
+                alpha, beta, gamma = self.rotations[i]
+            else:
+                alpha, beta, gamma = 0, 0, 0
+
+            rotation = getQuaternionFromRotation(alpha,beta,gamma)
+            position = self.placed_positions[i]
+            if self.masses:
+                mass = self.masses[i]
+            else:
+                mass = self.default_mass
+            f = C.addFrame(frame_id)
+            f.setShape(self._shape_builder(object_id), self.dimensions[i])
+            f.setMass(mass)
+            f.setPosition(position)
+            f.setQuaternion(rotation) 
+       
+            frames.append(frame_id)
+        return frames
+    def _shape_builder(self, id):
+        if id == 'box':
+            return  ry.ST.ssBox
+        elif id == 'cylinder':    
+            return ry.ST.ssCylinder
+        # elif id == 'sphere':
+        #     return ry.ST.ss
+        # elif id == 'capsule':
+        #     return ry.ST.capsule
     def get_vertices_faces_by_index(self, index: int) -> tuple[np.ndarray, np.ndarray]:
         """
         Returns the vertices and faces for a specific placed object.

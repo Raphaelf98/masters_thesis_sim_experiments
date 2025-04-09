@@ -73,8 +73,8 @@ class GraspPolicy:
                 grasp_goal = self.C.addFrame(grasp_str,self.camera_frame ).setRelativePosition(grasp_translation).setRelativeRotationMatrix(grasp_rotation)
 
                 quat_trafo = get_model_quat_offset(self.MODEL)
-                pre_grasp = 'way_' + str(i)
-                final_grasp = 'way_' + str(i+1)
+                pre_grasp = 'way_' + str(2*i)
+                final_grasp = 'way_' + str(2*i+1)
 
                 way1 = self.C.addFrame(pre_grasp).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
                 way2 = self.C.addFrame(final_grasp, pre_grasp).setRelativePosition([0, 0, -grasp_depth])
@@ -91,39 +91,45 @@ class GraspPolicy:
                     ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', final_grasp], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
                     ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=self.C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
                     #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
-                ret_0 = ways.solve(0)
+                try:
+                    ret_0 = ways.solve(0)
+                except Exception as e:
+                    print(f"Error during KOMO solve: {e} \n skipping grasp")
+                    continue
 
-                if self.log is not None:
-                    self.log.log_komo_cost(ret_0)
+                
 
                 eq = ret_0.eq
                 ineq = ret_0.ineq
                 sos = ret_0.sos
+                if self.log is not None:
+                    cost = {'eq': eq, 'ineq': ineq, 'sos': sos}
+                    self.log.log_komo_cost(cost)
                 feas = 0
                 if not ret_0.feasible:
-                    i = i+1
-                    print('ret 0 not feasible')
+
+                    # print('ret 0 not feasible')
                     continue
                 motion1 = ways.sub_motion(0)
                 motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
                 ret_1 = motion1.solve(0)
                 # motion1.view(True)
                 if not ret_1.feasible:
-                    i = i+1
-                    print('ret 1 not feasible')
+
+                    # print('ret 1 not feasible')
                     continue
             
                 motion2 = ways.sub_motion(1)
                 ret_2 = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
                 # motion2.view(True)
                 if not ret_2.feasible:
-                    i = i+1
-                    print('ret 2 not feasible')
+
+                    # print('ret 2 not feasible')
                     continue
                 total_cost = eq + ineq + sos 
                 
                 kinematic_costs.append([i, total_cost])
-                i=i+1
+                
         return kinematic_costs
 
     def get_optimal_grasp(self, grasps:np.ndarray, boundary_points:np.ndarray):
@@ -131,7 +137,7 @@ class GraspPolicy:
         return filtered_grasps[0]
         optimal_grasp = None
         
-        print(f'filtered #{len(grasps) - len(filtered_grasps)} in total')
+        print(f'found #{len(grasps) - len(filtered_grasps)} boundary grasps and #{len(grasps)} in total')
         if len(filtered_grasps) == 0:
             if self.log is not None:
                 self.log.log_grasps(grasps,filtered_grasps, optimal_grasp)
@@ -617,7 +623,7 @@ class GraspPlanner:
         while not bot.gripperDone(ry._left):
             bot.sync(C, .1)
 
-    def execute(self,C, bot, path1, path2, grasp_width):
+    def execute(self, C, bot, path1, path2, grasp_width):
     
         # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
         # bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
