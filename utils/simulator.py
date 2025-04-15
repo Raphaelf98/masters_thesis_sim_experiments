@@ -19,6 +19,7 @@ class Simulator:
         self.config = config
         self.init_state = self._sim.getState()
 
+
     def reset(self) -> None:
         """Reset the simulation and the configuration."""
         # Note: has to be in this specific order because spline has to be for reset state
@@ -35,7 +36,15 @@ class Simulator:
         for i in range(1, sim_steps + 1):
             self._sim.step([], tau, ry.ControlMode.spline)
             # self.config.view()
+    def get_sim_pcl(self, C:ry.Config) -> np.ndarray:
+        cam_view = ry.CameraView(C)
+        cam_view.setCamera(C.getFrame('topCamera'))
+        fxycx = cam_view.getFxycxy()
+        K = C.getFrame('topCamera')
+        _, depth = self._sim.getImageAndDepth()
+    
 
+        return ry.depthImage2PointCloud(depth,fxycx)
     def run_trajectory(
         self,
         path: np.ndarray,

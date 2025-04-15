@@ -11,7 +11,7 @@ import importlib.util
 import sys
 import robotic as ry
 import trimesh
-
+import multiprocessing as mp
 
 def scale_mesh_points( vertices, scale_factor):
         """
@@ -337,3 +337,57 @@ def get_model_grasp_offset(model):
     elif model == "OriginalContactGraspNet":
         grasp_offset = 0.01
     return grasp_offset
+
+
+def run_with_timeout(func, args=(), kwargs=None, timeout=10):
+    """Run a function with timeout. Returns result or None if timed out."""
+    if kwargs is None:
+        kwargs = {}
+    result_queue = mp.Queue()
+
+    def target(queue, *args, **kwargs):
+        try:
+            result = func(*args, **kwargs)
+            queue.put(("ok", result))
+        except Exception as e:
+            queue.put(("error", e))
+
+    p = mp.Process(target=target, args=(result_queue, *args), kwargs=kwargs)
+    p.start()
+    p.join(timeout)
+
+    if p.is_alive():
+        p.terminate()
+        p.join()
+        return None  # or raise TimeoutError
+    if not result_queue.empty():
+        status, content = result_queue.get()
+        if status == "ok":
+            return content
+        else:
+            raise content
+    return None
+import threading
+
+def run_with_timeout_thread(func, args=(), kwargs=None, timeout=10):
+    """Run function in thread and raise TimeoutError if it takes too long."""
+    if kwargs is None:
+        kwargs = {}
+    result = {}
+
+    def target():
+        try:
+            result["value"] = func(*args, **kwargs)
+        except Exception as e:
+            result["error"] = e
+
+    thread = threading.Thread(target=target)
+    thread.start()
+    thread.join(timeout)
+
+    if thread.is_alive():
+        raise TimeoutError("Function timed out")
+
+    if "error" in result:
+        raise result["error"]
+    return result.get("value", None)

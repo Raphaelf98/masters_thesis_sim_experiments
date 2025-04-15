@@ -10,7 +10,7 @@ from utils import *
 import trimesh as tri
 import rtree
 import shutil
-from utils.utils import getQuaternionFromRotation, rotate_mesh, convert_to_set
+from thesis_experiments.utils.utils import getQuaternionFromRotation, rotate_mesh, convert_to_set
 import time
 class ShapenetSceneBuilder:
     def __init__(self, path_to_shapenet: str, shapenet_config: dict,load_scene=False, seed: int = 22):
@@ -55,7 +55,7 @@ class ShapenetSceneBuilder:
         self.object_ids = []
         self.primitive_scale = []
         self.dimensions = []
-    def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=True):
+    def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=True,save_workspace_coords=False):
         _, _, points = bot.getImageDepthPcl("topCamera")
         camera_center = C.getFrame("topCamera").getPosition()
         top_right = points[0,-1,:]
@@ -70,6 +70,12 @@ class ShapenetSceneBuilder:
         H_I_C = C.getFrame("topCamera").getTransform()
         ws_coors_I = np.matmul(H_I_C, ws_coors)
         ws_coors_I = ws_coors_I[:,:3]
+        # Save workspace coordinates to .npy file
+        if save_workspace_coords:
+            ws_coords_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "workspace_coords.npz")
+            np.savez(ws_coords_file, ws_coors_I=ws_coors_I,camera_center=camera_center)
+            print(f"Workspace coordinates saved to: {ws_coords_file}")
+
         center = self.set_workspace_body([ws_coors_I[0].flatten() , ws_coors_I[1].flatten() , ws_coors_I[2].flatten() , ws_coors_I[3].flatten()], camera_center=camera_center)
         C.addFrame('center').setPosition(center).setShape(ry.ST.marker, [.1])
         C.addFrame('top_left').setPosition(ws_coors_I[0]).setShape(ry.ST.marker, [.1])
@@ -94,6 +100,23 @@ class ShapenetSceneBuilder:
             pass
             #C.view(False)
         print("Workspace corners in camera frame: ", ws_coors_I)
+
+    def initialize_workspace_offline(self):
+        # Load workspace coordinates from the .npy file
+        camera_center = np.zeros(3)  # Default camera center
+
+        # Check if a workspace coordinates file exists
+        workspace_coords_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "workspace_coords.npz")
+        if os.path.exists(workspace_coords_file):
+            # Load the workspace coordinates
+            data = np.load(workspace_coords_file)
+            ws_coors_I = data['ws_coors_I']
+            camera_center = data['camera_center']
+            
+
+        center = self.set_workspace_body([ws_coors_I[0].flatten() , ws_coors_I[1].flatten() , ws_coors_I[2].flatten() , ws_coors_I[3].flatten()], camera_center=camera_center)
+        print("Workspace corners in camera frame: ", ws_coors_I)
+
 
     def set_workspace_rectangular(self, workspace_origin: list[float]=None, workspace_dims: list[float]=None):
         self.workspace_origin = workspace_origin
@@ -221,8 +244,10 @@ class ShapenetSceneBuilder:
 
             dx = radius * np.cos(angle)
             dy = radius * np.sin(angle)
-            dz = size
-
+            if isinstance(size, np.ndarray):
+                dz = size[2]/2
+            else:
+                dz = size
             position = center + np.array([dx, dy, dz])
             return position
 
@@ -544,7 +569,13 @@ class ShapenetSceneBuilder:
                         self.object_idcs.append(object_id)
                         self.object_colors.append(colors)
                         self.convex_parts.append(parts)
-                        self.updated_h5s.append(self.update_h5_with_trimesh(decomp_mesh, mesh, self.get_path_to_object(object_id), "shapenet/tmp"))
+                        # Create absolute path for temporary file storage
+                        tmp_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shapenet", "tmp")
+                        os.makedirs(tmp_dir, exist_ok=True)  # Ensure the directory exists
+
+                        # Store the rotated mesh for visualization
+                        self.rotations.append(rotation)
+                        self.updated_h5s.append(self.update_h5_with_trimesh(decomp_mesh, mesh, self.get_path_to_object(object_id), tmp_dir))
                         if self.set_true_mass:
                             self.masses.append(mass)
                         else:

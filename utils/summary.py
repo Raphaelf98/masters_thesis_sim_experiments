@@ -52,26 +52,45 @@ class Summary:
     def __init__(self, log_dir, model: str = None, checkpoint: str = None):
         self.model = model
         self.checkpoint = checkpoint
-        self.experiments = {}  # Only experiment logs
-        self.log_dir = log_dir
-        os.makedirs(log_dir, exist_ok=True)
+        self.experiments = {'experiments':{}}  # Only experiment logs
+        # self.log_dir = log_dir
+        # os.makedirs(log_dir, exist_ok=True)
 
     def add_experiment(self, experiment: ExperimentLog, experiment_name=None):
         if experiment_name is None:
             experiment_name = f"experiment_{len(self.experiments) + 1}"
-        self.experiments[experiment_name] = experiment.to_dict()
+        self.experiments['experiments'][experiment_name] = experiment.to_dict()
 
     def summary(self):
         print(f"--- Summary of {len(self.experiments)} experiments ---")
         print(f"Model: {self.model}")
         print(f"Checkpoint: {self.checkpoint}")
-        for exp_name, exp_data in self.experiments.items():
+
+        for exp_name, exp_data in self.experiments['experiments'].items():
             print(f"\n{exp_name}")
             print(f"Inferences: {exp_data.get('num_inferences', 0)}")
             komo_costs = exp_data.get('komo_cost', [])
             if komo_costs:
-                avg_cost = sum(komo_costs) / len(komo_costs)
-                print(f"Avg KOMO Cost: {avg_cost:.4f}")
+                # Calculate average costs for sos, eq, and ineq
+                avg_costs = {"sos": 0, "eq": 0, "ineq": 0}
+                cost_counts = {"sos": 0, "eq": 0, "ineq": 0}
+
+                for cost_dict in komo_costs:
+                    for key in ["sos", "eq", "ineq"]:
+                        if key in cost_dict:
+                            avg_costs[key] += cost_dict[key]
+                            cost_counts[key] += 1
+
+                for key in avg_costs:
+                    if cost_counts[key] > 0:
+                        avg_costs[key] /= cost_counts[key]
+
+                print(f"Avg SOS Cost: {avg_costs['sos']:.4f}")
+                print(f"Avg EQ Cost: {avg_costs['eq']:.4f}")
+                print(f"Avg INEQ Cost: {avg_costs['ineq']:.4f}")
+                
+                
+                print(f"Avg KOMO Cost: {avg_costs['sos'] + avg_costs['eq'] + avg_costs['ineq']:.4f}")
             else:
                 print("KOMO Cost: N/A")
             total_grasps = exp_data.get('total_grasps', [])
@@ -89,33 +108,8 @@ class Summary:
                     print(f"  - {obj_name} (ID: {obj_data['index']})")
             print("-" * 40)
 
-    def json_save(self, filename="summary.json"):
-        def convert_numpy_recursive(obj):
-            if isinstance(obj, np.ndarray):
-                return obj.tolist()
-            elif isinstance(obj, np.number):
-                return obj.item()
-            elif isinstance(obj, dict):
-                return {k: convert_numpy_recursive(v) for k, v in obj.items()}
-            elif isinstance(obj, (list, tuple)):
-                return [convert_numpy_recursive(i) for i in obj]
-            else:
-                return obj
 
-        data = {
-            'model': self.model,
-            'checkpoint': self.checkpoint,
-            'experiments': convert_numpy_recursive(self.experiments)
-        }
-
-        filepath = os.path.join(self.log_dir, filename)
-        with open(filepath, "w") as f:
-            json.dump(data, f, indent=2)
-        print(f"Saved experiment data to {filepath}")
-
-    
-
-    def pickle_save(self, filename=None):
+    def pickle_save(self, file=None):
        
 
         data = {
@@ -123,7 +117,7 @@ class Summary:
             'checkpoint': self.checkpoint,
             'experiments': self.experiments
         }
-        filepath = os.path.join(self.log_dir, filename)
+        filepath = os.path.join( file)
         with open(filepath, "wb") as f:
             pickle.dump(data, f)
         print(f"Saved experiment data to {filepath}")
@@ -146,12 +140,12 @@ class Summary:
         report = []
         
         if experiment_name is not None:
-            if experiment_name not in self.experiments:
+            if experiment_name not in self.experiments['experiments']:
                 return f"No experiment found with name: {experiment_name}"
                 
-            experiments_to_report = {experiment_name: self.experiments[experiment_name]}
+            experiments_to_report = {experiment_name: self.experiments['experiments'][experiment_name]}
         else:
-            experiments_to_report = self.experiments
+            experiments_to_report = self.experiments['experiments']
         # Skip 'model' and 'checkpoint' keys as they're not experiments
         
         for  exp_name, exp_data in experiments_to_report.items():
@@ -180,12 +174,39 @@ class Summary:
                 # Safely include inertia if available
                 if 'inertia' in obj_data:
                     report.append(f"  Inertia:    {obj_data['inertia']}")
-                    
+                  
         return "\n".join(report)
     def get_train_eval_metrics(self):
-        num_experiments = len(self.experiments)
-        grasp_success = sum(exp['successful_grasps']/num_experiments for exp in self.experiments.values())
-        avg_object_grasp_ratio = sum((len(exp['object_grasps'][0])/len(exp['total_grasps'][0]))/num_experiments for exp in self.experiments.values())
+        num_experiments = len(self.experiments['experiments'])
+        grasp_success = sum(exp['successful_grasps']/num_experiments for exp in self.experiments['experiments'].values())
+        avg_object_grasp_ratio = sum((len(exp['object_grasps'][0])/len(exp['total_grasps'][0]))/num_experiments for exp in self.experiments['experiments'].values())
+        
         self.experiments['grasp_success'] = grasp_success
         self.experiments['avg_object_grasp_ratio'] = avg_object_grasp_ratio
         return grasp_success, avg_object_grasp_ratio
+    
+    @classmethod
+    def from_pickle(cls, filepath):
+        """
+        Load a Summary object from a pickle file.
+
+        Parameters
+        ----------
+        filepath : str
+            Path to the pickle file.
+
+        Returns
+        -------
+        Summary
+            An instance of Summary with loaded data.
+        """
+        with open(filepath, "rb") as f:
+            data = pickle.load(f)
+        
+        model = data.get('model')
+        checkpoint = data.get('checkpoint')
+        experiments = data.get('experiments', {})
+
+        summary = cls(log_dir=None, model=model, checkpoint=checkpoint)
+        summary.experiments = experiments
+        return summary

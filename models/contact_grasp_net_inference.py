@@ -65,13 +65,13 @@ class ContactGraspNetInference:
         grasp_estimator = GraspPredictor(global_config)
 
         # Load the weights
-        model_checkpoint_dir = os.path.join(ckpt_dir, 'checkpoints')
-        checkpoint_io = CheckpointIO(checkpoint_dir=model_checkpoint_dir, model=grasp_estimator.model)
-        try:
-            load_dict = checkpoint_io.load('model_best.pt')
-        except FileNotFoundError:
-            print('No model checkpoint found')
-            raise
+        # model_checkpoint_dir = os.path.join(ckpt_dir, 'checkpoints')
+        # checkpoint_io = CheckpointIO(checkpoint_dir=model_checkpoint_dir, model=grasp_estimator.model)
+        # try:
+        #     load_dict = checkpoint_io.load('model_best.pt')
+        # except FileNotFoundError:
+        #     print('No model checkpoint found')
+        #     raise
 
 
         return grasp_estimator

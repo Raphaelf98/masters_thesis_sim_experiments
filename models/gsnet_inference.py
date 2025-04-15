@@ -81,7 +81,11 @@ class GSNetInference:
         self.net.to(self.device)
         # Load checkpoint
         checkpoint = torch.load(self.checkpoint_path)
-        self.net.load_state_dict(checkpoint['model_state_dict'])
+        try:
+            self.net.load_state_dict(checkpoint['model_state_dict'])
+        except:
+          
+            raise ValueError("Checkpoint Failed: ", checkpoint['model_state_dict'])
         start_epoch = checkpoint['epoch']
         print("-> loaded checkpoint %s (epoch: %d)" % (self.checkpoint_path, start_epoch))
 

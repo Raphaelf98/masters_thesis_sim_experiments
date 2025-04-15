@@ -2,12 +2,12 @@
 
 import numpy as np
 import robotic as ry
-from utils.utils import *
+from thesis_experiments.utils.utils import *
 grasp_policies = {"boundary_grasps" : True, "kinematic_cost": True, "target_mask":True}
 import time
-from utils.summary import ExperimentLog
+from thesis_experiments.utils.summary import ExperimentLog
 class GraspPolicy:
-    def __init__(self,C:ry.Config, grasp_policies : dict, model: int,experiment_log : ExperimentLog=None, camera_frame='realsense_cam_trans'):
+    def __init__(self,C:ry.Config, grasp_policies : dict, model: int,experiment_log : ExperimentLog=None,  camera_frame='realsense_cam_trans'):
         self.grasp_policies = grasp_policies
         self.C = C
         self.MODEL = model
@@ -131,8 +131,27 @@ class GraspPolicy:
                 kinematic_costs.append([i, total_cost])
                 
         return kinematic_costs
-
+    
+    def get_boundary_filtered_grasp(self,grasps:np.ndarray, boundary_points:np.ndarray):
+        
+        filtered_grasps = self.remove_boundary_grasps(grasps, boundary_points)
+        print(f'found #{len(grasps) - len(filtered_grasps)} boundary grasps and #{len(grasps)} in total')
+        
+        if len(filtered_grasps) == 0: 
+            print('No object grasps found')
+            optimal_grasp = None
+        else:
+            
+            optimal_grasp = sorted(filtered_grasps, key= lambda x: x['score'], reverse=True)[0]
+        
+        if self.log is not None:
+            self.log.log_grasps(grasps,filtered_grasps, optimal_grasp)
+        return optimal_grasp
+    
     def get_optimal_grasp(self, grasps:np.ndarray, boundary_points:np.ndarray):
+
+        
+            
         filtered_grasps = self.remove_boundary_grasps(grasps, boundary_points)
         # return filtered_grasps[0]
         optimal_grasp = None
@@ -169,7 +188,7 @@ class GraspPolicy:
 class GraspPlanner:
     def __init__(self, C:ry.Config, config:dict, log: ExperimentLog=None, MODEL="ContactGraspNet", mode="sim"):
         self.botop_config = config['BOTOP']
-        grasp_policies = {"boundary_grasps" : False, "kinematic_cost": True, "target_mask":False}
+        grasp_policies = {"boundary_grasps" : True, "kinematic_cost": True, "target_mask":False}
         self.log = log
         self.policy = GraspPolicy(C, grasp_policies, MODEL, experiment_log=self.log, camera_frame='topCamera')
         self.MODEL = MODEL
@@ -221,7 +240,9 @@ class GraspPlanner:
 
 
     def plan(self, C, grasps, boundary_points=None,  VIEW=False):
-        grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        print(f'Start planning with {len(grasps)} grasps')
+        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         if grasp is None:
             return None, None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
@@ -246,30 +267,24 @@ class GraspPlanner:
         print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
         
         # ways.view(True)
-        if not ret.feasible:
-            print(ways.report(True,plotOverTime=True))
-            
-            C.view(False)
+        if not self.feasible(C,ret,ways):
             return None, None
     
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         ret = motion1.solve(0)
         # motion1.view(True)
-        if not ret.feasible:
-            print(ways.report(True,plotOverTime=True))
-            C.view(False)
+        if not self.feasible(C,ret,ways):
             return None, None
     
         motion2 = ways.sub_motion(1)
         ret = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
         # motion2.view(True)
-        if not ret.feasible:
-            print(ways.report(True,plotOverTime=True))
-            C.view(False)
+        if not self.feasible(C,ret,ways):
             return None, None
     
         return motion1.path, motion2.path
+    
     def feasible(self,C, ret, ways):
         if not ret.feasible:
             if ry.__version__ == '0.2.9.dev2':
@@ -313,7 +328,7 @@ class GraspPlanner:
         # ways.view(True)
         if not self.feasible(C,ret,ways):
             return None, None
-    
+        
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         ret = motion1.solve(0)
@@ -589,9 +604,10 @@ class GraspPlanner:
     
         # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
         # bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        print('execute pick')
         bot.move(path1, [self.botop_config['time_approach_motion']])
         bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
-
+        print('approach done')
         if self.mode=="real":
             bot.gripperClose(ry.ArgWord._left) #fast closing
             bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
@@ -599,10 +615,12 @@ class GraspPlanner:
    
             bot.gripperMove(ry.ArgWord._left, 0.0, .9)
             bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+            print('gripper closed')
             
         bot.move(path2, [self.botop_config['time_upward_motion']]) #fast upward motion
         while bot.getTimeToEnd()>0:
             bot.sync(C, .1)
+        print('moved up')
         # bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
     
         # for t in range(5): #wait a sec

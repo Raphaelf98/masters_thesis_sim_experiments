@@ -11,32 +11,42 @@ import sys
 import importlib.util
 import torch
 import time
-from pyvirtualdisplay import Display
-
+import gc
+import torch
 import os
 import argparse
 import sys
 import h5py
-
+from functools import partial
 import robotic as ry
 
 TRAIN_EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
 EXPERIMENT_DIR = os.path.dirname(TRAIN_EVAL_DIR)
 MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
 DATA_PATH = os.path.join(EXPERIMENT_DIR, "shapenet/models")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-sys.path.append(EXPERIMENT_DIR)
-from utils.shapenet import ShapenetSceneBuilder
-from utils.grasp_planner import GraspPlanner
-from utils.utils import *
+# sys.path.append(os.path.join(BASE_DIR))
+# sys.path.append(EXPERIMENT_DIR)
+if os.path.join(BASE_DIR) not in sys.path:
+    sys.path.append(os.path.join(os.path.dirname(BASE_DIR)))
+    sys.path.append(os.path.join(BASE_DIR))
+if EXPERIMENT_DIR not in sys.path:
+    sys.path.append(EXPERIMENT_DIR)
+# print(sys.path)
+from thesis_experiments.utils.shapenet import ShapenetSceneBuilder
+from thesis_experiments.utils.grasp_planner import GraspPlanner
+from thesis_experiments.utils.utils import *
 from dataclasses import dataclass
-from utils.summary import Summary
-from utils.summary import ExperimentLog
-from utils.simulator import Simulator
+from thesis_experiments.utils.summary import Summary
+from thesis_experiments.utils.summary import ExperimentLog
+from thesis_experiments.utils.simulator import Simulator
 
-
+os.environ["PYOPENGL_PLATFORM"] = "egl"
 def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
-
+    print('-'*50)
+    print(f'{"-"*10} EVALUATING {MODEL} AT CHECKPOINT  {os.path.basename(MODEL_CKPT)} AT EPOCH {epoch}{"-"*10} ' )
+    print('-'*50)
     CONFIG = load_config(os.path.join(TRAIN_EVAL_DIR,"train_eval_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(TRAIN_EVAL_DIR,"train_eval_scenes.yaml"))
     
@@ -68,20 +78,29 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
     print(ry.compiled())
     
     
-    if model_object:
-        model = model_object(ckpt_dir=MODEL_CKPT)
-        
-    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
-    summary = Summary(CONFIG['EXPERIMENT']['log_dir'], MODEL, MODEL_CKPT)
 
-    C = ry.Config()
-    C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-    bot = ry.BotOp(C, useRealRobot=False)
-    bot.sync(C, 2)
-    builder.initialize_workspace(C,bot, VISUALIZE_VIEW=False)
-    del bot 
-    del C
-    for i, OBJECTS in enumerate([SCENES['evaluation'], SCENES['primitive_evaluation']]):
+
+    if model_object and MODEL == 'GSNet':
+        model = model_object(ckpt_dir=MODEL_CKPT)
+    else:
+        model = model_object(ckpt_dir=MODEL_CKPT)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
+    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
+    summary = Summary( MODEL_CKPT, MODEL, MODEL_CKPT)
+    if CONFIG['EXPERIMENT']['calibrate_workspace']:
+        C = ry.Config()
+        C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        bot = ry.BotOp(C, useRealRobot=False)
+        bot.sync(C, 2)
+
+        builder.initialize_workspace(C,bot, VISUALIZE_VIEW=False, save_workspace_coords=True)
+    
+        del bot 
+        del C
+        time.sleep(2)
+    else:
+        print("Loading workspace coordinates from .npy file")
+        builder.initialize_workspace_offline() # requires .npy workspace coordinates
+    for shape_type, OBJECTS in [('shapenet', SCENES['evaluation']), ('rai-primitives',SCENES['primitive_evaluation'])]:
         for name, object in OBJECTS.items():
             experiment_log = ExperimentLog()
 
@@ -96,16 +115,19 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
             object_idx = object["idx"]
             object_scale = object["scale"]
             object_rotation = object["rotation"]
+            
 
-            if i==1:
+            if shape_type=='rai-primitives':
                 object_dimensions= object["dimensions"]
                 object_mass = object["mass"]
                 builder.place_primitive_object(object_idx, object_dimensions, object_rotation, object_mass)
                 frame = builder.add_primitive_objects_to_scene(C)
-            else:
+            elif shape_type=='shapenet':
                 builder.place_object(object_idx, object_scale, object_rotation)
                 frame = builder.add_objects_to_scene(C)
-
+            else:
+                raise ValueError(f"Unknown shape type: {shape_type}")
+            
             builder.render_scene()
             scene_data= builder.log_scene_details(OBJECTS)
             experiment_log.log_scene_data(scene_data)
@@ -167,27 +189,36 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
 
     # Create the directory if it doesn't exist
     os.makedirs(results_dir, exist_ok=True)
+    
 
     # Save the experiment file to the results directory
+    
     file_path = os.path.join(results_dir, file_name)
     summary.pickle_save(file_path)
+    print(f" {40*'-'}")
     print(f"Saved experiment results to {file_path}")
-    
+    print(f" {40*'-'}")
     return success_rate, object_grasp_ratio
 
 
 
-def virtual_train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
+def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0):
+    # Create virtual display
     
-    with Display(visible=0, size=(1024, 768)):
-        success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT)
+    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch)
+    # Stop virtual display  
+    
+            
     return success_rate, object_grasp_ratio
 
 if __name__ == "__main__":
    
-    MODEL = 'GSNet'
-    MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar'
-    print(virtual_train_eval(MODEL, MODEL_CKPT))
+    MODEL = 'GSNet' #'ContactFormer'##
+    MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
+    
+    # sum = Summary.from_pickle('/home/raphael/thesis/graspness_implementation/checkpoints/retrain_1004/train_eval_results/experiment_0.pkl')
+    # sum.summary()
+    print(train_eval(MODEL, MODEL_CKPT))
 
    
     
