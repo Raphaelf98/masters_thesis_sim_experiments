@@ -75,7 +75,7 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
         model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
         NotImplementedError("OriginalContactGraspNet is not implemented")
    
-    print(ry.compiled())
+    print(f'{ry.compiled()} Version {ry.__version__}')
     
     
 
@@ -212,9 +212,19 @@ def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0):
     return success_rate, object_grasp_ratio
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Train and evaluate a model for robotic grasping')
+    parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
+                        help='Model to use for training and evaluation')
+    parser.add_argument('--ckpt', type=str, required=True,
+                        help='Path to model checkpoint')
    
-    MODEL = 'GSNet' #'ContactFormer'##
-    MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
+
+    args = parser.parse_args()
+    MODEL = args.model
+    MODEL_CKPT = args.ckpt
+
+    # MODEL = 'GSNet' #'ContactFormer'##
+    # MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
     
     # sum = Summary.from_pickle('/home/raphael/thesis/graspness_implementation/checkpoints/retrain_1004/train_eval_results/experiment_0.pkl')
     # sum.summary()

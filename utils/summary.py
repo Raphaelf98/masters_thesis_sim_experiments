@@ -15,7 +15,9 @@ class ExperimentLog:
             "total_grasps": [],
             "komo_cost": [],
             "optimal_grasps": [],
-            "successful_grasps": 0
+            "successful_grasps": 0,
+            "exception": None,
+
         }
     def log_scene_data(self, scene_data: dict):
         """
@@ -43,7 +45,16 @@ class ExperimentLog:
 
     def log_successful_grasps(self, metric):
         self.data["successful_grasps"] += metric
+    def log_exception(self, exception):
+        """
+        Store exception details in the log.
 
+        Parameters
+        ----------
+        exception : Exception
+            The exception object to be logged.
+        """
+        self.data["exception"] = str(exception)
     def to_dict(self):
         return self.data
 

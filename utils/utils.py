@@ -329,13 +329,13 @@ def get_model_quat_offset(model):
     return quat_trafo
 def get_model_grasp_offset(model):
     if model == "ContactGraspNet":
-        grasp_offset = 0.01
+        grasp_offset = 0.0
     if model == "ContactFormer":
-        grasp_offset = 0.01
+        grasp_offset = 0.0
     elif model == "GSNet":
         grasp_offset = 0
     elif model == "OriginalContactGraspNet":
-        grasp_offset = 0.01
+        grasp_offset = 0.0
     return grasp_offset
 
 
