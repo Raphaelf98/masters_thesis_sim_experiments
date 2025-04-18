@@ -281,7 +281,7 @@ class GraspPlanner:
     
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
-        ret = ways.solve(0)
+        ret = motion1.solve(0)
         # try:
         #     ret = ways.solve(0)
         # except Exception as e:
@@ -293,7 +293,7 @@ class GraspPlanner:
             return None, None
     
         motion2 = ways.sub_motion(1)
-        ret = ways.solve(0)
+        ret = motion2.solve(0)
         # try:
         #     ret = ways.solve(0) ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
         # except Exception as e:
