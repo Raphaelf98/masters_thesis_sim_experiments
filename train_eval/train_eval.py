@@ -43,7 +43,7 @@ from thesis_experiments.utils.summary import ExperimentLog
 from thesis_experiments.utils.simulator import Simulator
 
 os.environ["PYOPENGL_PLATFORM"] = "egl"
-def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
+def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = None):
     print('-'*50)
     print(f'{"-"*10} EVALUATING {MODEL} AT CHECKPOINT  {os.path.basename(MODEL_CKPT)} AT EPOCH {epoch}{"-"*10} ' )
     print('-'*50)
@@ -83,7 +83,7 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
     if model_object and MODEL == 'GSNet':
         model = model_object(ckpt_dir=MODEL_CKPT)
     else:
-        model = model_object(ckpt_dir=MODEL_CKPT)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
+        model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
     summary = Summary( MODEL_CKPT, MODEL, MODEL_CKPT)
     if CONFIG['EXPERIMENT']['calibrate_workspace']:
@@ -148,7 +148,7 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
             if VISUALIZE_VIEW and not RUN_HEADLESS:
                 C.view(True)
             
-            for i in range(3):
+            for i in range(CONFIG['EXPERIMENT']['max_inference_attempts']):
                 grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
                 experiment_log.log_inference_count()
                 #np.savez('grasps.npz', grasps=grasps)
@@ -157,12 +157,27 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
                     o3d_visualize(grasps[0], pcl)
                 if len(grasps)==0:
                     print("No grasps found")
-                    continue
+                    if i==CONFIG['EXPERIMENT']['max_inference_attempts']-1:
+                        print("No grasps found after max attempts")
+                        experiment_log.log_successful_grasps(0)
+                        experiment_log.log_grasps([], [], 0)
+                        continue
+                    else:
+                        print("No grasps found, trying again")
+                        continue
+                    
                 
                 path, back_path = planner.plan(C,grasps, boundary_points=boundary_points, VIEW=not RUN_HEADLESS)
                 if path is None and back_path is None:
-                    print('running inference again')    
-                    continue
+                    if i==CONFIG['EXPERIMENT']['max_inference_attempts']-1:
+                        print("No path found after max attempts")
+                        experiment_log.log_successful_grasps(0)
+                        
+                        continue
+                    else:
+                        print("No path found, trying again")
+                        continue
+                    
                 if SIM:
                     sim = Simulator(C, engine=ry.SimulationEngine.physx, verbose=0)
                     sim.run_trajectory(path, n_steps=3, real_time=False)
@@ -184,8 +199,10 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
     success_rate, object_grasp_ratio = summary.get_train_eval_metrics()
     file_name = f"experiment_{epoch}.pkl"
     # Create a directory for experiment results in the MODEL_CKPT path
-    ckpt_dir = os.path.dirname(MODEL_CKPT)
-    results_dir = os.path.join(ckpt_dir, "train_eval_results")
+    if  MODEL == "GSNet":
+        results_dir = os.path.join(os.path.dirname(MODEL_CKPT), "train_eval_results")
+    else:
+        results_dir = os.path.join(MODEL_CKPT, "train_eval_results")
 
     # Create the directory if it doesn't exist
     os.makedirs(results_dir, exist_ok=True)
@@ -202,10 +219,10 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0):
 
 
 
-def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0):
+def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0, CONFIG_FILE: str = None):
     # Create virtual display
     
-    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch)
+    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch, CONFIG_FILE=CONFIG_FILE)
     # Stop virtual display  
     
             

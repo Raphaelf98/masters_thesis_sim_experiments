@@ -255,8 +255,8 @@ class GraspPlanner:
         
         C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
-        # ways.setup_sequence(C, 2, 1e-2, 1e-1,True,True, False)
-        ways.setup_sequence(C, 2, 1e-2, 1e-1, False, False, False)
+        ways.setup_sequence(C, 2, 1e-2, 1e-1,True,True, False)
+        # ways.setup_sequence(C, 2, 1e-2, 1e-1, False, False, False)
         #ways.grasp_box(1., 'l_gripper', 'obj', 'l_palm', 'x', .02)
         if ry.__version__ == '0.2.9.dev2':
             ways.komo.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp

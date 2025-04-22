@@ -9,3 +9,6 @@ grasps.npz
 z.*
 =*
 remote_inference/model_*
+thesis_data/*.pgf
+thesis_data/*.pdf
+thesis_data/*.png

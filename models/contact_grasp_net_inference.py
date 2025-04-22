@@ -29,6 +29,7 @@ class ContactGraspNetInference:
         name: str = None,
         ckpt_dir: str = MODEL_DIR,
         np_path: str = '/test_data/7.npy',
+        config_file: str = 'config_original.yaml',
         K: list[float]  = None,
         z_range: list[float] = [0.1, 0.2],  # inactive
         local_regions: bool = True,
@@ -51,7 +52,7 @@ class ContactGraspNetInference:
     
         MODEL_DIR =os.path.join(CONTACT_DIR,  str(self.ckpt_dir))
         #$\FLAGS.np_path = BASE_DIR + FLAGS.np_path
-        global_config = config_parser.load_config_inference(MODEL_DIR, batch_size=self.forward_passes, save=True)
+        global_config = config_parser.load_config_inference(MODEL_DIR, config_file=config_file, batch_size=self.forward_passes, save=True)
 
         print(global_config)
         self.grasp_estimator = self.cgn_create_model(global_config=global_config,
@@ -65,13 +66,13 @@ class ContactGraspNetInference:
         grasp_estimator = GraspPredictor(global_config)
 
         # Load the weights
-        # model_checkpoint_dir = os.path.join(ckpt_dir, 'checkpoints')
-        # checkpoint_io = CheckpointIO(checkpoint_dir=model_checkpoint_dir, model=grasp_estimator.model)
-        # try:
-        #     load_dict = checkpoint_io.load('model_best.pt')
-        # except FileNotFoundError:
-        #     print('No model checkpoint found')
-        #     raise
+        model_checkpoint_dir = os.path.join(ckpt_dir, 'checkpoints')
+        checkpoint_io = CheckpointIO(checkpoint_dir=model_checkpoint_dir, model=grasp_estimator.model)
+        try:
+            load_dict = checkpoint_io.load('model_best.pt')
+        except FileNotFoundError:
+            print('No model checkpoint found')
+            raise
 
 
         return grasp_estimator

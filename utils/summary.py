@@ -190,7 +190,17 @@ class Summary:
     def get_train_eval_metrics(self):
         num_experiments = len(self.experiments['experiments'])
         grasp_success = sum(exp['successful_grasps']/num_experiments for exp in self.experiments['experiments'].values())
-        avg_object_grasp_ratio = sum((len(exp['object_grasps'][0])/len(exp['total_grasps'][0]))/num_experiments for exp in self.experiments['experiments'].values())
+        avg_object_grasp_ratio = 0
+
+        for exp in self.experiments['experiments'].values():
+            
+            if len(exp['total_grasps'][0]) == 0:
+                ratio = 0
+            else:
+                ratio = len(exp['object_grasps'][0])/len(exp['total_grasps'][0])
+            avg_object_grasp_ratio += ratio/num_experiments
+
+        # avg_object_grasp_ratio = sum((len(exp['object_grasps'][0])/len(exp['total_grasps'][0]))/num_experiments for exp in self.experiments['experiments'].values())
         
         self.experiments['grasp_success'] = grasp_success
         self.experiments['avg_object_grasp_ratio'] = avg_object_grasp_ratio

@@ -8,7 +8,7 @@ EXPERIMENT:
   name: train_eval
   scene_path: train_eval_scenes.yaml
   success_threshold: 0.15
-  max_inference_attempts: 3
+  max_inference_attempts: 2
   max_num_picks: 1
   log_dir: /home/raphael/thesis/thesis_experiments/results/train_eval
   run_as_simulation: False

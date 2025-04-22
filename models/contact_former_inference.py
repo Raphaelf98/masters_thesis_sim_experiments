@@ -30,6 +30,7 @@ class ContactFormerInference:
         name: str = 'ptv2',
         ckpt_dir: str = '/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa',
         np_path: str = '/test_data/7.npy',
+        config_file: str = 'transformer_config.yaml',
         K: list[float] = None,
         z_range: list[float] = [0.1, 0.2],  # inactive
         local_regions: bool = True,
@@ -51,7 +52,7 @@ class ContactFormerInference:
     
         MODEL_DIR =os.path.join(CONTACT_DIR,  self.ckpt_dir)
         #$\FLAGS.np_path = BASE_DIR + FLAGS.np_path
-        global_config = config_parser.load_config_inference(MODEL_DIR, batch_size=self.forward_passes , save=True)
+        global_config = config_parser.load_config_inference(MODEL_DIR, config_file=config_file, batch_size=self.forward_passes , save=True)
         model_file_path = os.path.join(self.ckpt_dir, 'conatact_graspnet_model.py')
         if os.path.exists(model_file_path):
             spec = importlib.util.spec_from_file_location("checkpoiont_model", model_file_path)
