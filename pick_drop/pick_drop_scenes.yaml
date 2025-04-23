@@ -23,7 +23,7 @@ SCENES:
       - 3
       - 4
       - 5
-  evaluation:
+  # evaluation:
     # box:
     #   idx: 3
     #   scale: 0.8
@@ -79,10 +79,10 @@ SCENES:
     #   scale: 1
     #   rotation: [0, 0, 0]
 
-    table:
-      idx: 169
-      scale: 1
-      rotation: [0, 0, 0]
+    # table:
+    #   idx: 169
+    #   scale: 1
+    #   rotation: [0, 0, 0]
 
     # bottle_2:
     #   idx: 190
@@ -93,6 +93,60 @@ SCENES:
     #   idx: 204
     #   scale: 1
     #   rotation: [0, 0, 0]
+
+
+  evaluation:
+    # scene1:
+    #   speaker:
+    #     idx: 16
+    #     scale: 0.5 #0.12
+    #     rotation: [14, 0, 0]
+    # scene2:
+    #   cube:
+    #     idx: 77
+    #     scale: 1.0
+    #     rotation: [10, -45, -45]
+    # scene3:
+    #   box:
+    #     idx: 26
+    #     scale: 0.7
+    #     rotation: [60, 0, 0]
+    scene4:
+      can:
+        idx: 65
+        scale: 1
+        rotation: [0, 0, 0]
+    scene5:
+      bottle:
+        idx: 82
+        scale: 1
+        rotation: [0, 0, 0]
+    scene6:
+      cuboid:
+        idx: 83
+        scale: 1
+        rotation: [0, 0, 0]
+    # scene7:
+    #   drink_container:
+    #     idx: 96
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    # scene8:
+    #   bowl:
+    #     idx: 102
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    # scene9:
+    #   plant:
+    #     idx: 104
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    # scene10:
+    #   vase_1:
+    #     idx: 119
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+   
 OBJECTS:
   object_workspace_ratio: 0.15
   load_true_mass: True

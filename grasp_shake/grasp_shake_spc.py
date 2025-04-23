@@ -11,7 +11,7 @@ import sys
 import importlib.util
 import time
 
-
+from datetime import datetime
 import os
 import argparse
 import sys
@@ -25,35 +25,78 @@ MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
 DATA_PATH = os.path.join(EXPERIMENT_DIR, "shapenet/models")
 
 sys.path.append(EXPERIMENT_DIR)
+sys.path.append(os.path.dirname(EXPERIMENT_DIR))
+
 from utils.shapenet import ShapenetSceneBuilder
 from utils.grasp_planner import GraspPlanner
 from utils.utils import *
-from dataclasses import dataclass
 from utils.summary import Summary
 from utils.summary import ExperimentLog
 from utils.remote_client import RemoteModelClient
 
-if __name__ == "__main__":
-   
 
-    base_path = Path(__file__).resolve().parent
-    transformer_config_path = base_path / "transformer_config.yaml"
-    model_file_path = base_path / "conatact_graspnet_model.py"
-   
-    CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_experiment.yaml"))
-    SCENES = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_scenes.yaml"))
+def grasps_exist(grasps, experiment_log, CONFIG):
+    if len(grasps)==0:
+        print("No grasps found")
+        if i==CONFIG['EXPERIMENT']['max_inference_attempts']-1:
+            print("No grasps found after max attempts")
+            experiment_log.log_successful_grasps(0)
+            experiment_log.log_grasps([], [], 0)
+            return False
+        else:
+            print("No grasps found, trying again")
+            return False
+    else:
+        print("Grasps found")
+        return True
+def paths_valid(grasps, paths, counter):
+    if paths is None or any(p is None for p in paths) or len(paths)==0:
+        if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+            print("No grasps/paths for object found, switching objects .. ")
+        else:        
+            print("No grasps/paths for object found, regenerate pointcloud .. ") 
+        return False
+    else:
+        print('Path and grasp found')
+        return True   
     
-    MODEL = CONFIG['MODEL']['name']
-    MODEL_SPEC = CONFIG['MODEL']['spec']
-    MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
+def set_ry_params(PHYSIX, BOTSIM):
+    ry.params_clear()
+    ry.params_add(PHYSIX)
+    ry.params_add(BOTSIM)
+    ry.params_print()
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Table Clear Experiment')
+    parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
+                        help='Model to use for training and evaluation')
+    parser.add_argument('--ckpt', type=str, required=True,
+                        help='Path to model checkpoint')
+    parser.add_argument('--config_file', type=str, required=True,
+                        help='Config file for the model')
+    parser.add_argument('--results_dir', type=str, required=True,
+                        help='Results directory to save the results')
+    parser.add_argument('--exp_tag', type=str, default='',
+                        help='Tag for results directory')
+    FLAGS = parser.parse_args()
+
+    MODEL= FLAGS.model
+    MODEL_CKPT= FLAGS.ckpt
+    CONFIG_FILE= FLAGS.config_file
+    RESULTS_DIR= FLAGS.results_dir
+    TAG= FLAGS.exp_tag
+
+    CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_experiment.yaml"))
+    SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_scenes.yaml"))
+    
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
     RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
-    OBJECTS = SCENES["SCENES"]['evaluation']
+    OBJECTS = SHAPENET_CONFIG["SCENES"]['evaluation']
 
     PHYSIX = CONFIG['PHYSX']
-    ry.params_add(PHYSIX)
+    BOTSIM = CONFIG['BOTSIM']
     
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
     SEED = CONFIG['SEED']
@@ -91,10 +134,13 @@ if __name__ == "__main__":
         inference_client.launch_model_server(MODEL)
 
    
-    print(ry.compiled())
+    print(f'{ry.compiled()} Version {ry.__version__}')
+    set_ry_params(PHYSIX, BOTSIM)
    
-    builder = ShapenetSceneBuilder(DATA_PATH, SCENES, load_scene=True)#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
-    summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
+    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
+#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
+    summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
+
     
     C = ry.Config()
 
@@ -111,34 +157,32 @@ if __name__ == "__main__":
     time.sleep(2)
     for name, object in OBJECTS.items():
 
-        experiment_log = ExperimentLog(name, object)
+        experiment_log = ExperimentLog()
         C = ry.Config()
         planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL)
         # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-
-        object_idx = object["idx"]
-        object_scale = object["scale"]
-        object_rotation = object["rotation"]
-        
-        builder.place_object(object_idx, object_scale, object_rotation)
-
-        builder.render_scene()
-        frame = builder.add_objects_to_scene(C)
-        builder.log_scene_details(OBJECTS)
-        builder.delete_scene()
-      
-        C.view(not RUN_HEADLESS)
-
         bot = ry.BotOp(C, useRealRobot=False)
         bot.sync(C, 2)
-        
+        builder.place_multiple_objects(object)
+        builder.render_scene()
+        frame = builder.add_objects_to_scene(C)
+        # builder.log_scene_details()
+        scene_data= builder.log_scene_details(OBJECTS[name])
+        experiment_log.log_scene_data(scene_data)
+        builder.delete_scene()
+
         if VISUALIZE_VIEW:
             C.view(True)
         else:
             C.view(False)
+
         put_next_object = False
         for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
+            C.view(not RUN_HEADLESS)
+            bot = ry.BotOp(C, useRealRobot=False)
+            bot.sync(C, 2)
+
             image, depth, points = bot.getImageDepthPcl("topCamera")
             boundary_points = remove_boundary_points(points)
 
@@ -153,8 +197,9 @@ if __name__ == "__main__":
         
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
             paths = None
+            found_valid_paths = False
             for _ in range(EXPERIMENT_CONFIG['max_inference_attempts']):
-                bot.sync(C, 2)
+                # bot.sync(C, 2)
 
                 if CONFIG['MODEL']['run_remote_inference']:
                     print('running remote inference')
@@ -167,23 +212,18 @@ if __name__ == "__main__":
                 # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
                 if VISUALIZE_BEST:
                     o3d_visualize(grasps[0], pcl)
-                if len(grasps)==0:
-                    print("No grasps found")
+
+                if not grasps_exist(grasps, experiment_log, CONFIG):
                     continue
+
                 paths = planner.grasp_shake_plan(C, grasps, boundary_points=boundary_points, shake_plan=EXPERIMENT_CONFIG['shake_plan'])
-                if paths is None:
-                    print('running inference again - no path could be found' )
-                    continue
-                else:
-                    print('Path and grasp found')
+                found_valid_paths = paths_valid(grasps, paths, i)
+                if found_valid_paths:
                     break
-            if paths is None or len(grasps)==0:
-                if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
-                    print("No grasps for object found, switching objects .. ")
-                else:        
-                    print("No grasps for object found, regenerate pointcloud .. ")
-                continue
-            else:
+                else:
+                    continue
+            
+            if found_valid_paths:
                 planner.execute_grasp(C, bot,paths)
                 object_frame = C.getFrame(frame[0]).getPosition()
                 gripper_mesh = C.getFrame('l_gripper').getPosition()
@@ -204,4 +244,4 @@ if __name__ == "__main__":
         del C 
         time.sleep(2)
         summary.summary()
-    summary.save()
+    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")

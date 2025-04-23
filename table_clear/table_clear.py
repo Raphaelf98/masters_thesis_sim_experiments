@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import importlib.util
 import time
+from datetime import datetime
 
 
 import os
@@ -24,7 +25,10 @@ EXPERIMENT_DIR = os.path.dirname(TABLE_CLEAR_DIR)
 MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
 DATA_PATH = os.path.join(EXPERIMENT_DIR, "shapenet/models")
 
+
 sys.path.append(EXPERIMENT_DIR)
+sys.path.append(os.path.dirname(EXPERIMENT_DIR))
+print(sys.path)
 from utils.shapenet import ShapenetSceneBuilder
 from utils.grasp_planner import GraspPlanner
 from utils.utils import *
@@ -34,22 +38,42 @@ from utils.remote_client import RemoteModelClient
 from utils.summary import Summary
 from utils.summary import ExperimentLog
 
-if __name__ == "__main__":
 
-    base_path = Path(__file__).resolve().parent
-    transformer_config_path = base_path / "transformer_config.yaml"
-    model_file_path = base_path / "conatact_graspnet_model.py"
-   
+def set_ry_params(PHYSIX, BOTSIM):
+    ry.params_clear()
+    ry.params_add(PHYSIX)
+    ry.params_add(BOTSIM)
+    ry.params_print()
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Table Clear Experiment')
+    parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
+                        help='Model to use for training and evaluation')
+    parser.add_argument('--ckpt', type=str, required=True,
+                        help='Path to model checkpoint')
+    parser.add_argument('--config_file', type=str, required=True,
+                        help='Config file for the model')
+    parser.add_argument('--results_dir', type=str, required=True,
+                        help='Results directory to save the results')
+    parser.add_argument('--exp_tag', type=str, default='',
+                        help='Tag for results directory')
+    FLAGS = parser.parse_args()
     CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_scenes.yaml"))
-    MODEL = CONFIG['MODEL']['name']
-    MODEL_SPEC = CONFIG['MODEL']['spec']
-    MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
+    # MODEL = CONFIG['MODEL']['name']
+    # MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
+    # CONFIG_FILE = CONFIG['MODEL']['config_file']
+    MODEL= FLAGS.model
+    MODEL_CKPT= FLAGS.ckpt
+    CONFIG_FILE= FLAGS.config_file
+    RESULTS_DIR= FLAGS.results_dir
+    TAG= FLAGS.exp_tag
+
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
     RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
-
+    
     PHYSIX = CONFIG['PHYSX']
     BOTSIM = CONFIG['BOTSIM']
     SEED = CONFIG['SEED']
@@ -59,7 +83,7 @@ if __name__ == "__main__":
     if not CONFIG['EXPERIMENT']['run_remote_inference']:
         import torch
         if torch.cuda.is_available():
-            print("CUDA is available! 🎉")
+            print("CUDA is available! ")
             print(f"CUDA Device Name: {torch.cuda.get_device_name(0)}")
             print(f"CUDA Device Count: {torch.cuda.device_count()}")
             print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
@@ -79,42 +103,49 @@ if __name__ == "__main__":
             model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
 
             NotImplementedError("OriginalContactGraspNet is not implemented")
-        if model_object:
+        if model_object and MODEL == 'GSNet':
             model = model_object(ckpt_dir=MODEL_CKPT)
+        else:
+            model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)
     else:
         print('running remote inference')
         inference_client = RemoteModelClient()
         
         inference_client.launch_model_server(MODEL)
    
-    print(ry.compiled())
-    
-
-    
+    print(f'{ry.compiled()} Version {ry.__version__}')
+    set_ry_params(PHYSIX, BOTSIM)
     object_settings = SHAPENET_CONFIG["OBJECTS"]
 
     builder = ShapenetSceneBuilder(DATA_PATH,SHAPENET_CONFIG )
-    summary = Summary(CONFIG['EXPERIMENT']['log_dir'])
+    summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
     C = ry.Config()
-    ry.params_add(PHYSIX)
+    
     C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
     
     bot = ry.BotOp(C, useRealRobot=False)
     bot.sync(C, 2)
   
     builder.initialize_workspace(C,bot=bot)
+    del bot
+    del C
     for name, scene in SCENES.items():
-        experiment_log = ExperimentLog(name, scene)
+        experiment_log = ExperimentLog()
+
+       
         C = ry.Config()
         planner = GraspPlanner(C,CONFIG, MODEL=MODEL, log=experiment_log)
 
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        set_ry_params(PHYSIX, BOTSIM)
 
         builder.place_multiple_objects(scene)
         builder.render_scene()
         frames = builder.add_objects_to_scene(C)
         # builder.log_scene_details()
+        scene_data= builder.log_scene_details(SCENES[name])
+        experiment_log.log_scene_data(scene_data)
         builder.delete_scene()
       
         C.view(False)
@@ -140,16 +171,18 @@ if __name__ == "__main__":
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
             for i in range(EXPERIMENT_CONFIG['max_inference_attempts']):
                 bot.sync(C, 2)
+
                 if CONFIG['EXPERIMENT']['run_remote_inference']:
                     print('running remote inference')
                     grasps, pcl = inference_client.request_inference(MODEL, pcloud)
-                    if grasps is 'status':
+                    if grasps == 'status':
                         print('Error in inference')
                         continue
                 else: 
                     grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
                 experiment_log.log_inference_count()
-                np.savez('grasps.npz', grasps=grasps)
+
+                # np.savez('grasps.npz', grasps=grasps)
                 # grasps = np.load('grasps.npz', allow_pickle=True)['grasps']\
                 if VISUALIZE_BEST:
                     o3d_visualize(grasps[0], pcl)
@@ -158,8 +191,9 @@ if __name__ == "__main__":
                     continue
                 else:
                     print("Grasps found")
-                path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points)
-                if path1 is None and path2 is None and path3 is None and path4 is None:
+                    path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points)
+                
+                if path1 is None or path2 is None or path3 is None or path4 is None:
                     print('running inference again')
                     continue
                 C.view(True)
@@ -175,5 +209,5 @@ if __name__ == "__main__":
         del C 
         time.sleep(2)
     summary.summary()
-    summary.save()
-        
+    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")
+    

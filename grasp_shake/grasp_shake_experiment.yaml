@@ -4,7 +4,7 @@ MODEL:
   config:
   ckpt_dir: "/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar" #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
-  run_remote_inference: True
+  run_remote_inference: False
 EXPERIMENT:
   name: grasp_shake
   scene_path: scenes/grasp_shake_scene.yaml
@@ -34,8 +34,9 @@ BOTOP:
 PHYSX:
   hyperSpeed: 1.0
   angularDamping: 0.1
-  defaultFriction: 2.0       # reduce -> slip
-  defaultRestitution: 0.3    # quit bouncy
+  defaultFriction: 3.0       # reduce -> slip
+  defaultRestitution: 0.7    # quit bouncy
+  yGravity: 1
   motorKp: 1000.0
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip

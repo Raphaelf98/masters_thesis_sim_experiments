@@ -12,3 +12,15 @@ remote_inference/model_*
 thesis_data/*.pgf
 thesis_data/*.pdf
 thesis_data/*.png
+
+table_clear/GSNet/results/
+table_clear/ContactFormer/results/
+table_clear/ContactGraspNet/results/
+
+grasp_shake/GSNet/results/
+grasp_shake/ContactFormer/results/
+grasp_shake/ContactGraspNet/results/
+
+pick_drop/GSNet/results/
+pick_drop/ContactFormer/results/
+pick_drop/ContactGraspNet/results/

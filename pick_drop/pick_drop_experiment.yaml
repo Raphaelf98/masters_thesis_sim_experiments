@@ -9,16 +9,16 @@ EXPERIMENT:
   name: pick_drop
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
-  drop_point: [0.0, 0.3, 1.4]
-  run_remote_inference: True
-  max_num_picks : 3
+  drop_point: [0.0, 0.25, 1.2]
+  run_remote_inference: False
+  max_num_picks : 2
   max_inference_attempts: 3
 
 VISUALIZATION:
-  visualize_candidates_o3d: True
+  visualize_candidates_o3d: False
   visualize_best_o3d: False
-  visualize_view: True
-  run_headless: False
+  visualize_view: False
+  run_headless: True
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
@@ -32,7 +32,8 @@ BOTOP:
 PHYSX:
   angularDamping: 0.1
   defaultFriction: 3.0       # reduce -> slip
-  defaultRestitution: 0.3    # quit bouncy
+  defaultRestitution: 0.7    # quit bouncy
+  yGravity: 1
   motorKp: 1000.0
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip

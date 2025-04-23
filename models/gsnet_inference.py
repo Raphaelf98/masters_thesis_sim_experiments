@@ -168,12 +168,12 @@ class GSNetInference:
                 'score': grasp.score,
                 'translation': grasp.translation,
                 'width': grasp.width,
-                'contact_pts': grasp.translation
+                'contact_pts': grasp.translation + grasp.depth
             })
         
         if visualize:
-            if gg.__len__() > 30:
-                gg = gg[:30]
+            # if gg.__len__() > 30:
+            #     gg = gg[:30]
             grippers = gg.to_open3d_geometry_list()
             cloud = o3d.geometry.PointCloud()
             cloud.points = o3d.utility.Vector3dVector(pc.astype(np.float32))

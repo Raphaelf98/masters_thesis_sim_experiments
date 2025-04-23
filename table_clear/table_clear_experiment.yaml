@@ -1,7 +1,6 @@
 MODEL:
   name: OriginalContactGraspNet #"GSNet" #"ContactGraspNet" #"OriginalContactGraspNet"   #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
-  spec: #"ptv2"
-  config:
+  config: config_original.yaml
   ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
   log:
 EXPERIMENT:
@@ -10,10 +9,10 @@ EXPERIMENT:
   drop_position: [0.8, -.3, 1.0]
   drop_valid_radius: 0.1
   success_threshold: 0.05
-  max_grasp_attempts: 1
-  max_inference_attempts: 3
+  max_grasp_attempts: 2
+  max_inference_attempts: 2
   log_dir: log
-  run_remote_inference: True
+  run_remote_inference: False
 
 VISUALIZATION:
   visualize_candidates_o3d: False
@@ -32,13 +31,14 @@ BOTOP:
   time_approach_motion: 3
 PHYSX:
   angularDamping: 0.1
-  defaultFriction: 1.0       # reduce -> slip
-  defaultRestitution: 0.3    # quit bouncy
+  defaultFriction: 3.0       # reduce -> slip
+  defaultRestitution: 0.7    # quit bouncy
+  yGravity: 1
   motorKp: 1000.0
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip
   gripperKd: 100.0
 BOTSIM:
-  verbose: 0
+  verbose: 4
 SEED: 101
   

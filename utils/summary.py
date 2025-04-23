@@ -60,23 +60,26 @@ class ExperimentLog:
 
 
 class Summary:
-    def __init__(self, log_dir, model: str = None, checkpoint: str = None):
+    def __init__(self, log_dir=None, model: str = None, checkpoint: str = None):
         self.model = model
         self.checkpoint = checkpoint
         self.experiments = {'experiments':{}}  # Only experiment logs
-        # self.log_dir = log_dir
-        # os.makedirs(log_dir, exist_ok=True)
+        self.log_dir = log_dir
+        if log_dir is not None:
+            os.makedirs(log_dir, exist_ok=True)
+        
 
     def add_experiment(self, experiment: ExperimentLog, experiment_name=None):
         if experiment_name is None:
-            experiment_name = f"experiment_{len(self.experiments) + 1}"
+            experiment_name = f"experiment_{len(self.experiments['experiments']) + 1}"
         self.experiments['experiments'][experiment_name] = experiment.to_dict()
 
     def summary(self):
         print(f"--- Summary of {len(self.experiments)} experiments ---")
         print(f"Model: {self.model}")
         print(f"Checkpoint: {self.checkpoint}")
-
+        avg_success_rate = 0
+        avg_object_grasp_ratio = 0
         for exp_name, exp_data in self.experiments['experiments'].items():
             print(f"\n{exp_name}")
             print(f"Inferences: {exp_data.get('num_inferences', 0)}")
@@ -104,31 +107,42 @@ class Summary:
                 print(f"Avg KOMO Cost: {avg_costs['sos'] + avg_costs['eq'] + avg_costs['ineq']:.4f}")
             else:
                 print("KOMO Cost: N/A")
+            scene_data = exp_data.get('scene_data', {})
             total_grasps = exp_data.get('total_grasps', [])
             object_grasps = exp_data.get('object_grasps', [])
             successful_grasps = exp_data.get('successful_grasps', 0)
-            print(f"Total Grasps: {len(total_grasps)}")
-            print(f"Object Grasps: {len(object_grasps)}")
-            print(f"Successful Grasps: {successful_grasps}")
+            object_grasps_len_list = [len(grasps) for grasps in object_grasps]
+            total_grasps_len_list = [len(grasps) for grasps in total_grasps]
+            grasp_success_ratio = successful_grasps / len(total_grasps) if len(total_grasps) > 0 else 0
+            object_grasp_ratio = sum(object_grasps_len_list[i]/total_grasps_len_list[i] for i in range(len(total_grasps_len_list))) / len(total_grasps_len_list) if len(total_grasps_len_list) > 0 else 0
+            avg_success_rate += grasp_success_ratio / len(self.experiments['experiments'])
+            avg_object_grasp_ratio += object_grasp_ratio / len(self.experiments['experiments'])
+            print(f"Total Grasps: {total_grasps_len_list}")
+            print(f"Object Grasps: {object_grasps_len_list}")
+            print(f"Successful Grasps: {successful_grasps} / {len(scene_data)}")
+            print(f"Grasp Succes Rate: {grasp_success_ratio}")
+            print(f"Object Grasp Ratio : {object_grasp_ratio}")
             if 'inhand_movement' in exp_data:
                 print(f"Inhand Movement: {exp_data['inhand_movement']}")
-            scene_data = exp_data.get('scene_data', {})
+            
             if scene_data:
                 print(f"\nScene Objects: {len(scene_data)} objects")
                 for obj_name, obj_data in scene_data.items():
                     print(f"  - {obj_name} (ID: {obj_data['index']})")
             print("-" * 40)
-
-
+        print(f"Avg Grasp Success Rate: {avg_success_rate}")
+        print(f"Avg Object Grasp Ratio: {avg_object_grasp_ratio}")
+    def get_experiment_file(self):
+        return f"{self.model}_{self.checkpoint}_{datetime.now().strftime('%Y%m%d_%H')}.pkl"
+    
     def pickle_save(self, file=None):
-       
-
+          
         data = {
             'model': self.model,
             'checkpoint': self.checkpoint,
             'experiments': self.experiments
         }
-        filepath = os.path.join( file)
+        filepath = os.path.join(self.log_dir,file)
         with open(filepath, "wb") as f:
             pickle.dump(data, f)
         print(f"Saved experiment data to {filepath}")

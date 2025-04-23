@@ -55,7 +55,7 @@ class ShapenetSceneBuilder:
         self.object_ids = []
         self.primitive_scale = []
         self.dimensions = []
-    def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=True,save_workspace_coords=False):
+    def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=False,save_workspace_coords=False):
         _, _, points = bot.getImageDepthPcl("topCamera")
         camera_center = C.getFrame("topCamera").getPosition()
         top_right = points[0,-1,:]

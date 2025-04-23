@@ -77,15 +77,15 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
    
     print(f'{ry.compiled()} Version {ry.__version__}')
     
-    
-
-
+   
     if model_object and MODEL == 'GSNet':
         model = model_object(ckpt_dir=MODEL_CKPT)
+        CKPT_LOG_DIR = os.path.dirname(MODEL_CKPT)
     else:
         model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
+        CKPT_LOG_DIR = MODEL_CKPT
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
-    summary = Summary( MODEL_CKPT, MODEL, MODEL_CKPT)
+    summary = Summary( CKPT_LOG_DIR, MODEL, MODEL_CKPT)
     if CONFIG['EXPERIMENT']['calibrate_workspace']:
         C = ry.Config()
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
@@ -229,19 +229,19 @@ def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0, CONFIG_FILE:
     return success_rate, object_grasp_ratio
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description='Train and evaluate a model for robotic grasping')
-    parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
-                        help='Model to use for training and evaluation')
-    parser.add_argument('--ckpt', type=str, required=True,
-                        help='Path to model checkpoint')
+    # parser = argparse.ArgumentParser(description='Train and evaluate a model for robotic grasping')
+    # parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
+    #                     help='Model to use for training and evaluation')
+    # parser.add_argument('--ckpt', type=str, required=True,
+    #                     help='Path to model checkpoint')
    
 
-    args = parser.parse_args()
-    MODEL = args.model
-    MODEL_CKPT = args.ckpt
+    # args = parser.parse_args()
+    # MODEL = args.model
+    # MODEL_CKPT = args.ckpt
 
-    # MODEL = 'GSNet' #'ContactFormer'##
-    # MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
+    MODEL = 'GSNet' #'ContactFormer'##
+    MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/checkpoints/retrain-robo-eval/minkuresunet_epoch01.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
     
     # sum = Summary.from_pickle('/home/raphael/thesis/graspness_implementation/checkpoints/retrain_1004/train_eval_results/experiment_0.pkl')
     # sum.summary()
