@@ -269,49 +269,55 @@ class GraspPlanner:
             ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
             ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
             #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
-        ret = ways.solve(0)
-        # try:
-        #     ret = ways.solve(0)
-        # except Exception as e:
-        #     print(f"Error during KOMO solve: {e} \n skipping grasp")
-        #     # self.log.log_exception(traceback.format_exc())
-        #     return None, None
-        
-        print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
-        
-        # ways.view(True)
-        if not self.feasible(C,ret,ways):
-            return None, None
-    
-        motion1 = ways.sub_motion(0)
-        motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
-        ret = motion1.solve(0)
-        # try:
-        #     ret = ways.solve(0)
-        # except Exception as e:
-        #     print(f"Error during KOMO solve approach: {e} \n skipping grasp")
-        #     # self.log.log_exception(traceback.format_exc())
-        #     return None, None
-        # motion1.view(True)
-        if not self.feasible(C,ret,ways):
-            return None, None
-    
-        motion2 = ways.sub_motion(1)
-        ret = motion2.solve(0)
-        # try:
-        #     ret = ways.solve(0) ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
-        # except Exception as e:
-        #     print(f"Error during KOMO solve move up: {e} \n skipping grasp")
-        #     # self.log.log_exception(traceback.format_exc())
-        #     return None, None  
-        # motion2.view(True)
-        if not self.feasible(C,ret,ways):
-            return None, None
         C.delFrame('way1')
         C.delFrame('way2')
         C.delFrame('grasp')
         C.delFrame('boundary')
-        return motion1.path, motion2.path
+        try:
+            ret = ways.solve(0)
+            # try:
+            #     ret = ways.solve(0)
+            # except Exception as e:
+            #     print(f"Error during KOMO solve: {e} \n skipping grasp")
+            #     # self.log.log_exception(traceback.format_exc())
+            #     return None, None
+            
+            print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
+            
+            # ways.view(True)
+            if not self.feasible(C,ret,ways):
+                return None, None
+        
+            motion1 = ways.sub_motion(0)
+            motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+            ret = motion1.solve(0)
+            # try:
+            #     ret = ways.solve(0)
+            # except Exception as e:
+            #     print(f"Error during KOMO solve approach: {e} \n skipping grasp")
+            #     # self.log.log_exception(traceback.format_exc())
+            #     return None, None
+            # motion1.view(True)
+            if not self.feasible(C,ret,ways):
+                return None, None
+        
+            motion2 = ways.sub_motion(1)
+            ret = motion2.solve(0)
+            # try:
+            #     ret = ways.solve(0) ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+            # except Exception as e:
+            #     print(f"Error during KOMO solve move up: {e} \n skipping grasp")
+            #     # self.log.log_exception(traceback.format_exc())
+            #     return None, None  
+            # motion2.view(True)
+            if not self.feasible(C,ret,ways):
+                return None, None
+        
+            return motion1.path, motion2.path
+        except Exception as e:
+            print(f"Error during KOMO solve: {e} \n skipping grasp")
+            # self.log.log_exception(traceback.format_exc())
+            return None, None
     
     def feasible(self,C, ret, ways):
         if not ret.feasible:

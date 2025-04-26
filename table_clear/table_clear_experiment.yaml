@@ -15,7 +15,7 @@ EXPERIMENT:
   run_remote_inference: False
 
 VISUALIZATION:
-  visualize_candidates_o3d: False
+  visualize_candidates_o3d: True
   visualize_best_o3d: False
   visualize_view: False
   run_headless: False

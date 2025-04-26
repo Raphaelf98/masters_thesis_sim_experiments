@@ -1,5 +1,5 @@
 ** compiled at:     Mar 31 2025 09:48:48
-** execution start: 2025-04-23 14:45:34:53039
+** execution start: 2025-04-23 16:33:33:782000
 graph.cpp:initParameters:1513(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1520(3)  - failed
 graph.cpp:initParameters:1526(3) opening base config file '/root/local/rai/../local.cfg'
@@ -104,36 +104,6 @@ util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
 util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
 util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link0.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link1.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link2.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link3.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link4.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link5.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link6.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'link7.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'hand.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1076(3) opening input file 'finger.h5'
-util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
 util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
 kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
 kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
@@ -178,7 +148,455 @@ kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' 
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
 kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
+kin_physx.cpp:addLink:298(0) adding link 'mesh_16' as dynamic with 1 shapes ( mesh_16_0) and mass 0.506497
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_16_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_26' as dynamic with 1 shapes ( mesh_26_0) and mass 0.00122344
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_26_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_59' as dynamic with 1 shapes ( mesh_59_0) and mass 0.0816798
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_59_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_676' as dynamic with 64 shapes ( mesh_676_0 mesh_676_1 mesh_676_2 mesh_676_3 mesh_676_4 mesh_676_5 mesh_676_6 mesh_676_7 mesh_676_8 mesh_676_9 mesh_676_10 mesh_676_11 mesh_676_12 mesh_676_13 mesh_676_14 mesh_676_15 mesh_676_16 mesh_676_17 mesh_676_18 mesh_676_19 mesh_676_20 mesh_676_21 mesh_676_22 mesh_676_23 mesh_676_24 mesh_676_25 mesh_676_26 mesh_676_27 mesh_676_28 mesh_676_29 mesh_676_30 mesh_676_31 mesh_676_32 mesh_676_33 mesh_676_34 mesh_676_35 mesh_676_36 mesh_676_37 mesh_676_38 mesh_676_39 mesh_676_40 mesh_676_41 mesh_676_42 mesh_676_43 mesh_676_44 mesh_676_45 mesh_676_46 mesh_676_47 mesh_676_48 mesh_676_49 mesh_676_50 mesh_676_51 mesh_676_52 mesh_676_53 mesh_676_54 mesh_676_55 mesh_676_56 mesh_676_57 mesh_676_58 mesh_676_59 mesh_676_60 mesh_676_61 mesh_676_62 mesh_676_63) and mass 0.0324929
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_676_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_180' as dynamic with 64 shapes ( mesh_180_0 mesh_180_1 mesh_180_2 mesh_180_3 mesh_180_4 mesh_180_5 mesh_180_6 mesh_180_7 mesh_180_8 mesh_180_9 mesh_180_10 mesh_180_11 mesh_180_12 mesh_180_13 mesh_180_14 mesh_180_15 mesh_180_16 mesh_180_17 mesh_180_18 mesh_180_19 mesh_180_20 mesh_180_21 mesh_180_22 mesh_180_23 mesh_180_24 mesh_180_25 mesh_180_26 mesh_180_27 mesh_180_28 mesh_180_29 mesh_180_30 mesh_180_31 mesh_180_32 mesh_180_33 mesh_180_34 mesh_180_35 mesh_180_36 mesh_180_37 mesh_180_38 mesh_180_39 mesh_180_40 mesh_180_41 mesh_180_42 mesh_180_43 mesh_180_44 mesh_180_45 mesh_180_46 mesh_180_47 mesh_180_48 mesh_180_49 mesh_180_50 mesh_180_51 mesh_180_52 mesh_180_53 mesh_180_54 mesh_180_55 mesh_180_56 mesh_180_57 mesh_180_58 mesh_180_59 mesh_180_60 mesh_180_61 mesh_180_62 mesh_180_63) and mass 0.000931753
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_180_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_77' as dynamic with 64 shapes ( mesh_77_0 mesh_77_1 mesh_77_2 mesh_77_3 mesh_77_4 mesh_77_5 mesh_77_6 mesh_77_7 mesh_77_8 mesh_77_9 mesh_77_10 mesh_77_11 mesh_77_12 mesh_77_13 mesh_77_14 mesh_77_15 mesh_77_16 mesh_77_17 mesh_77_18 mesh_77_19 mesh_77_20 mesh_77_21 mesh_77_22 mesh_77_23 mesh_77_24 mesh_77_25 mesh_77_26 mesh_77_27 mesh_77_28 mesh_77_29 mesh_77_30 mesh_77_31 mesh_77_32 mesh_77_33 mesh_77_34 mesh_77_35 mesh_77_36 mesh_77_37 mesh_77_38 mesh_77_39 mesh_77_40 mesh_77_41 mesh_77_42 mesh_77_43 mesh_77_44 mesh_77_45 mesh_77_46 mesh_77_47 mesh_77_48 mesh_77_49 mesh_77_50 mesh_77_51 mesh_77_52 mesh_77_53 mesh_77_54 mesh_77_55 mesh_77_56 mesh_77_57 mesh_77_58 mesh_77_59 mesh_77_60 mesh_77_61 mesh_77_62 mesh_77_63) and mass 0.00125971
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_77_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.5
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0.07 speed:0.5
+kin.cpp:addFrame:197(-1) frame 'pcl' already exists! returning existing without modifications!
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.5
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0.07 speed:0.5
+kin.cpp:addFrame:197(-1) frame 'drop_frame' already exists! returning existing without modifications!
+bot.cpp:~BotOp:135(0) shutting down BotOp...
+simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
+simulation.cpp:~Simulation:158(0) shutting down Simulation
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link0.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link1.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link2.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link3.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link4.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link5.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link6.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link7.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'hand.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'finger.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+qhull.cpp:getHull:366(-1) qh_new_qhull error - exitcode 2
 kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
 kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
 kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
@@ -222,319 +640,790 @@ kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' 
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
 kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
-kin_physx.cpp:addLink:298(0) adding link 'mesh_65' as dynamic with 64 shapes ( mesh_65_0 mesh_65_1 mesh_65_2 mesh_65_3 mesh_65_4 mesh_65_5 mesh_65_6 mesh_65_7 mesh_65_8 mesh_65_9 mesh_65_10 mesh_65_11 mesh_65_12 mesh_65_13 mesh_65_14 mesh_65_15 mesh_65_16 mesh_65_17 mesh_65_18 mesh_65_19 mesh_65_20 mesh_65_21 mesh_65_22 mesh_65_23 mesh_65_24 mesh_65_25 mesh_65_26 mesh_65_27 mesh_65_28 mesh_65_29 mesh_65_30 mesh_65_31 mesh_65_32 mesh_65_33 mesh_65_34 mesh_65_35 mesh_65_36 mesh_65_37 mesh_65_38 mesh_65_39 mesh_65_40 mesh_65_41 mesh_65_42 mesh_65_43 mesh_65_44 mesh_65_45 mesh_65_46 mesh_65_47 mesh_65_48 mesh_65_49 mesh_65_50 mesh_65_51 mesh_65_52 mesh_65_53 mesh_65_54 mesh_65_55 mesh_65_56 mesh_65_57 mesh_65_58 mesh_65_59 mesh_65_60 mesh_65_61 mesh_65_62 mesh_65_63) and mass 0.0299671
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_0' (mesh) as mesh
+kin_physx.cpp:addLink:298(0) adding link 'mesh_0' as dynamic with 64 shapes ( mesh_0_0 mesh_0_1 mesh_0_2 mesh_0_3 mesh_0_4 mesh_0_5 mesh_0_6 mesh_0_7 mesh_0_8 mesh_0_9 mesh_0_10 mesh_0_11 mesh_0_12 mesh_0_13 mesh_0_14 mesh_0_15 mesh_0_16 mesh_0_17 mesh_0_18 mesh_0_19 mesh_0_20 mesh_0_21 mesh_0_22 mesh_0_23 mesh_0_24 mesh_0_25 mesh_0_26 mesh_0_27 mesh_0_28 mesh_0_29 mesh_0_30 mesh_0_31 mesh_0_32 mesh_0_33 mesh_0_34 mesh_0_35 mesh_0_36 mesh_0_37 mesh_0_38 mesh_0_39 mesh_0_40 mesh_0_41 mesh_0_42 mesh_0_43 mesh_0_44 mesh_0_45 mesh_0_46 mesh_0_47 mesh_0_48 mesh_0_49 mesh_0_50 mesh_0_51 mesh_0_52 mesh_0_53 mesh_0_54 mesh_0_55 mesh_0_56 mesh_0_57 mesh_0_58 mesh_0_59 mesh_0_60 mesh_0_61 mesh_0_62 mesh_0_63) and mass 0.00671523
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_0' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_1' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_2' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_3' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_4' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_5' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_6' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_7' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_8' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_9' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_10' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_11' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_12' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_13' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_14' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_15' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_16' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_17' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_18' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_19' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_20' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_21' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_22' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_23' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_24' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_25' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_26' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_27' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_28' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_29' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_30' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_31' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_32' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_33' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_34' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_35' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_36' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_37' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_38' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_39' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_40' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_41' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_42' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_43' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_44' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_45' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_46' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_47' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_48' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_49' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_50' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_51' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_52' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_53' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_54' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_55' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_56' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_57' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_58' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_59' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_60' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_61' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_62' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_0_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_1' as dynamic with 64 shapes ( mesh_1_0 mesh_1_1 mesh_1_2 mesh_1_3 mesh_1_4 mesh_1_5 mesh_1_6 mesh_1_7 mesh_1_8 mesh_1_9 mesh_1_10 mesh_1_11 mesh_1_12 mesh_1_13 mesh_1_14 mesh_1_15 mesh_1_16 mesh_1_17 mesh_1_18 mesh_1_19 mesh_1_20 mesh_1_21 mesh_1_22 mesh_1_23 mesh_1_24 mesh_1_25 mesh_1_26 mesh_1_27 mesh_1_28 mesh_1_29 mesh_1_30 mesh_1_31 mesh_1_32 mesh_1_33 mesh_1_34 mesh_1_35 mesh_1_36 mesh_1_37 mesh_1_38 mesh_1_39 mesh_1_40 mesh_1_41 mesh_1_42 mesh_1_43 mesh_1_44 mesh_1_45 mesh_1_46 mesh_1_47 mesh_1_48 mesh_1_49 mesh_1_50 mesh_1_51 mesh_1_52 mesh_1_53 mesh_1_54 mesh_1_55 mesh_1_56 mesh_1_57 mesh_1_58 mesh_1_59 mesh_1_60 mesh_1_61 mesh_1_62 mesh_1_63) and mass 0.0048212
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_1_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_2' as dynamic with 63 shapes ( mesh_2_0 mesh_2_1 mesh_2_2 mesh_2_3 mesh_2_4 mesh_2_5 mesh_2_6 mesh_2_7 mesh_2_8 mesh_2_9 mesh_2_10 mesh_2_11 mesh_2_12 mesh_2_13 mesh_2_14 mesh_2_15 mesh_2_16 mesh_2_17 mesh_2_18 mesh_2_19 mesh_2_21 mesh_2_22 mesh_2_23 mesh_2_24 mesh_2_25 mesh_2_26 mesh_2_27 mesh_2_28 mesh_2_29 mesh_2_30 mesh_2_31 mesh_2_32 mesh_2_33 mesh_2_34 mesh_2_35 mesh_2_36 mesh_2_37 mesh_2_38 mesh_2_39 mesh_2_40 mesh_2_41 mesh_2_42 mesh_2_43 mesh_2_44 mesh_2_45 mesh_2_46 mesh_2_47 mesh_2_48 mesh_2_49 mesh_2_50 mesh_2_51 mesh_2_52 mesh_2_53 mesh_2_54 mesh_2_55 mesh_2_56 mesh_2_57 mesh_2_58 mesh_2_59 mesh_2_60 mesh_2_61 mesh_2_62 mesh_2_63) and mass 0.00657304
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_2_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_3' as dynamic with 64 shapes ( mesh_3_0 mesh_3_1 mesh_3_2 mesh_3_3 mesh_3_4 mesh_3_5 mesh_3_6 mesh_3_7 mesh_3_8 mesh_3_9 mesh_3_10 mesh_3_11 mesh_3_12 mesh_3_13 mesh_3_14 mesh_3_15 mesh_3_16 mesh_3_17 mesh_3_18 mesh_3_19 mesh_3_20 mesh_3_21 mesh_3_22 mesh_3_23 mesh_3_24 mesh_3_25 mesh_3_26 mesh_3_27 mesh_3_28 mesh_3_29 mesh_3_30 mesh_3_31 mesh_3_32 mesh_3_33 mesh_3_34 mesh_3_35 mesh_3_36 mesh_3_37 mesh_3_38 mesh_3_39 mesh_3_40 mesh_3_41 mesh_3_42 mesh_3_43 mesh_3_44 mesh_3_45 mesh_3_46 mesh_3_47 mesh_3_48 mesh_3_49 mesh_3_50 mesh_3_51 mesh_3_52 mesh_3_53 mesh_3_54 mesh_3_55 mesh_3_56 mesh_3_57 mesh_3_58 mesh_3_59 mesh_3_60 mesh_3_61 mesh_3_62 mesh_3_63) and mass 0.00394637
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_3_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_4' as dynamic with 64 shapes ( mesh_4_0 mesh_4_1 mesh_4_2 mesh_4_3 mesh_4_4 mesh_4_5 mesh_4_6 mesh_4_7 mesh_4_8 mesh_4_9 mesh_4_10 mesh_4_11 mesh_4_12 mesh_4_13 mesh_4_14 mesh_4_15 mesh_4_16 mesh_4_17 mesh_4_18 mesh_4_19 mesh_4_20 mesh_4_21 mesh_4_22 mesh_4_23 mesh_4_24 mesh_4_25 mesh_4_26 mesh_4_27 mesh_4_28 mesh_4_29 mesh_4_30 mesh_4_31 mesh_4_32 mesh_4_33 mesh_4_34 mesh_4_35 mesh_4_36 mesh_4_37 mesh_4_38 mesh_4_39 mesh_4_40 mesh_4_41 mesh_4_42 mesh_4_43 mesh_4_44 mesh_4_45 mesh_4_46 mesh_4_47 mesh_4_48 mesh_4_49 mesh_4_50 mesh_4_51 mesh_4_52 mesh_4_53 mesh_4_54 mesh_4_55 mesh_4_56 mesh_4_57 mesh_4_58 mesh_4_59 mesh_4_60 mesh_4_61 mesh_4_62 mesh_4_63) and mass 0.000799821
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_4_63' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addLink:298(0) adding link 'mesh_5' as dynamic with 64 shapes ( mesh_5_0 mesh_5_1 mesh_5_2 mesh_5_3 mesh_5_4 mesh_5_5 mesh_5_6 mesh_5_7 mesh_5_8 mesh_5_9 mesh_5_10 mesh_5_11 mesh_5_12 mesh_5_13 mesh_5_14 mesh_5_15 mesh_5_16 mesh_5_17 mesh_5_18 mesh_5_19 mesh_5_20 mesh_5_21 mesh_5_22 mesh_5_23 mesh_5_24 mesh_5_25 mesh_5_26 mesh_5_27 mesh_5_28 mesh_5_29 mesh_5_30 mesh_5_31 mesh_5_32 mesh_5_33 mesh_5_34 mesh_5_35 mesh_5_36 mesh_5_37 mesh_5_38 mesh_5_39 mesh_5_40 mesh_5_41 mesh_5_42 mesh_5_43 mesh_5_44 mesh_5_45 mesh_5_46 mesh_5_47 mesh_5_48 mesh_5_49 mesh_5_50 mesh_5_51 mesh_5_52 mesh_5_53 mesh_5_54 mesh_5_55 mesh_5_56 mesh_5_57 mesh_5_58 mesh_5_59 mesh_5_60 mesh_5_61 mesh_5_62 mesh_5_63) and mass 0.00976433
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_0' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_1' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_2' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_3' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_4' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_5' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_6' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_7' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_8' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_9' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_10' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_11' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_12' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_13' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_14' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_15' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_16' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_17' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_18' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_19' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_20' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_21' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_22' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_23' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_24' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_25' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_26' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_27' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_28' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_29' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_30' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_31' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_32' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_33' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_34' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_35' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_36' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_37' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_38' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_39' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_40' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_41' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_42' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_43' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_44' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_45' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_46' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_47' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_48' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_49' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_50' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_51' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_52' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_53' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_54' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_55' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_56' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_57' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_58' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_59' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_60' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_61' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_62' (mesh) as mesh
+kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
+kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_5_63' (mesh) as mesh
 kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
 kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
-bot.cpp:~BotOp:135(0) shutting down BotOp...
-simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
-simulation.cpp:~Simulation:158(0) shutting down Simulation
-simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.9
-simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:1 speed:0.8
-kin_physx.cpp:PhysXInterface:1022(0) starting PhysX engine ...
-kin_physx.cpp:addGround:279(0) ... done starting PhysX engine
-kin_physx.cpp:addGround:280(0) creating Configuration within PhysX ...
-kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
-kin_physx.cpp:prepareLinkShapes:719(0) link 'world' has no mases -> becomes static
-kin_physx.cpp:addLink:298(0) adding link 'world' as static with 2 shapes ( table pcl)
-kin_physx.cpp:addSingleShape:754(0)   adding shape ssBox 'table' (ssBox)
-kin_physx.cpp:addSingleShape:831(0)   skipping shape 'pcl' (pointCloud)
-kin_physx.cpp:addMultiBody:515(0) adding multibody with base 'l_panda_base':
-kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_link0' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_base' as dynamic with 1 shapes ( l_panda_link0) and joint rigid (Kp=1000 Kd=100)(inactive) and mass 0.692293
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint1' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint1' as dynamic with 1 shapes ( l_panda_joint1) and joint hingeZ (Kp=1000 Kd=100) and mass 0.54041
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint2' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint2' as dynamic with 1 shapes ( l_panda_joint2) and joint hingeZ (Kp=1000 Kd=100) and mass 0.5439
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint3' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint3' as dynamic with 1 shapes ( l_panda_joint3) and joint hingeZ (Kp=1000 Kd=100) and mass 0.546829
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint4' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint4' as dynamic with 1 shapes ( l_panda_joint4) and joint hingeZ (Kp=1000 Kd=100) and mass 0.552034
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint5' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint5' as dynamic with 1 shapes ( l_panda_joint5) and joint hingeZ (Kp=1000 Kd=100) and mass 0.660947
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint6' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint6' as dynamic with 1 shapes ( l_panda_joint6) and joint hingeZ (Kp=1000 Kd=100) and mass 0.499248
-kin_physx.cpp:prepareLinkShapes:711(0) computing compound inertia for link frame 'l_panda_joint7
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_joint7' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_hand_joint' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_joint7' as dynamic with 2 shapes ( l_panda_joint7 l_panda_hand_joint) and joint hingeZ (Kp=1000 Kd=100) and mass 0.508784
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_finger_joint1' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint1' as dynamic with 1 shapes ( l_panda_finger_joint1) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'l_panda_rightfinger_0' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addMultiBody:573(0) adding multibody link 'l_panda_finger_joint2' as dynamic with 1 shapes ( l_panda_rightfinger_0) and joint transY (Kp=1000 Kd=100)(inactive) and mass 0.0339598
-kin_physx.cpp:addMultiBody:681(0) ... done with multibody with base 'l_panda_base'
-kin_physx.cpp:addLink:298(0) adding link 'mesh_65' as dynamic with 64 shapes ( mesh_65_0 mesh_65_1 mesh_65_2 mesh_65_3 mesh_65_4 mesh_65_5 mesh_65_6 mesh_65_7 mesh_65_8 mesh_65_9 mesh_65_10 mesh_65_11 mesh_65_12 mesh_65_13 mesh_65_14 mesh_65_15 mesh_65_16 mesh_65_17 mesh_65_18 mesh_65_19 mesh_65_20 mesh_65_21 mesh_65_22 mesh_65_23 mesh_65_24 mesh_65_25 mesh_65_26 mesh_65_27 mesh_65_28 mesh_65_29 mesh_65_30 mesh_65_31 mesh_65_32 mesh_65_33 mesh_65_34 mesh_65_35 mesh_65_36 mesh_65_37 mesh_65_38 mesh_65_39 mesh_65_40 mesh_65_41 mesh_65_42 mesh_65_43 mesh_65_44 mesh_65_45 mesh_65_46 mesh_65_47 mesh_65_48 mesh_65_49 mesh_65_50 mesh_65_51 mesh_65_52 mesh_65_53 mesh_65_54 mesh_65_55 mesh_65_56 mesh_65_57 mesh_65_58 mesh_65_59 mesh_65_60 mesh_65_61 mesh_65_62 mesh_65_63) and mass 0.0299671
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_0' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_1' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_2' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_3' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_4' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_5' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_6' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_7' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_8' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_9' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_10' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_11' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_12' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_13' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_14' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_15' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_16' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_17' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_18' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_19' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_20' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_21' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_22' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_23' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_24' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_25' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_26' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_27' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_28' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_29' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_30' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_31' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_32' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_33' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_34' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_35' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_36' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_37' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_38' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_39' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_40' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_41' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_42' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_43' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_44' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_45' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_46' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_47' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_48' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_49' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_50' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_51' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_52' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_53' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_54' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_55' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_56' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_57' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_58' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_59' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_60' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_61' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_62' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:addSingleShape:788(0)   adding shape mesh 'mesh_65_63' (mesh) as mesh
-kin_physx.cpp:addSingleShape:818(0)   using cvx hull of mesh as no decomposition (M.cvxParts) is available
-kin_physx.cpp:PhysXInterface:1051(0) ... done creating Configuration within PhysX
-bot.cpp:~BotOp:135(0) shutting down BotOp...
-simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
-simulation.cpp:~Simulation:158(0) shutting down Simulation
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.5
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0.07 speed:0.5
 kin.cpp:addFrame:197(-1) frame 'pcl' already exists! returning existing without modifications!
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0 speed:0.5
+simulation.cpp:moveGripper:394(1) initiating moving gripper l_panda_joint7 (without releasing obj) width:0.07 speed:0.5
+kin.cpp:addFrame:197(-1) frame 'drop_frame' already exists! returning existing without modifications!
 bot.cpp:~BotOp:135(0) shutting down BotOp...
 simulation.cpp:~BotThreadedSim:61(0) shutting down SimThread
 simulation.cpp:~Simulation:158(0) shutting down Simulation
+** execution stop: 2025-04-23 16:38:08:123936
+** real time: 274.342sec
+** CPU time: 786.487
+
+** set+queried params:
