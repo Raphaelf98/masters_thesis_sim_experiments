@@ -6,7 +6,7 @@ MODEL:
 EXPERIMENT:
   name: table_clear
   scene_path: table_clear/table_clear_scenes.yaml
-  drop_position: [0.8, -.3, 1.0]
+  drop_position: [0.7, -.25, 1.0]
   drop_valid_radius: 0.1
   success_threshold: 0.05
   max_grasp_attempts: 2

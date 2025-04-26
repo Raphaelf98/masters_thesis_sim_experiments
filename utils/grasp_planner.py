@@ -27,7 +27,7 @@ class GraspPolicy:
 
         return total_cost
     
-    def remove_boundary_grasps(self, grasps: list[dict], boundary_pts: np.ndarray, threshold: float = 0.1) -> list[dict]:
+    def remove_boundary_grasps(self, grasps: list[dict], boundary_pts: np.ndarray, threshold: float = 0.2) -> list[dict]:
         """
         Remove grasps near the boundary points.
 
@@ -383,19 +383,33 @@ class GraspPlanner:
         return motion1.path, motion2.path
     def table_clear_plan(self, C, grasps, drop_position=None, boundary_points=None, VIEW=True):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
-        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
-        if grasp is None:
-            return None, None,None, None
+        if boundary_points is None:
+            if len(grasps)>0:
+                grasp=grasps[0]
+            else:
+                print("No grasps in grasps")
+                return None, None,None, None
+        else:
+            grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         
-        C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
+        if self.mode == 'sim':
+            cam = 'topCamera'
+            C.addFrame('boundary', cam).setPointCloud(boundary_points, [0,250,0])
+        elif self.mode == 'real':
+            cam = "realsense_cam_trans"
+        else:
+            print("No valid mode set.")
+            return None
+        grasp_goal = C.addFrame('grasp',cam ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
+        
         C.view(VIEW)
-        grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
+        
         quat_trafo = get_model_quat_offset(self.MODEL)
         grasp_offset = get_model_grasp_offset(self.MODEL)
 
         way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
         way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp['depth']-grasp_offset])
-        way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(drop_position)
+        way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(drop_position).setQuaternion(getQuaternionFromRotation(180,0,90))
         C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
         ways.setup_sequence(C, 4, 1e-2, 1e-1,True,True, False)
@@ -413,11 +427,11 @@ class GraspPlanner:
         #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
         ret = ways.solve(0)
         print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
-        C.delFrame('way1')
-        C.delFrame('way2')
-        C.delFrame('grasp')
-        C.delFrame('boundary')
-        C.delFrame('way3')
+        # C.delFrame('way1')
+        # C.delFrame('way2')
+        # C.delFrame('grasp')
+        # C.delFrame('boundary')
+        # C.delFrame('way3')
         # ways.view(True)
         if not ret.feasible:
             # print(ways.report(True,plotOverTime=True))
@@ -425,7 +439,7 @@ class GraspPlanner:
             return None, None, None, None
     
         motion1 = ways.sub_motion(0)
-        motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+        # motion1.approach([.95,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         ret_1 = motion1.solve(0)
         # motion1.view(True)
         if not ret_1.feasible:
@@ -574,8 +588,9 @@ class GraspPlanner:
     
         return 0
     def execute_table_clear(self,C, bot, path1, path2,path3,path4):
-        # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
-        # bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        
+        bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
+        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
         bot.move(path1, [self.botop_config['time_approach_motion']])
         bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
 
@@ -868,7 +883,7 @@ class GraspPlanner:
         offset_gripper_pose = C.addFrame('l_offset_gripper', 'l_gripper').setRelativePosition(gripper_offset).setShape(ry.ST.marker, [0.1]).getTransform()
         opti_gripper_trans = offset_gripper_pose[:3,3]
     
-        opti_gripper = C.addFrame('panda_marker_frame_trans').setShape(ry.ST.marker, [.1]).setPosition(opti_gripper_pos+(opti_gripper_trans-opti_gripper_pos)).setQuaternion(quaternionProduct(opti_gripper_quat,opti_gripper_quat_transform ))
+        opti_gripper = C.addFrame('panda_marker_frame_trans').setShape(ry.ST.marker, [.1]).setPosition(opti_gripper_pos+(opti_gripper_trans-opti_gripper_pos)).setQuaternion(QuaternionProduct(opti_gripper_quat,opti_gripper_quat_transform ))
         print(opti_gripper.getPosition())
     
         #Camera
@@ -878,7 +893,7 @@ class GraspPlanner:
         opti_cam_quat_transform = getQuaternionFromRotation(180,3,90) # offset in y direction
         opti_cam_quat = cam.getQuaternion()
         opti_cam_pos = cam.getPosition() #+ camera_offset
-        cam_trans =  C.addFrame("realsense_cam_trans","realsense_cam").setShape(ry.ST.marker, [.1]).setPosition(opti_cam_pos+(opti_gripper_trans-opti_gripper_pos)).setQuaternion(quaternionProduct(opti_cam_quat,opti_cam_quat_transform ))
+        cam_trans =  C.addFrame("realsense_cam_trans","realsense_cam").setShape(ry.ST.marker, [.1]).setPosition(opti_cam_pos+(opti_gripper_trans-opti_gripper_pos)).setQuaternion(QuaternionProduct(opti_cam_quat,opti_cam_quat_transform ))
         # adjust for offset 
         camera_baseframe_offset = np.array([0,0.03862,0.032])
         camera_pclcenter_offset = np.array([0.025,0.0  ,0.005])

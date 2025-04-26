@@ -12,7 +12,7 @@ import sys
 import robotic as ry
 import trimesh
 import multiprocessing as mp
-
+import matplotlib.pyplot as plt
 def scale_mesh_points( vertices, scale_factor):
         """
         Scale the mesh points (vertices) by the specified scale factor.
@@ -67,6 +67,59 @@ def convert_to_set(points):
         for j,point in enumerate(point_row):
             point_set.append(point)
     return np.array(point_set)
+def convert_to_set_with_sparsification(points, num_samples=None, std_ratio=0.5, visualize=False):
+    """
+    Flatten a 2D array of points into a set and sparsify it using a Gaussian distribution
+    centered in the image. Also returns a new (H, W, 3) array with zeros where no sample is drawn.
+
+    Args:
+        points: A (H, W, 3) array or list of points.
+        num_samples: Number of points to sample. If None, keep all points.
+        std_ratio: Standard deviation relative to image dimensions. Smaller = tighter sampling.
+        visualize: If True, plot before and after sparsification.
+
+    Returns:
+        sampled_points: (N, 3) NumPy array of sampled points.
+        masked_points_2d: (H, W, 3) NumPy array with points zeroed out where not sampled.
+    """
+    points = np.array(points)
+    H, W = points.shape[:2]
+    flattened_points = points.reshape(-1, points.shape[-1])
+
+    # Create normalized coordinate grid
+    y_coords, x_coords = np.meshgrid(np.linspace(-1, 1, H), np.linspace(-1, 1, W), indexing='ij')
+    coords = np.stack((y_coords, x_coords), axis=-1).reshape(-1, 2)
+
+    # Compute Gaussian likelihoods
+    sigma = std_ratio
+    center_probs = np.exp(-(coords[:, 0]**2 + coords[:, 1]**2) / (2 * sigma**2))
+    center_probs /= center_probs.sum()
+
+    if num_samples is None or num_samples > len(flattened_points):
+        num_samples = len(flattened_points)
+
+    sampled_indices = np.random.choice(len(flattened_points), size=num_samples, replace=False, p=center_probs)
+    sampled_points = flattened_points[sampled_indices]
+
+    # Create a masked points 2D array
+    masked_points_flat = np.zeros_like(flattened_points)
+    masked_points_flat[sampled_indices] = flattened_points[sampled_indices]
+    masked_points_3d = masked_points_flat.reshape(H, W, -1)
+
+    if visualize:
+        fig, axes = plt.subplots(1, 2, figsize=(12, 6))
+        axes[0].imshow(points[..., 2], cmap='viridis')
+        axes[0].set_title('Original Depth Map')
+        axes[0].invert_yaxis()
+
+        axes[1].imshow(masked_points_2d[..., 2], cmap='viridis')
+        axes[1].set_title('Masked Depth Map (Sparse)')
+        axes[1].invert_yaxis()
+
+        plt.tight_layout()
+        plt.show()
+
+    return sampled_points, masked_points_3d
 
 def create_mesh_box(width, height, depth, dx=0, dy=0, dz=0):
     ''' Author: chenxi-wang
@@ -333,7 +386,7 @@ def get_model_grasp_offset(model):
     if model == "ContactFormer":
         grasp_offset = 0.0
     elif model == "GSNet":
-        grasp_offset = 0
+        grasp_offset = 0.0
     elif model == "OriginalContactGraspNet":
         grasp_offset = 0.0
     return grasp_offset
