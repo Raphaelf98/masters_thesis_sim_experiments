@@ -24,3 +24,5 @@ grasp_shake/ContactGraspNet/results/
 pick_drop/GSNet/results/
 pick_drop/ContactFormer/results/
 pick_drop/ContactGraspNet/results/
+
+ap_metric/graspnetAPI

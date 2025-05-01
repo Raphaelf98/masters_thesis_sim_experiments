@@ -1,14 +1,35 @@
+1 lamp
 3 box 
-65 can
-82 bottle
-83 cuboid
-96 drink container
-102 bowl
-104 plant (complicated)
-119 vase complicated
-123 vase complicated
-145 chair
-151 lamp
-169 table
-190 bottle
-204 cube
+8 cylinder
+14 soap bottle
+20 vase round
+26 book
+31 box
+45 vaseround2
+46 bookopen
+47 bowl
+64 bottlesauce
+65 vasehex 
+67 box2
+82 book2
+92 sphere
+93 rubicscube
+105 torus
+118 can 
+130 roundbottle
+138 microscope
+180 mug
+182 can2
+237 pig
+262 headphones
+294 mug2
+492 statue
+500 sandwich
+504 table
+590 glass
+722 laptop
+727 cartoonfig
+731 vasecurvy
+776 bowl2
+832 banana
+836 cube2

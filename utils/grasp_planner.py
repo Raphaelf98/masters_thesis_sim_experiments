@@ -439,7 +439,7 @@ class GraspPlanner:
             return None, None, None, None
     
         motion1 = ways.sub_motion(0)
-        # motion1.approach([.95,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+        motion1.approach([.7,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         ret_1 = motion1.solve(0)
         # motion1.view(True)
         if not ret_1.feasible:
@@ -448,6 +448,7 @@ class GraspPlanner:
             return None, None, None, None
     
         motion2 = ways.sub_motion(1)
+        motion2.approach([0,0.3], 'l_gripper')
         ret_2 = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
         # motion2.view(True)
         if not ret_2.feasible:
@@ -599,14 +600,17 @@ class GraspPlanner:
             bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
         else:
    
-            bot.gripperMove(ry.ArgWord._left, 0.0, .5)
+            bot.gripperMove(ry.ArgWord._left, 0.0,1)
+            # bot.gripperClose(ry.ArgWord._left)
+            # while bot.getTimeToEnd()>0:
+            #     bot.sync(C, .1)
             bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
             
-        bot.move(path2, [3]) #fast upward motion
+        bot.move(path2, [12]) #fast upward motion
         while bot.getTimeToEnd()>0:
             bot.sync(C, .1)
 
-        bot.move(path3, [3]) #fast upward motion
+        bot.move(path3, [12]) #fast upward motion
         while bot.getTimeToEnd()>0:
             bot.sync(C, .1)
     
@@ -784,7 +788,9 @@ class GraspPlanner:
         for i, object_frame in enumerate(object_frames):
             object_frame = C.getFrame(object_frame).getPosition()
             gripper_mesh = C.getFrame('drop_frame').getPosition()
-            metric = np.linalg.norm(object_frame-gripper_mesh)
+            C.delFrame('drop_frame')
+            metric = np.linalg.norm(object_frame[:2]-gripper_mesh[:2])
+            print('metric:', metric)
             if metric < threshold:
                 print('Grasp was successful')
                 self.log.log_successful_grasps(1)

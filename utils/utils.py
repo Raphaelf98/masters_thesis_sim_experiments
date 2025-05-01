@@ -307,6 +307,48 @@ def QuaternionProduct(q1, q2):
     z = w1 * z2 + z1 * w2 + x1 * y2 - y1 * x2
 
     return np.array([w, x, y, z])
+# def convert_cgn_to_gsnet(R_cgn_grasp):
+#     quat_gsnet = getQuaternionFromRotation(90, -90, 0)
+#     quat_cgn   = getQuaternionFromRotation(0, 180, 0)
+
+#     R_gsnet = R.from_quat(np.roll(quat_gsnet, -1)).as_matrix()
+#     R_cgn   = R.from_quat(np.roll(quat_cgn, -1)).as_matrix()
+#     R_rel = R_gsnet @ R_cgn.T
+
+#     R_gsnet_grasp = R_rel @ R_cgn_grasp
+#     return R_gsnet_grasp
+# def quat_mul(q1: np.ndarray, q2: np.ndarray) -> np.ndarray:
+#     """
+#     Hamilton product of two quaternions in (x, y, z, w) order
+#     as returned by scipy.spatial.transform.Rotation.as_quat().
+#     """
+#     x1, y1, z1, w1 = q1       # q1 = w1 + x1 i + y1 j + z1 k
+#     x2, y2, z2, w2 = q2       # q2 = w2 + x2 i + y2 j + z2 k
+
+#     w = w1*w2 - x1*x2 - y1*y2 - z1*z2
+#     x = w1*x2 + x1*w2 + y1*z2 - z1*y2
+#     y = w1*y2 - x1*z2 + y1*w2 + z1*x2
+#     z = w1*z2 + x1*y2 - y1*x2 + z1*w2
+
+#     return np.array([x, y, z, w], dtype=float)
+
+def convert_cgn_to_gsnet(R_cgn: np.ndarray) -> np.ndarray:
+    """
+    ContactGraspNet (Z-forward, Y-up) ➜ GSNet (X-forward, Z-up)
+    using pure-quaternion arithmetic.
+    """
+    # --- 1.  Constant offset CGN ➜ GSNet as a quaternion -------------
+    q_offset = R.from_euler('zyx', [-90, 0, 90], degrees=True).as_quat()
+
+    # --- 2.  Quaternion that came with the CGN pose ------------------
+    q_cgn = R.from_matrix(R_cgn).as_quat()
+
+    # --- 3.  Apply the offset *after* the CGN rotation ---------------
+    # r_gsnet = r_offset * r_cgn  (SciPy’s Rotation multiplication rule)
+    q_gsnet = QuaternionProduct(q_offset, q_cgn)
+
+    # --- 4.  Back to a rotation matrix -------------------------------
+    return R.from_quat(q_gsnet).as_matrix()
 
 def rotate_mesh(mesh: trimesh.Trimesh, alpha: float, beta: float, gamma: float):
     # Get rotation matrix from Euler angles
@@ -382,7 +424,7 @@ def get_model_quat_offset(model):
     return quat_trafo
 def get_model_grasp_offset(model):
     if model == "ContactGraspNet":
-        grasp_offset = 0.0
+        grasp_offset = 0.02
     if model == "ContactFormer":
         grasp_offset = 0.0
     elif model == "GSNet":

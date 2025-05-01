@@ -1,8 +1,8 @@
-MODEL:
-  name: OriginalContactGraspNet #"GSNet" #"ContactGraspNet" #"OriginalContactGraspNet"   #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
-  config: config_original.yaml
-  ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
-  log:
+# MODEL:
+#   name: OriginalContactGraspNet #"GSNet" #"ContactGraspNet" #"OriginalContactGraspNet"   #"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
+#   config: config_original.yaml
+#   ckpt_dir: /home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
+#   log:
 EXPERIMENT:
   name: table_clear
   scene_path: table_clear/table_clear_scenes.yaml
@@ -15,10 +15,10 @@ EXPERIMENT:
   run_remote_inference: False
 
 VISUALIZATION:
-  visualize_candidates_o3d: True
+  visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
-  run_headless: False
+  run_headless: True
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
@@ -27,12 +27,12 @@ RAI:
   gripper: l_gripper
   gripper_grasp_direction_offset: 0.01
 BOTOP:
-  time_upward_motion: 3
+  time_upward_motion: 6
   time_approach_motion: 3
 PHYSX:
   angularDamping: 0.1
-  defaultFriction: 3.0       # reduce -> slip
-  defaultRestitution: 0.7    # quit bouncy
+  defaultFriction: 100.0       # reduce -> slip
+  defaultRestitution: 0.2    # quit bouncy
   yGravity: 1
   motorKp: 1000.0
   motorKd: 100.0

@@ -92,5 +92,5 @@ OBJECTS:
   scale_mass: True
   default_mass: 0.1
   load_inertia: True
-  scale_inertia: True
+  scale_inertia: False
 
