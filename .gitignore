@@ -26,3 +26,6 @@ pick_drop/ContactFormer/results/
 pick_drop/ContactGraspNet/results/
 
 ap_metric/graspnetAPI
+
+debug/*.pkl
+ap_metric/dump_dir

@@ -34,7 +34,7 @@ from contact_graspnet.contact_grasp_estimator import GraspEstimator
 from contact_graspnet.visualization_utils import visualize_grasps, show_image
 
 class TFContactGraspNetInference:
-    def __init__(self,  ckpt_dir: str ):
+    def __init__(self,  ckpt_dir: str, config_file: str = None):
         
         self.checkpoint_dir = ckpt_dir
         self.global_config = config_utils.load_config(self.checkpoint_dir, batch_size=1)
@@ -88,7 +88,7 @@ class TFContactGraspNetInference:
 
        
         print('Generating Grasps...')
-        pred_grasps_cam, scores, contact_pts, _ = self.grasp_estimator.predict_scene_grasps(self.sess, pc_full) 
+        pred_grasps_cam, scores, contact_pts, gripper_openings = self.grasp_estimator.predict_scene_grasps(self.sess, pc_full) 
 
 
         # Visualize results     
@@ -97,7 +97,7 @@ class TFContactGraspNetInference:
             sorted_indices = np.argsort(scores[key])[::-1]
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
-            # gripper_openings[key] = gripper_openings[key][sorted_indices]
+            gripper_openings[key] = gripper_openings[key][sorted_indices]
 
         uni_grasp_list = []
         if boundary_pts is not None:
@@ -108,18 +108,18 @@ class TFContactGraspNetInference:
             #TODO figure out depth, height, object_id
             grasp_array = pred_grasps_cam[key]
             scores_array = scores[key]
-            # gripper_openings_array = gripper_openings[key]
+            gripper_openings_array = gripper_openings[key]
 
             contact_pts_array = contact_pts[key]
             for i in range(len(grasp_array)):
                     uni_grasp_list.append({
                             'depth': 0.1034,
                             'height': None,
-                            'object_id': None, #likely key is associated with grasps generated for differenet segmentation domains
+                            'object_id': key, #likely key is associated with grasps generated for differenet segmentation domains
                             'rotation': grasp_array[i][:3,:3],
                             'score': scores_array[i],
                             'translation': grasp_array[i][:3,3],
-                            'width': None,
+                            'width': gripper_openings_array[i],
                             'contact_pts': contact_pts_array[i]
                         })
         

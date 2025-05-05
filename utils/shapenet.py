@@ -10,6 +10,7 @@ from utils import *
 import trimesh as tri
 import rtree
 import shutil
+import pickle
 from thesis_experiments.utils.utils import getQuaternionFromRotation, rotate_mesh, convert_to_set
 import time
 class ShapenetSceneBuilder:
@@ -858,11 +859,12 @@ class ShapenetSceneBuilder:
         :param object_id: ID of the object to add.
         """
         
-        
+        debug_frames = []
         for object_idx in range(len(self.object_idcs)):
 
             # vert, tri, col = self.get_vertices_faces_by_index(object_idx)
             frames =[]
+            
             # print(f'mesh_{self.object_idcs[object_idx]}')
             # print(f'/shapenet/models/{self.files[object_idx]}')
             with h5py.File(self.updated_h5s[object_idx], "r") as h5:
@@ -891,6 +893,17 @@ class ShapenetSceneBuilder:
                 alpha, beta, gamma = 0, 0, 0
             print('OBJECT INERTIA:', self.inertias[object_idx])
             if ry.__version__ == '0.2.9.dev2':
+                debug_frame = {
+                    "vertices": decomp_mesh.vertices,
+                    "faces": decomp_mesh.faces,
+                    "cvxParts": self.convex_parts[object_idx],
+                    "mass": mass,
+                    "inertia": self.inertias[object_idx],
+                    "position": self.placed_positions[object_idx],
+                    "rotation": getQuaternionFromRotation(alpha, beta, gamma),
+                    "colors": self.object_colors[object_idx]
+                }
+                debug_frames.append(debug_frame)
                 converted_colors = self.object_colors[object_idx]
                 f = C.addFrame(f'mesh_{self.object_idcs[object_idx]}')
                 f.setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors)
@@ -898,8 +911,7 @@ class ShapenetSceneBuilder:
                 f.setPosition(self.placed_positions[object_idx])
                 f.setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
                 f.convertDecomposedShapeToChildFrames()
-                f.setAttribute('friction' , 1000.0)  
-                f.setAttribute('restitution' , 0.5)  
+                
                 attr = f.getAttributes()#   
                 
                 print('attributes',attr)
@@ -907,7 +919,10 @@ class ShapenetSceneBuilder:
                 # C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))
                 C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
+        with open("debug_scene.pkl", "wb") as f:
+            pickle.dump(debug_frames, f) 
         return frames
+    
     def add_primitive_objects_to_scene(self, C: ry.Config) -> None:
         """
         Adds an object to the RAI scene.

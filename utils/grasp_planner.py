@@ -6,6 +6,7 @@ import robotic as ry
 from thesis_experiments.utils.utils import *
 grasp_policies = {"boundary_grasps" : True, "kinematic_cost": True, "target_mask":True}
 import time
+import pickle
 from thesis_experiments.utils.summary import ExperimentLog
 class GraspPolicy:
     def __init__(self,C:ry.Config, grasp_policies : dict, model: int,experiment_log : ExperimentLog=None,  camera_frame='realsense_cam_trans'):
@@ -248,6 +249,7 @@ class GraspPlanner:
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
         print(f'Start planning with {len(grasps)} grasps')
         grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+       
         if grasp is None:
             return None, None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
@@ -386,6 +388,7 @@ class GraspPlanner:
         if boundary_points is None:
             if len(grasps)>0:
                 grasp=grasps[0]
+                
             else:
                 print("No grasps in grasps")
                 return None, None,None, None
@@ -406,10 +409,21 @@ class GraspPlanner:
         
         quat_trafo = get_model_quat_offset(self.MODEL)
         grasp_offset = get_model_grasp_offset(self.MODEL)
-
+        
         way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
+        
         way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp['depth']-grasp_offset])
+        
         way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(drop_position).setQuaternion(getQuaternionFromRotation(180,0,90))
+        
+        if False:
+            grasp_dict = {}
+            grasp_dict['pre_grasp'] = {"quat":QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo), "position":grasp_goal.getPosition()}
+            grasp_dict['grasp'] = { "rel_position":[0, 0, -grasp['depth']-grasp_offset]}
+            grasp_dict['drop'] = {"position": drop_position, "quat":getQuaternionFromRotation(180,0,90)}
+
+            with open("debug_grasp.pkl", "wb") as f:
+                pickle.dump(grasp_dict, f) 
         C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
         ways.setup_sequence(C, 4, 1e-2, 1e-1,True,True, False)
@@ -595,16 +609,16 @@ class GraspPlanner:
         bot.move(path1, [self.botop_config['time_approach_motion']])
         bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
 
-        if self.mode=="real":
-            bot.gripperClose(ry.ArgWord._left) #fast closing
-            bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
-        else:
+        # if self.mode=="real":
+        #     bot.gripperClose(ry.ArgWord._left) #fast closing
+        #     bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        # else:
    
-            bot.gripperMove(ry.ArgWord._left, 0.0,1)
-            # bot.gripperClose(ry.ArgWord._left)
-            # while bot.getTimeToEnd()>0:
-            #     bot.sync(C, .1)
-            bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        bot.gripperMove(ry.ArgWord._left, 0.01,1)
+        # bot.gripperClose(ry.ArgWord._left)
+        # for i in range(500):
+        #     bot.sync(C, .1)
+        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
             
         bot.move(path2, [12]) #fast upward motion
         while bot.getTimeToEnd()>0:
