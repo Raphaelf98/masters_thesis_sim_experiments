@@ -1,9 +1,14 @@
 import robotic as ry
 import numpy as np
 import pickle
+import sys 
 
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from utils.simulator import Simulator
 
+SIM = True
 PROBLEM = "SLIP"
 # PROBLEM = "OSCILLATION"
 
@@ -39,8 +44,8 @@ set_ry_params(PHYSX, BOTSIM)
 
 C = ry.Config()
 C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-bot = ry.BotOp(C, useRealRobot=False)
-bot.sync(C, 2)
+# bot = ry.BotOp(C, useRealRobot=False)
+# bot.sync(C, 2)
 C.view(True)
 if PROBLEM == "SLIP":
     file_grasp = "debug/debug_grasp_slip.pkl"
@@ -76,6 +81,7 @@ def table_clear_plan( C, grasp, frames):
         ways.komo.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())
         ways.komo.addObjective([3.], ry.FS.positionDiff, ['l_gripper', 'way3'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
         ways.komo.addObjective([4.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
+        ways.komo.view_play()
         if frames:
             best_frame = None
             prev_dist = 1.0
@@ -95,7 +101,7 @@ def table_clear_plan( C, grasp, frames):
     #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
     ret = ways.solve(0)
     print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
-
+    
     if not ret.feasible:
         # print(ways.report(True,plotOverTime=True))
         C.view(False)
@@ -177,13 +183,21 @@ for i, obj in enumerate(scene):
     f.setMass(obj['mass'], obj['inertia'])
     f.setPosition(obj['position'])
     f.setQuaternion(obj['rotation']) 
+    f.setAttribute('friction',1000)
     
     # f.setContact(1)
     f.convertDecomposedShapeToChildFrames()
    
 C.view(False)
-bot = ry.BotOp(C, useRealRobot=False)
-bot.sync(C, 2)
+# bot = ry.BotOp(C, useRealRobot=False)
+# bot.sync(C, 2)
 plan1,plan2,plan3,plan4 = table_clear_plan(C, grasp, frames)
-C.view(True)
-execute_table_clear(C, bot, plan1,plan2,plan3,plan4) 
+C.view(False)
+if SIM:
+    sim = Simulator(C)
+    sim.run_trajectory(plan1)
+    sim.run_gripper()
+    sim.run_trajectory(plan2)
+    sim.run_trajectory(plan3)
+    sim.run_trajectory(plan4)
+# execute_table_clear(C, bot, plan1,plan2,plan3,plan4) 

@@ -18,39 +18,49 @@ class Simulator:
         self._sim = ry.Simulation(config, engine, verbose=verbose)
         self.config = config
         self.init_state = self._sim.getState()
-
+        self.tau = 5e-3
+        self.times = 1.
+        self.sim_steps = int(self.times // self.tau)
+        self.REAL_TIME_SIM = True
 
     def reset(self) -> None:
         """Reset the simulation and the configuration."""
         # Note: has to be in this specific order because spline has to be for reset state
         self._sim.setState(*self.init_state)
         self._sim.resetSplineRef()
-    def run_gripper(self,
-        n_steps: float,
-        tau: float = 1e-2):
-        width = 0
-        speed = 0.1
-        force = 20
-        self._sim.closeGripper('l_gripper', width=width, speed=speed, force=force)
-        sim_steps = int(n_steps // tau)
-        for i in range(1, sim_steps + 1):
-            self._sim.step([], tau, ry.ControlMode.spline)
-            # self.config.view()
-    def get_sim_pcl(self, C:ry.Config) -> np.ndarray:
-        cam_view = ry.CameraView(C)
-        cam_view.setCamera(C.getFrame('topCamera'))
-        fxycx = cam_view.getFxycxy()
-        K = C.getFrame('topCamera')
-        _, depth = self._sim.getImageAndDepth()
-    
 
-        return ry.depthImage2PointCloud(depth,fxycx)
+    def close_gripper(self):
+        # self._sim.closeGripper("l_gripper")
+        self._sim.moveGripper("l_gripper", 0.0)
+        for _ in range(300):
+            self._sim.step([], self.tau, ry.ControlMode.spline)
+            if  self.REAL_TIME_SIM:
+                time.sleep(self.tau)
+                self.config.view()
+    def open_gripper(self):
+        # self._sim.closeGripper("l_gripper")
+        self._sim.moveGripper("l_gripper", 0.08)
+        for _ in range(300):
+            self._sim.step([], self.tau, ry.ControlMode.spline)
+            if  self.REAL_TIME_SIM:
+                time.sleep(self.tau)
+                self.config.view()
+
+    def get_sim_pcl(self,C, frame_name) -> np.ndarray:
+        cam_view = ry.CameraView(C)
+        cam_view.setCamera(C.getFrame(frame_name))
+        fxycx = cam_view.getFxycxy()
+        self._sim.addSensor("topCamera")
+        _, depth = cam_view.computeImageAndDepth(C)
+        
+        # _, depth = self._sim.getImageAndDepth()
+       
+        return self._sim.depthData2pointCloud(depth,fxycx) #ry.depthImage2PointCloud(depth,fxycx)
+    
     def run_trajectory(
         self,
-        path: np.ndarray,
-        n_steps: float,
-        tau: float = 1e-2,
-        real_time: bool = False,
+        path: np.ndarray
+        
     ) -> [np.ndarray, np.ndarray, np.ndarray, np.ndarray]: # type: ignore
         """Run a trajectory in simulation using the specified KOMO instance.
 
@@ -72,19 +82,15 @@ class Simulator:
             frame_trajectory: The sequence of frame states along the simulated traj.
             joint_trajectory: The sequence of joint states along the simulated traj.
         """
-        sim_steps = int(n_steps // tau)
-        times = np.linspace(n_steps / path.shape[-2], n_steps, path.shape[-2])
-        self._sim.setSplineRef(path=path, times=times)
-        
-       
-        
-        for i in range(1, sim_steps + 1):
-            self._sim.step([], tau, ry.ControlMode.spline)
-            if real_time:
-                time.sleep(tau)
-            # self.config.view()
 
-        # Reset simulation and environments (no need yet) 
-        # self.reset()
+        self._sim.setSplineRef(path=path, times=[self.times])
+        
+    
+        for i in range(1, self.sim_steps + 1):
+            self._sim.step([], self.tau, ry.ControlMode.spline)
+            if self.REAL_TIME_SIM:
+                time.sleep(self.tau)
+                self.config.view()
+
 
         return 0

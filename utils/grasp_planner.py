@@ -8,7 +8,7 @@ grasp_policies = {"boundary_grasps" : True, "kinematic_cost": True, "target_mask
 import time
 import pickle
 from thesis_experiments.utils.summary import ExperimentLog
-
+from utils.simulator import Simulator
 
 class GraspPolicy:
     def __init__(self,C:ry.Config, grasp_policies : dict, model: int,experiment_log : ExperimentLog=None,  camera_frame='realsense_cam_trans'):
@@ -437,7 +437,7 @@ class GraspPlanner:
             ways.komo.addObjective([4.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
             if mode_switch_frames:
                 best_frame = None
-                prev_dist = 1.0
+                prev_dist = 100.0
                 print('Running ModeSwitch collision check...')
                 for obj in mode_switch_frames:
                     dist = -1 * C.eval(ry.FS.negDistance, [goal_grasp.name, obj])[0][0]
@@ -606,7 +606,7 @@ class GraspPlanner:
         return paths
     
         return 0
-    def execute_table_clear(self,C, bot, path1, path2,path3,path4):
+    def execute_table_clear(self,C, bot, path1, path2,path3):
         
         print('execute pick')
         bot.move(path1, [self.botop_config['time_approach_motion']])
@@ -630,14 +630,18 @@ class GraspPlanner:
         while bot.getTimeToEnd()>0:
             bot.sync(C, .1)
         return True
-        # bot.gripperMove(ry._left, .07, .5) #normal opening
-        # while not bot.gripperDone(ry._left):
-        #     bot.sync(C, .1)
+    
+    def sim_execute_table_clears(self, sim, path1, path2,path3):
+        sim.run_trajectory(path1)
+        sim.close_gripper()
+        sim.run_trajectory(path2)
+        sim.run_trajectory(path3)
         
-        # bot.move(path4, [3]) #homing 
-        # while bot.getTimeToEnd()>0:
-        #     bot.sync(C, .1)
-        # return True
+    def sim_execute_table_drop(self,sim, path4):
+ 
+        sim.run_trajectory(path4)   
+        sim.open_gripper()
+
     def execute_table_drop(self,C, bot, path4):
         
     

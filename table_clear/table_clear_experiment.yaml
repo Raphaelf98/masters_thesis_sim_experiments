@@ -13,11 +13,12 @@ EXPERIMENT:
   log_dir: log
   run_remote_inference: False
   init_workspace_online: False
+  run_as_simulation: True
 VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
-  run_headless: True
+  run_headless: False
   
 RAI:
   using_real_robot: False
