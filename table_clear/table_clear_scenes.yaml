@@ -31,27 +31,27 @@ SCENES:
         scale: 0.6
         rotation: [0, 0, 0]
       
-    # scene1b:
-    #   obj_book:
-    #     idx: 26
-    #     scale: 0.8
-    #     rotation: [40, 0, 0]
-    #   obj_mug:
-    #     idx: 180
-    #     scale: 0.6
-    #     rotation: [0, 0, 0]
-    #   obj_cylinder:
-    #     idx: 8
-    #     scale: 1
-    #     rotation: [45, 0, 0]
-    #   obj_soapbottle:
-    #     idx: 14
-    #     scale: 0.3
-    #     rotation: [0, 0, 0]
-    #   obj_bowl:
-    #     idx: 47
-    #     scale: 0.25
-    #     rotation: [0, 0, 0]
+    scene1b:
+      obj_book:
+        idx: 26
+        scale: 0.8
+        rotation: [40, 0, 0]
+      obj_mug:
+        idx: 180
+        scale: 0.6
+        rotation: [0, 0, 0]
+      obj_cylinder:
+        idx: 8
+        scale: 1
+        rotation: [45, 0, 0]
+      obj_soapbottle:
+        idx: 14
+        scale: 0.3
+        rotation: [0, 0, 0]
+      obj_bowl:
+        idx: 47
+        scale: 0.25
+        rotation: [0, 0, 0]
 
     scene2a:
       obj_box1:

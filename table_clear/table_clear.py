@@ -11,6 +11,7 @@ import sys
 import importlib.util
 import time
 from datetime import datetime
+from pyvirtualdisplay import Display
 
 
 import os
@@ -37,15 +38,18 @@ from utils.remote_client import RemoteModelClient
 
 from utils.summary import Summary
 from utils.summary import ExperimentLog
-
+CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_experiment.yaml"))
+PHYSIX = CONFIG['PHYSX']
+BOTSIM = CONFIG['BOTSIM']
+RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
 
 def set_ry_params(PHYSIX, BOTSIM):
     ry.params_clear()
     ry.params_add(PHYSIX)
     ry.params_add(BOTSIM)
     ry.params_print()
-
-if __name__ == "__main__":
+set_ry_params(PHYSIX, BOTSIM)
+def table_clear():
     parser = argparse.ArgumentParser(description='Table Clear Experiment')
     parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
                         help='Model to use for training and evaluation')
@@ -72,7 +76,7 @@ if __name__ == "__main__":
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
-    RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
+    
     
     PHYSIX = CONFIG['PHYSX']
     BOTSIM = CONFIG['BOTSIM']
@@ -120,16 +124,21 @@ if __name__ == "__main__":
     builder = ShapenetSceneBuilder(DATA_PATH,SHAPENET_CONFIG )
     summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
-    C = ry.Config()
+    if EXPERIMENT_CONFIG['init_workspace_online']:
+        C = ry.Config()
+        
+        C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        
+        bot = ry.BotOp(C, useRealRobot=False)
+        bot.sync(C, 2)
     
-    C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-    
-    bot = ry.BotOp(C, useRealRobot=False)
-    bot.sync(C, 2)
-  
-    builder.initialize_workspace(C,bot=bot)
-    del bot
-    del C
+        builder.initialize_workspace(C,bot=bot)
+        # 
+        del bot
+        del C
+    else:
+        builder.initialize_workspace_offline()
+
     for name, scene in SCENES.items():
         experiment_log = ExperimentLog()
 
@@ -152,21 +161,16 @@ if __name__ == "__main__":
 
         bot = ry.BotOp(C, useRealRobot=False)
         bot.sync(C, 2)
-        if VISUALIZE_VIEW:
-            C.view(True)
-        else:
-            C.view(False)
-
-        for i in range(EXPERIMENT_CONFIG['max_grasp_attempts']):
+        C.view(VISUALIZE_VIEW)
+        number_of_objects = len(frames)
+        for i in range(number_of_objects+EXPERIMENT_CONFIG['extra_grasp_attempts']):
             image, depth, points = bot.getImageDepthPcl("topCamera")
             boundary_points = remove_boundary_points(points)
             pcloud= convert_to_set(points)
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
         
-            if VISUALIZE_VIEW:
-                C.view(True)
-            else:
-                C.view(False)
+            C.view(VISUALIZE_VIEW)
+            
             
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
             for i in range(EXPERIMENT_CONFIG['max_inference_attempts']):
@@ -191,23 +195,38 @@ if __name__ == "__main__":
                     continue
                 else:
                     print("Grasps found")
-                    path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points)
+                    path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],mode_switch_frames= frames, boundary_points= boundary_points)
                 
                 if path1 is None or path2 is None or path3 is None or path4 is None:
                     print('running inference again')
                     continue
-                C.view(True)
+                C.view(VISUALIZE_VIEW)
 
                 if planner.execute_table_clear(C, bot, path1, path2, path3, path4):
                     time.sleep(2)
-                    frames = planner.evaluate_table_clear_grasp(C,frames, drop_position = EXPERIMENT['drop_position'], threshold=EXPERIMENT['drop_valid_radius'])
+                    frames, remove_frame = planner.evaluate_table_clear_grasp(C,frames, threshold=EXPERIMENT['success_threshold'])
+                    planner.execute_table_drop(C, bot, path4)
+                    # if remove_frame is not None:
+                    #     C.delFrame(remove_frame)
+                        
                     break
                   
             experiment_log.log_grasp_count_per_scene()
         summary.add_experiment(experiment_log)
-        del bot
+        del bot 
         del C 
         time.sleep(2)
     summary.summary()
     summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")
+
+def headless_table_clear():
+    disp = Display(visible=0, size=(1024, 768))
+    disp.start()
+    table_clear()
+    disp.stop()
+if __name__ == "__main__":
+    if RUN_HEADLESS:
+        headless_table_clear()
+    else:
+        table_clear()
     

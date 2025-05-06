@@ -3,6 +3,14 @@ import numpy as np
 import pickle
 
 
+
+PROBLEM = "SLIP"
+# PROBLEM = "OSCILLATION"
+
+
+
+
+
 print(f'{ry.compiled()} Version {ry.__version__}')
 
 def set_ry_params(PHYSIX, BOTSIM):
@@ -28,24 +36,33 @@ PHYSX = config['PHYSX']
 BOTSIM = config['BOTSIM']
 
 set_ry_params(PHYSX, BOTSIM)
+
 C = ry.Config()
 C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
 bot = ry.BotOp(C, useRealRobot=False)
 bot.sync(C, 2)
+C.view(True)
+if PROBLEM == "SLIP":
+    file_grasp = "debug/debug_grasp_slip.pkl"
+    file_scene = "debug/debug_scene_slip.pkl"
 
-with open("debug_scene.pkl", "rb") as f:
+elif PROBLEM == "OSCILLATION":
+    file_grasp = "debug/debug_grasp_osc.pkl"
+    file_scene = "debug/debug_scene_osc.pkl"
+   
+with open(file_scene, "rb") as f:
     scene = pickle.load(f)
 
-with open("debug_grasp.pkl", "rb") as f:
+with open(file_grasp, "rb") as f:
     grasp = pickle.load(f)  
 
     
-def table_clear_plan( C, grasp):
+def table_clear_plan( C, grasp, frames):
 
     
-    way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(grasp['pre_grasp']["quat"]).setPosition(grasp['pre_grasp']["position"])
+    pre_grasp = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(grasp['pre_grasp']["quat"]).setPosition(grasp['pre_grasp']["position"])
     
-    way2 = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition(grasp["grasp"]['rel_position'])
+    goal_grasp = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition(grasp["grasp"]['rel_position'])
     
     way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(grasp["drop"]['position']).setQuaternion(grasp["drop"]['quat'])
     
@@ -59,6 +76,17 @@ def table_clear_plan( C, grasp):
         ways.komo.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())
         ways.komo.addObjective([3.], ry.FS.positionDiff, ['l_gripper', 'way3'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
         ways.komo.addObjective([4.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
+        if frames:
+            best_frame = None
+            prev_dist = 1.0
+            for obj in frames:
+                dist = -1 * C.eval(ry.FS.negDistance, [goal_grasp.name, obj])[0][0]
+                print('best frame:', obj, " dist: ", dist) 
+                if dist < prev_dist:
+                    prev_dist = dist
+                    best_frame = obj
+                    print('best frame:', best_frame, " dist: ", dist)    
+            ways.komo.addModeSwitch([1., 4.], ry.SY.stable, ["l_gripper", best_frame], True)
     else:
         ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
         ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())
@@ -74,7 +102,7 @@ def table_clear_plan( C, grasp):
         return None, None, None, None
 
     motion1 = ways.sub_motion(0)
-    motion1.approach([.7,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+    motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
     ret_1 = motion1.solve(0)
     # motion1.view(True)
     if not ret_1.feasible:
@@ -83,7 +111,7 @@ def table_clear_plan( C, grasp):
         return None, None, None, None
 
     motion2 = ways.sub_motion(1)
-    motion2.approach([0,0.3], 'l_gripper')
+    # motion2.approach([0,0.3], 'l_gripper')
     ret_2 = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
     # motion2.view(True)
     if not ret_2.feasible:
@@ -106,8 +134,8 @@ def table_clear_plan( C, grasp):
         # print(ways.report(True,plotOverTime=True))
         C.view(False)
         return None, None, None, None
-
     
+        
     return motion1.path, motion2.path, motion3.path, motion4.path
 
 def execute_table_clear(C, bot, path1, path2, path3, path4):
@@ -141,17 +169,21 @@ def execute_table_clear(C, bot, path1, path2, path3, path4):
 
 
 print(len(scene))
+frames = []
 for i, obj in enumerate(scene):
     f = C.addFrame(f'mesh_{i}')
-    f.setMesh(obj['vertices'], obj['faces'], cvxParts=obj['cvxParts'])
+    frames.append(f'mesh_{i}')
+    f.setMesh(obj['vertices'], obj['faces'], cvxParts=obj['cvxParts'],colors=obj['colors'])
+    f.setMass(obj['mass'], obj['inertia'])
     f.setPosition(obj['position'])
     f.setQuaternion(obj['rotation']) 
-    # f.setMass(obj['mass'], obj['inertia'])
+    
     # f.setContact(1)
     f.convertDecomposedShapeToChildFrames()
    
 C.view(False)
-
-plan1,plan2,plan3,plan4 = table_clear_plan(C, grasp)
+bot = ry.BotOp(C, useRealRobot=False)
+bot.sync(C, 2)
+plan1,plan2,plan3,plan4 = table_clear_plan(C, grasp, frames)
 C.view(True)
 execute_table_clear(C, bot, plan1,plan2,plan3,plan4) 

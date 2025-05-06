@@ -46,6 +46,7 @@ class ShapenetSceneBuilder:
         self.masses=[]
         self.inertias = []
         self.object_idcs=[]
+        self.frame_names = []
         self.object_colors = []
         self.vertex_colors = []
         self.o3d_meshes = []
@@ -56,6 +57,7 @@ class ShapenetSceneBuilder:
         self.object_ids = []
         self.primitive_scale = []
         self.dimensions = []
+        
     def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=False,save_workspace_coords=False):
         _, _, points = bot.getImageDepthPcl("topCamera")
         camera_center = C.getFrame("topCamera").getPosition()
@@ -505,112 +507,7 @@ class ShapenetSceneBuilder:
         decomp_mesh,mesh, parts, colors, mass, inertia = self.load_mesh_from_file(object_id)
         return mesh, mass
 
-    # def place_object(self, object_id: int, scale: float= 0, rotation=[0, 0, 0], max_attempts: int = 200) -> bool:
-    #     decomp_mesh, mesh, parts, colors, mass, inertia = self.load_mesh_from_file(object_id)
-   
-    #     if self.object_workspace_ratio is not None:
-    #         max_object_dim = self.object_workspace_ratio * self.workspace_dims[0]
-    #         decomp_mesh = self.scale_to_fit(decomp_mesh, max_object_dim)
-    #         mesh = self.scale_to_fit(mesh, max_object_dim)
-    #      
-
-    #     if scale > 0:
-    #         decomp_mesh.apply_scale(scale)
-    #         mesh.apply_scale(scale)
-    #         if self.scale_mass:
-    #             mass = mass*scale
-
-    #     if self.load_inertia and self.scale_inertia:
-    #         NotImplementedError("Scaling inertia not implemented yet")
-
-        
-    #     mesh_rotated = rotate_mesh(mesh, *rotation)
-    #     decomp_mesh_rotated = rotate_mesh(decomp_mesh, *rotation)
-        
-
-    #     for attempt in range(max_attempts):
-    #         size = mesh.extents
-    #         if self.trapezoidal_workspace:
-    #             position_xy = self.sample_surface_position_from_corners(size).flatten()
-                
-    #         else:
-    #             position_xy = self.sample_surface_position(size)
-
-    #         # Calculate the current center of the mesh
-    #         mesh_center = (mesh.bounds[0] + mesh.bounds[1]) / 2.0
-            
-    #         # Calculate the translation offset needed to move the center to the sampled position
-    #         offset = position_xy - mesh_center
-            
-    #         # Create a copy and translate by the offset
-    #         mesh_translated = mesh_rotated.copy()
-    #         # Translate XY to the sampled position
-    #         mesh_center_xy = (mesh_translated.bounds[0][:2] + mesh_translated.bounds[1][:2]) / 2.0
-    #         xy_offset = position_xy[:2] - mesh_center_xy
-    #         mesh_translated.apply_translation([*xy_offset, 0.0])
-
-    #         # Compute how much to shift Z so the bottom touches the support surface
-    #         min_z = mesh_translated.bounds[0][2]
-    #         z_offset = self.workspace_z - min_z
-    #         mesh_translated.apply_translation([0.0, 0.0, z_offset])
-    #         position = mesh_translated.bounds.mean(axis=0) 
-    #         # Check for collision
-    #         aabb = np.vstack((mesh_translated.bounds[0], mesh_translated.bounds[1]))
-            
-    #         # Debug message on last few attempts
-    #         if attempt > max_attempts - 5:
-    #             print(f"Attempt {attempt}: Position {position}, AABB: {aabb}")
-    #         if not self.check_collision(aabb) and self.is_inside_workspace(aabb):
-    #             if hasattr(self, 'camera_center'):
-                
-    #                 if self.is_inside_workspace_body(mesh_translated):
-    #                     # mesh.visual.colors = (colors * 255).astype(np.uint8)  # store in trimesh for consistency
-    #                     self.placed_meshes.append(mesh)
-    #                     self.placed_aabbs.append(aabb)
-    #                     self.placed_positions.append(position)
-    #                     self.object_idcs.append(object_id)
-    #                     self.object_colors.append(colors)
-    #                     self.convex_parts.append(parts)
-    #                     # Create absolute path for temporary file storage
-    #                     tmp_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shapenet", "tmp")
-    #                     os.makedirs(tmp_dir, exist_ok=True)  # Ensure the directory exists
-
-    #                     # Store the rotated mesh for visualization
-    #                     self.rotations.append(rotation)
-    #                     self.updated_h5s.append(self.update_h5_with_trimesh(decomp_mesh, mesh, self.get_path_to_object(object_id), tmp_dir))
-    #                     if self.set_true_mass:
-    #                         self.masses.append(mass)
-    #                     else:
-    #                         self.masses.append(self.default_mass)
-    #                     if self.load_inertia:
-    #                         self.inertias.append(inertia)    
-    #                     else:
-    #                         self.inertias.append(np.eye(3))
-    #                     if rotation is not None: 
-    #                         self.rotations.append(rotation)
-    #                     return True
-    #             else:
-    #                 # mesh.visual.colors = (colors * 255).astype(np.uint8)  # store in trimesh for consistency
-    #                 self.placed_meshes.append(mesh)
-    #                 self.convex_parts.append(parts)
-    #                 self.placed_aabbs.append(aabb)
-    #                 self.placed_positions.append(position)
-    #                 self.object_idcs.append(object_id)
-    #                 self.object_colors.append(colors)
-    #                 if self.set_true_mass:
-    #                     self.masses.append(mass)
-    #                 else:
-    #                     self.masses.append(self.default_mass)
-    #                 if self.load_inertia:
-    #                     self.inertias.append(inertia)    
-    #                 else:
-    #                     self.inertias.append(np.eye(3))
-    #                 if rotation is not None: 
-    #                         self.rotations.append(rotation)
-    #                 return True
-
-    #     print(f"Failed to place object {object_id} after {max_attempts} attempts.")
-    #     return False
+    
     def place_object(self, object_id: int, scale: float = 0, rotation=[0, 0, 0], max_attempts: int = 200) -> bool:
         decomp_mesh, mesh, parts, colors, mass, inertia = self.load_mesh_from_file(object_id)
 
@@ -860,10 +757,11 @@ class ShapenetSceneBuilder:
         """
         
         debug_frames = []
+        frames =[]
         for object_idx in range(len(self.object_idcs)):
 
             # vert, tri, col = self.get_vertices_faces_by_index(object_idx)
-            frames =[]
+            
             
             # print(f'mesh_{self.object_idcs[object_idx]}')
             # print(f'/shapenet/models/{self.files[object_idx]}')
@@ -906,6 +804,7 @@ class ShapenetSceneBuilder:
                 debug_frames.append(debug_frame)
                 converted_colors = self.object_colors[object_idx]
                 f = C.addFrame(f'mesh_{self.object_idcs[object_idx]}')
+                self.frame_names.append(f'mesh_{self.object_idcs[object_idx]}')
                 f.setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors)
                 f.setMass(mass,self.inertias[object_idx])
                 f.setPosition(self.placed_positions[object_idx])
@@ -922,7 +821,7 @@ class ShapenetSceneBuilder:
         with open("debug_scene.pkl", "wb") as f:
             pickle.dump(debug_frames, f) 
         return frames
-    
+
     def add_primitive_objects_to_scene(self, C: ry.Config) -> None:
         """
         Adds an object to the RAI scene.
@@ -989,7 +888,28 @@ s        Parameters
         faces = mesh.faces.copy()
         colors = self.vertex_colors[index]
         return vertices, faces, colors
+    def remove_object(self, object_id: int) -> None:
+        """
+        Remove an object from the scene by its ID.
 
+        Parameters
+        ----------
+        object_id : int
+            The ID of the object to remove.
+        """
+        if object_id in self.object_idcs:
+            index = self.object_idcs.index(object_id)
+            del self.placed_meshes[index]
+            del self.placed_aabbs[index]
+            del self.placed_positions[index]
+            del self.object_idcs[index]
+            del self.rotations[index]
+            del self.masses[index]
+            del self.inertias[index]
+            del self.object_colors[index]
+            del self.updated_h5s[index]
+        else:
+            print(f"Object ID {object_id} not found in the scene.")
 if __name__ == "__main__":
 
     GRASP_SHAKE_DIR = os.path.dirname(os.path.abspath(__file__))
