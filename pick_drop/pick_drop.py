@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from utils.summary import Summary
 from utils.summary import ExperimentLog
 from utils.remote_client import RemoteModelClient
+from utils.simulator import Simulator
 
 def grasps_exist(grasps, experiment_log, CONFIG):
     if len(grasps)==0:
@@ -83,14 +84,14 @@ if __name__ == "__main__":
     FLAGS = parser.parse_args()
     CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"pick_drop_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"pick_drop_scenes.yaml"))
-    # MODEL = CONFIG['MODEL']['name']
-    # MODEL_SPEC = CONFIG['MODEL']['spec']
-    # MODEL_CKPT = CONFIG['MODEL']['ckpt_dir']
+
     MODEL= FLAGS.model
     MODEL_CKPT= FLAGS.ckpt
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
+
+    SIM = CONFIG['EXPERIMENT']['run_as_simulation']
 
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
@@ -100,7 +101,8 @@ if __name__ == "__main__":
     PHYSIX = CONFIG['PHYSX']
     BOTSIM = CONFIG['BOTSIM']
     SEED = CONFIG['SEED']
-    
+    EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
+
     model_object = None
     if not CONFIG['EXPERIMENT']['run_remote_inference']:
         import torch
@@ -143,69 +145,76 @@ if __name__ == "__main__":
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
     summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
-    C = ry.Config()
-    C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-    bot = ry.BotOp(C, useRealRobot=False)
-    bot.sync(C, 2)
-
+    if EXPERIMENT_CONFIG['init_workspace_online'] and not SIM:
+        C = ry.Config()
+        
+        C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        
+        bot = ry.BotOp(C, useRealRobot=False)
+        bot.sync(C, 2)
     
-    builder.initialize_workspace(C,bot=bot)
-    del bot
-    del C
-    time.sleep(2)
+        builder.initialize_workspace(C,bot=bot)
+        # 
+        del bot
+        del C
+    else:
+        
+        ws_coors_I = builder.initialize_workspace_offline()
     
-    # for name, object in OBJECTS.items():
     for name, scene in OBJECTS.items():
         experiment_log = ExperimentLog()
         
         C = ry.Config()
-        # ry.params_add(PHYSIX )
-         #1 to see simulation display (not
+    
         set_ry_params(PHYSIX, BOTSIM)
-        # ry.params_add(BOTSIM)
+       
         planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL) 
         
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-        bot = ry.BotOp(C, useRealRobot=False)
-        bot.sync(C, 2)
         
-        # object_idx = object["idx"]
-        # object_scale = object["scale"]
-        # object_rotation = object["rotation"]
         
-        # builder.place_object(object_idx, object_scale, object_rotation)
-        # builder.render_scene()
-        # frame = builder.add_objects_to_scene(C)
-        # scene_data=builder.log_scene_details(OBJECTS[name])
-        # experiment_log.log_scene_data(scene_data)
-
-        # builder.delete_scene()
 
         builder.place_multiple_objects(scene)
         builder.render_scene()
         frame = builder.add_objects_to_scene(C)
-        # builder.log_scene_details()
+        
         scene_data= builder.log_scene_details(OBJECTS[name])
         experiment_log.log_scene_data(scene_data)
         builder.delete_scene()
+
+        C.view(VISUALIZE_VIEW)
+        if SIM:
+            sim = Simulator(C, cam_frame= C.getFrame("topCamera"), 
+                            real_time_sim=CONFIG['SIMULATOR']['run_realtime_simulation'], 
+                            tau=CONFIG['SIMULATOR']['tau'])
+            sim.reset()
+        else:
+            bot = ry.BotOp(C, useRealRobot=False)
+            f = bot.getCameraFxycxy("topCamera")
+            bot.sync(C, 2)
         
         for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
             C.view(not RUN_HEADLESS)
-            bot = ry.BotOp(C, useRealRobot=False)
-            bot.sync(C, 2)
-            if VISUALIZE_VIEW and not RUN_HEADLESS:
-                C.view(True)
+            if not SIM:
+                bot = ry.BotOp(C, useRealRobot=False)
+                bot.sync(C, 2)
+
+            C.view(VISUALIZE_VIEW)
+
+            if SIM:
+                
+                _, _, points = sim.get_sim_pcl()
+               
+                
             else:
-                C.view(False)
-            image, depth, points = bot.getImageDepthPcl("topCamera")
+                image, depth, points = bot.getImageDepthPcl("topCamera")
+
             boundary_points = remove_boundary_points(points)
             pcloud= convert_to_set(points)
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
             
-            if VISUALIZE_VIEW and not RUN_HEADLESS:
-                C.view(True)
-            else:
-                C.view(False)
+            C.view(VISUALIZE_VIEW)
+
             path, back_path = None, None
             found_valid_paths = False
             for _ in range(CONFIG['EXPERIMENT']['max_inference_attempts']):
@@ -232,9 +241,14 @@ if __name__ == "__main__":
                     continue        
 
             if found_valid_paths:
-                planner.execute_pick(C, bot, path, back_path)
-                grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
-                planner.execute_drop(C, bot)
+                if SIM: 
+                    planner.sim_execute_pick( sim, path, back_path)
+                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
+                    planner.sim_execute_gripper_open( sim)
+                else:
+                    planner.execute_pick(C, bot, path, back_path)
+                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
+                    planner.execute_drop(C, bot)
 
                 if grasp_success:
                     print('Grasp successful')
@@ -250,10 +264,13 @@ if __name__ == "__main__":
             
         # time.sleep(2)
         summary.add_experiment(experiment_log)
-        del bot
+        if SIM:
+            sim.delete()
+        else:
+            del bot
         del C 
         time.sleep(2)
         summary.summary()
-    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")
+    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
     
     

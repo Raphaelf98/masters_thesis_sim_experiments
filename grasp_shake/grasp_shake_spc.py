@@ -33,6 +33,7 @@ from utils.utils import *
 from utils.summary import Summary
 from utils.summary import ExperimentLog
 from utils.remote_client import RemoteModelClient
+from utils.simulator import Simulator
 
 
 def grasps_exist(grasps, experiment_log, CONFIG):
@@ -89,6 +90,8 @@ if __name__ == "__main__":
     CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_scenes.yaml"))
     
+    SIM = CONFIG['EXPERIMENT']['run_as_simulation']
+
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
@@ -102,7 +105,7 @@ if __name__ == "__main__":
     SEED = CONFIG['SEED']
 
     model_object = None
-    if not CONFIG['MODEL']['run_remote_inference']:
+    if not CONFIG['EXPERIMENT']['run_remote_inference']:
         import torch
         if torch.cuda.is_available():
             print("CUDA is available! 🎉")
@@ -138,61 +141,69 @@ if __name__ == "__main__":
     set_ry_params(PHYSIX, BOTSIM)
    
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
-#,SCENES['SETTINGS']['workspace_origin'], SCENES['SETTINGS']['workspace_dimensions'], seed=22)
     summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
-    
-    C = ry.Config()
+    #workspace initialization
+    if EXPERIMENT_CONFIG['init_workspace_online'] and not SIM:
+        C = ry.Config()
 
-    # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
-    C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-    C.addFrame('O').setPosition([0,0,0]).setShape(ry.ST.marker, [.1]).setQuaternion(getQuaternionFromRotation(0,0,90))
-     
-    C.view(False)
-    bot = ry.BotOp(C, useRealRobot=False)
-    bot.sync(C, 2)
-    builder.initialize_workspace(C,bot=bot)
-    del bot
-    del C 
-    time.sleep(2)
+        C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        C.addFrame('O').setPosition([0,0,0]).setShape(ry.ST.marker, [.1]).setQuaternion(getQuaternionFromRotation(0,0,90))
+        
+        C.view(False)
+        bot = ry.BotOp(C, useRealRobot=False)
+        bot.sync(C, 2)
+        builder.initialize_workspace(C,bot=bot)
+        del bot
+        del C 
+    else:
+        ws_coors_I = builder.initialize_workspace_offline()    
+
+
     for name, object in OBJECTS.items():
 
         experiment_log = ExperimentLog()
         C = ry.Config()
         planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL)
-        # C.addFile(ry.raiPath('scenarios/pandaFloatingGripper.g'))
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-        bot = ry.BotOp(C, useRealRobot=False)
-        bot.sync(C, 2)
+        
         builder.place_multiple_objects(object)
         builder.render_scene()
         frame = builder.add_objects_to_scene(C)
-        # builder.log_scene_details()
         scene_data= builder.log_scene_details(OBJECTS[name])
         experiment_log.log_scene_data(scene_data)
         builder.delete_scene()
-
-        if VISUALIZE_VIEW:
-            C.view(True)
+        if SIM:
+            sim = Simulator(C, cam_frame= C.getFrame("topCamera"), 
+                            real_time_sim=CONFIG['SIMULATOR']['run_realtime_simulation'], 
+                            tau=CONFIG['SIMULATOR']['tau'])
+            sim.reset()
         else:
-            C.view(False)
+            bot = ry.BotOp(C, useRealRobot=False)
+            bot.sync(C, 2)
+        C.view(VISUALIZE_VIEW)
 
         put_next_object = False
         for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
-            C.view(not RUN_HEADLESS)
-            bot = ry.BotOp(C, useRealRobot=False)
-            bot.sync(C, 2)
+            C.view(VISUALIZE_VIEW)
+            if not SIM:
+                bot = ry.BotOp(C, useRealRobot=False)
+                bot.sync(C, 2)
 
-            image, depth, points = bot.getImageDepthPcl("topCamera")
+            if SIM:
+                
+                _, _, points = sim.get_sim_pcl()
+                
+                
+            else:
+                image, depth, points = bot.getImageDepthPcl("topCamera")
+                
             boundary_points = remove_boundary_points(points)
 
             pcloud= convert_to_set(points)
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
         
-            if VISUALIZE_VIEW and not RUN_HEADLESS:
-                C.view(True)
-            else:
-                C.view(False)
+            C.view(VISUALIZE_VIEW)
 
         
             # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
@@ -201,7 +212,7 @@ if __name__ == "__main__":
             for _ in range(EXPERIMENT_CONFIG['max_inference_attempts']):
                 # bot.sync(C, 2)
 
-                if CONFIG['MODEL']['run_remote_inference']:
+                if CONFIG['EXPERIMENT']['run_remote_inference']:
                     print('running remote inference')
                     grasps, pcl = inference_client.request_inference(MODEL, pcloud)
                 else: 
@@ -224,13 +235,22 @@ if __name__ == "__main__":
                     continue
             
             if found_valid_paths:
-                planner.execute_grasp(C, bot,paths)
-                object_frame = C.getFrame(frame[0]).getPosition()
-                gripper_mesh = C.getFrame('l_gripper').getPosition()
-                pre_shake_offset = np.linalg.norm(object_frame-gripper_mesh)
-                planner.execute_shake(C, bot, paths)
-                grasp_success = planner.evaluate_grasp_shake(C, frame, pre_shake_offset)
-                planner.execute_drop(C, bot)
+                if SIM:
+                    planner.sim_execute_grasp(sim, paths)
+                    object_frame = C.getFrame(frame[0]).getPosition()
+                    gripper_mesh = C.getFrame('l_gripper').getPosition()
+                    pre_shake_offset = np.linalg.norm(object_frame-gripper_mesh)
+                    planner.sim_execute_shake( sim, paths)
+                    grasp_success = planner.evaluate_grasp_shake(C, frame, pre_shake_offset)
+                    planner.sim_execute_gripper_open(sim)
+                else:
+                    planner.execute_grasp(C, bot,paths)
+                    object_frame = C.getFrame(frame[0]).getPosition()
+                    gripper_mesh = C.getFrame('l_gripper').getPosition()
+                    pre_shake_offset = np.linalg.norm(object_frame-gripper_mesh)
+                    planner.execute_shake(C, bot, paths)
+                    grasp_success = planner.evaluate_grasp_shake(C, frame, pre_shake_offset)
+                    planner.execute_drop(C, bot)
                 if grasp_success:
                     break
                 else:
@@ -240,8 +260,11 @@ if __name__ == "__main__":
                         print('Grasp failed, trying again')
             
         summary.add_experiment(experiment_log)
-        del bot
+        if SIM:
+            sim.delete()
+        else:
+            del bot
         del C 
         time.sleep(2)
         summary.summary()
-    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")
+    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")

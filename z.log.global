@@ -1,5 +1,5 @@
 ** compiled at:     Mar 31 2025 09:48:48
-** execution start: 2025-05-06 19:23:23:472538
+** execution start: 2025-05-07 19:19:27:351777
 graph.cpp:initParameters:1513(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1518(3)  - success
 graph.cpp:initParameters:1526(3) opening base config file '/root/local/rai/../local.cfg'
@@ -48,3 +48,36 @@ util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_fo
 util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
 kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
 kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'world' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+kin_physx.cpp:prepareLinkShapes:715(-1) link 'l_panda_base' does not have inertia! -> computing standard inertias (It's better if you define inertias for all links before starting physix)
+** execution stop: 2025-05-07 19:21:04:69960
+** real time: 96.7182sec
+** CPU time: 150.378
+
+** set+queried params:

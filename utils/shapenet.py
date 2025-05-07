@@ -15,11 +15,11 @@ from thesis_experiments.utils.utils import getQuaternionFromRotation, rotate_mes
 import time
 class ShapenetSceneBuilder:
     def __init__(self, path_to_shapenet: str, shapenet_config: dict,load_scene=False, seed: int = 22):
-        if load_scene:
-            self.shapenet_objects = shapenet_config['SCENES']['scenes']
-            self.load_scene = load_scene
-        else:
-            self.shapenet_objects = shapenet_config['SCENES']['evaluation']
+        # if load_scene:
+        #     self.shapenet_objects = shapenet_config['SCENES']['scenes']
+        #     self.load_scene = load_scene
+        # else:
+        #     self.shapenet_objects = shapenet_config['SCENES']['evaluation']
 
         self.object_workspace_ratio = shapenet_config.get('OBJECTS', {}).get('object_workspace_ratio')
         self.set_true_mass = shapenet_config.get('OBJECTS', {}).get('load_true_mass')
@@ -115,10 +115,10 @@ class ShapenetSceneBuilder:
             data = np.load(workspace_coords_file)
             ws_coors_I = data['ws_coors_I']
             camera_center = data['camera_center']
-            
-
+        
         center = self.set_workspace_body([ws_coors_I[0].flatten() , ws_coors_I[1].flatten() , ws_coors_I[2].flatten() , ws_coors_I[3].flatten()], camera_center=camera_center)
         print("Workspace corners in camera frame: ", ws_coors_I)
+        return ws_coors_I
 
 
     def set_workspace_rectangular(self, workspace_origin: list[float]=None, workspace_dims: list[float]=None):

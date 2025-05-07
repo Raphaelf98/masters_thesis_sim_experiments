@@ -19,7 +19,7 @@ VISUALIZATION:
   visualize_best_o3d: False
   visualize_view: False
   run_headless: False
-  
+  komo_view : False
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
@@ -31,14 +31,18 @@ BOTOP:
   time_upward_motion: 6
   time_approach_motion: 3
 PHYSX:
-  angularDamping: 0.5
-  defaultFriction: 1.0       # reduce -> slip
-  defaultRestitution: 0.9   # quit bouncy
+  angularDamping: 0.1
+  defaultFriction: 3.0       # reduce -> slip
+  defaultRestitution: 0.8   # quit bouncy
+  yGravity: 1
   motorKp: 1000.0
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip
   gripperKd: 100.0
 BOTSIM:
   verbose: 0
+SIMULATOR:
+  tau: 5e-4
+  run_realtime_simulation: False
 SEED: 100
   

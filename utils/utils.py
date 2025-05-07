@@ -13,6 +13,10 @@ import robotic as ry
 import trimesh
 import multiprocessing as mp
 import matplotlib.pyplot as plt
+
+
+
+
 def scale_mesh_points( vertices, scale_factor):
         """
         Scale the mesh points (vertices) by the specified scale factor.

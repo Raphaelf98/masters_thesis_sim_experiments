@@ -141,8 +141,8 @@ def table_clear():
         del bot
         del C
     else:
-        builder.initialize_workspace_offline()
-
+        
+        ws_coors_I = builder.initialize_workspace_offline()
     for name, scene in SCENES.items():
         experiment_log = ExperimentLog()
 
@@ -156,14 +156,16 @@ def table_clear():
         builder.place_multiple_objects(scene)
         builder.render_scene()
         frames = builder.add_objects_to_scene(C)
-        # builder.log_scene_details()
+        
         scene_data= builder.log_scene_details(SCENES[name])
         experiment_log.log_scene_data(scene_data)
         builder.delete_scene()
       
         C.view(False)
         if SIM:
-            sim = Simulator(C)
+            sim = Simulator(C, cam_frame= C.getFrame("topCamera"), 
+                            real_time_sim=CONFIG['SIMULATOR']['run_realtime_simulation'], 
+                            tau=CONFIG['SIMULATOR']['tau'])
             sim.reset()
         else:
             bot = ry.BotOp(C, useRealRobot=False)
@@ -172,12 +174,15 @@ def table_clear():
         C.view(VISUALIZE_VIEW)
         number_of_objects = len(frames)
         for i in range(number_of_objects+EXPERIMENT_CONFIG['extra_grasp_attempts']):
-
+            time.sleep(2)
             if SIM:
-                points = sim.get_sim_pcl(C, "topCamera")
+                
+                _, _, points = sim.get_sim_pcl()
+                
                 
             else:
-                image, depth, points = bot.getImageDepthPcl("topCamera")
+                _, _, points = bot.getImageDepthPcl("topCamera")
+                
 
             boundary_points = remove_boundary_points(points)
             pcloud= convert_to_set(points)
@@ -186,7 +191,6 @@ def table_clear():
             C.view(VISUALIZE_VIEW)
             
             
-            # grasps, pcl = request_card_processing(CONTACT_GRASPNET, pcloud , verbose=1)
             for i in range(EXPERIMENT_CONFIG['max_inference_attempts']):
                 if not SIM:
                     bot.sync(C, 2)
@@ -220,11 +224,14 @@ def table_clear():
                     planner.sim_execute_table_clears( sim, path1, path2, path3)
                     frames, remove_frame = planner.evaluate_table_clear_grasp(C,frames, threshold=EXPERIMENT['success_threshold'])
                     planner.sim_execute_table_drop( sim, path4)
+                    sim.reset()
+                    break
                 else:
                     planner.execute_table_clear(C, bot, path1, path2, path3, path4)
                     time.sleep(2)
                     frames, remove_frame = planner.evaluate_table_clear_grasp(C,frames, threshold=EXPERIMENT['success_threshold'])
                     planner.execute_table_drop(C, bot, path4)
+                    break
                     # if remove_frame is not None:
                     #     C.delFrame(remove_frame)
                         
@@ -232,11 +239,14 @@ def table_clear():
                   
             experiment_log.log_grasp_count_per_scene()
         summary.add_experiment(experiment_log)
-        del bot 
+        if SIM:
+            sim.delete()
+        else:
+            del bot
         del C 
         time.sleep(2)
     summary.summary()
-    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%m')}.pkl")
+    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
 
 def headless_table_clear():
     disp = Display(visible=0, size=(1024, 768))

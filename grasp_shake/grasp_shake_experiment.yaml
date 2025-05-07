@@ -1,10 +1,3 @@
-MODEL:
-  name: OriginalContactGraspNet #"GSNet" # "ContactGraspNet" #"OriginalContactGraspNet"   #"ContactGraspNet" "OriginalContactGraspNet"
-  spec: #"ptv2"
-  config:
-  ckpt_dir: "/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar" #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  # /home/raphael/thesis/contact_graspnet/checkpoints/custom_trained #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr  #/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
-  log:
-  run_remote_inference: False
 EXPERIMENT:
   name: grasp_shake
   scene_path: scenes/grasp_shake_scene.yaml
@@ -13,15 +6,19 @@ EXPERIMENT:
     y_range: 0.1
     z_range: 0.1
     center: [0.0, 0.3, 1.3]
-  success_threshold: 0.05
+  success_threshold: 0.15
   max_inference_attempts: 3
   max_num_picks: 1
   log_dir: /home/raphael/LIS/thesis_experiments/results/grasp_shake
+  run_remote_inference: False
+  init_workspace_online: False
+  run_as_simulation: True
 VISUALIZATION:
-  visualize_candidates_o3d: True
+  visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
   run_headless: False
+  komo_view : False
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
@@ -42,6 +39,9 @@ PHYSX:
   gripperKp: 1000.0           # reduce -> slip
   gripperKd: 100.0
 BOTSIM:
-  verbose: 0
+  verbose: 4
+SIMULATOR:
+  tau: 5e-4
+  run_realtime_simulation: False
 SEED: 100
   

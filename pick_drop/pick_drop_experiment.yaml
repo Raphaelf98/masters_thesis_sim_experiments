@@ -1,24 +1,20 @@
-MODEL:
-  name: OriginalContactGraspNet #ContactGraspNet #ContactFormer #"GSNet" # "OriginalContactGraspNet" # "ContactGraspNet"  #"ContactGraspNet"  ##"GSNet" # "ContactGraspNet" "OriginalContactGraspNet"
-  spec: #"ptv2"
-  config:
-  ckpt_dir: /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/  ##/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa #-196-196-bs6-lr # /home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa-256-256-bs5-lr #/home/raphael/thesis/contact_graspnet_pt/checkpoints/retrain/ #  
-  log:
-  run_remote_inference: False
 EXPERIMENT:
   name: pick_drop
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
   drop_point: [0.0, 0.25, 1.2]
-  run_remote_inference: False
   max_num_picks : 2
   max_inference_attempts: 3
-
+  run_remote_inference: False
+  init_workspace_online: False
+  run_as_simulation: True
+  
 VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
   run_headless: True
+  komo_view : False
 RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g
@@ -38,7 +34,9 @@ PHYSX:
   motorKd: 100.0
   gripperKp: 1000.0           # reduce -> slip
   gripperKd: 100.0
-
+SIMULATOR:
+  tau: 5e-4
+  run_realtime_simulation: True
 BOTSIM:
   verbose: 0
 SEED: 100

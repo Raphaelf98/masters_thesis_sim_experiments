@@ -29,4 +29,5 @@ ap_metric/graspnetAPI
 
 debug/*.pkl
 ap_metric/dump_dir
-*.pkl
+debug_grasp.pkl
+debug_scene.pkl

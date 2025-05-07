@@ -195,6 +195,7 @@ class GraspPolicy:
         
 class GraspPlanner:
     def __init__(self, C:ry.Config, config:dict, log: ExperimentLog=None, MODEL="ContactGraspNet", mode="sim"):
+        self.vis_config = config['VISUALIZATION']
         self.botop_config = config['BOTOP']
         grasp_policies = {"boundary_grasps" : True, "kinematic_cost": True, "target_mask":False}
         self.log = log
@@ -202,6 +203,8 @@ class GraspPlanner:
         self.MODEL = MODEL
         
         self.mode = mode
+        self.gripper_home_position = [-2.75493493e-14,  2.5e-01,  1.26678344e+00]
+        self.gripper_home_quaternion = [-0.77559594, -0.19804216,  0.14828359, -0.58072559]
     def build_model(self, model):
         pass
     def launch_model_server(self, model_id):
@@ -335,7 +338,8 @@ class GraspPlanner:
             return True
         
     def pick_drop_plan(self, C, grasps, boundary_points=None, drop_point=None,  VIEW=False):
-        grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         if grasp is None:
             return None, None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
@@ -362,6 +366,9 @@ class GraspPlanner:
         #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
         ret = ways.solve(0)
         print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
+        if self.vis_config['komo_view']:
+            ways.komo.view(True)
+    
         C.delFrame('way1')
         C.delFrame('way2')
         C.delFrame('grasp')
@@ -397,6 +404,9 @@ class GraspPlanner:
                 return None, None,None, None
         else:
             grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+            if grasp is None:
+                print("No grasps in grasps")
+                return None, None,None, None
         
         if self.mode == 'sim':
             cam = 'topCamera'
@@ -405,7 +415,7 @@ class GraspPlanner:
             cam = "realsense_cam_trans"
         else:
             print("No valid mode set.")
-            return None
+            return None, None, None, None
         grasp_goal = C.addFrame('grasp',cam ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
         
         C.view(VIEW)
@@ -418,6 +428,8 @@ class GraspPlanner:
         goal_grasp = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp['depth']-grasp_offset])
         
         way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(drop_position).setQuaternion(getQuaternionFromRotation(180,0,90))
+
+        home = C.addFrame('way4', 'way3').setShape(ry.ST.marker, [.1]).setPosition(self.gripper_home_position).setQuaternion(self.gripper_home_quaternion)
         
         if False:
             grasp_dict = {}
@@ -434,7 +446,7 @@ class GraspPlanner:
             ways.komo.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
             ways.komo.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())
             ways.komo.addObjective([3.], ry.FS.positionDiff, ['l_gripper', 'way3'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
-            ways.komo.addObjective([4.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
+            ways.komo.addObjective([4.], ry.FS.poseDiff, ['l_gripper', 'way4'], ry.OT.eq, scale=[1e1]) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
             if mode_switch_frames:
                 best_frame = None
                 prev_dist = 100.0
@@ -460,6 +472,8 @@ class GraspPlanner:
             # print(ways.report(True,plotOverTime=True))
             C.view(False)
             return None, None, None, None
+        if self.vis_config['komo_view']:
+            ways.komo.view(True)
     
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
@@ -525,13 +539,14 @@ class GraspPlanner:
                  way_z_2, 
                 way_c]
     
-    def grasp_shake_plan(self, C, grasps, boundary_points=None, shake_plan=None):
+    def grasp_shake_plan(self, C, grasps, boundary_points=None, shake_plan=None, VIEW=False):
         waypoints = self.build_waypoints(shake_plan) 
-        grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         if grasp is None:
             return None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
-        C.view(True)
+        C.view(VIEW)
         grasp_goal = C.addFrame('grasp','topCamera' ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
         quat_trafo = get_model_quat_offset(self.MODEL)
         grasp_offset = get_model_grasp_offset(self.MODEL)
@@ -544,15 +559,13 @@ class GraspPlanner:
         for i, way in enumerate(waypoints):
             way_strings.append(f'way{i+1}')
             ways.append(C.addFrame(f'way{i+1}', f'way{i}').setShape(ry.ST.marker, [.1]).setPosition(way).setQuaternion(getQuaternionFromRotation(0,0,90)))
-        C.view(True)
+        C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
         ways.setup_sequence(C, len(waypoints)+1, 1e-2, 1e-1,True,True, False)
-        #ways.grasp_box(1., 'l_gripper', 'obj', 'l_palm', 'x', .02)
         
         if ry.__version__ == '0.2.9.dev2':
             ways.komo.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way0'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
-            # ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
-            #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
+           
             for i , way_string in enumerate(way_strings):
                 ways.komo.addObjective([i+2], ry.FS.poseDiff, ['l_gripper', way_string], ry.OT.eq, scale=[1e1])
                 if i < len(way_strings)-1:
@@ -562,22 +575,22 @@ class GraspPlanner:
                     mat = np.eye(3) - np.outer(delta, delta)
                    
                     ways.komo.addObjective([i+2, i+3], ry.FS.positionDiff, ['l_gripper', way_strings[i]], ry.OT.eq, mat) 
-            # ways.komo.addObjective([2,len(waypoints)+1], ry.FS.angularVel, ["l_gripper"], ry.OT.eq, [1e1])
+            
         else:
             ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way0'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
-            # ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
-            #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
+           
 
             for i , way_string in enumerate(way_strings):
                 
                 ways.komo.addObjective([i+2], ry.FS.poseDiff, ['l_gripper', way_string], ry.OT.eq, scale=[1e1])
-                #ways.addObjective([i+2,i+3], ry.FS.angularVel, ["l_gripper"], ry.OT.eq, [1e1])
+                
         ret = ways.solve(0)
         print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
+        if self.vis_config['komo_view']:
+            ways.komo.view(True)
         
-        # ways.view(True)
         if not ret.feasible:
-            # print(ways.report(True,plotOverTime=True))
+            
             
             C.view(False)
             return None
@@ -585,28 +598,28 @@ class GraspPlanner:
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         ret = motion1.solve(0)
-        # motion1.view(True)
+        
         if not ret.feasible:
-            # print(True,plotOverTime=True))
+            
             C.view(False)
             return None
         paths.append(motion1.path)
         for i in range(1,len(waypoints)+1):
             motion = ways.sub_motion(i)
             
-            # motion.approach([.1,1.], 'l_gripper')
+            
             ret = motion.solve(0)
             if not ret.feasible:
-                # print((True,plotOverTime=True))
+                
                 C.view(False)
                 return None
             paths.append(motion.path)
-            # motion.komo.view(True)
+            
     
         return paths
     
-        return 0
-    def execute_table_clear(self,C, bot, path1, path2,path3):
+      
+    def execute_table_clear(self,C, bot, path1, path2,path3,path4):
         
         print('execute pick')
         bot.move(path1, [self.botop_config['time_approach_motion']])
@@ -631,16 +644,20 @@ class GraspPlanner:
             bot.sync(C, .1)
         return True
     
-    def sim_execute_table_clears(self, sim, path1, path2,path3):
+    def sim_execute_table_clears(self, sim:Simulator, path1, path2,path3):
         sim.run_trajectory(path1)
         sim.close_gripper()
         sim.run_trajectory(path2)
         sim.run_trajectory(path3)
         
-    def sim_execute_table_drop(self,sim, path4):
- 
-        sim.run_trajectory(path4)   
+    def sim_execute_table_drop(self, sim:Simulator, path4):
         sim.open_gripper()
+        sim.run_trajectory(path4)   
+
+    def sim_execute_pick(self, sim:Simulator, path1, path2):
+        sim.run_trajectory(path1)
+        sim.close_gripper()
+        sim.run_trajectory(path2)
 
     def execute_table_drop(self,C, bot, path4):
         
@@ -653,6 +670,25 @@ class GraspPlanner:
         while bot.getTimeToEnd()>0:
             bot.sync(C, .1)
         return True
+    
+    def sim_execute_grasp(self, sim:Simulator, paths):
+        sim.run_trajectory(paths[0])
+        sim.close_gripper()
+        
+        return True
+    def sim_execute_gripper_open(self, sim:Simulator):
+        
+        sim.open_gripper()
+        
+        return True
+    def sim_execute_shake(self, sim:Simulator, paths):
+        for path in paths[1:]:
+            sim.run_trajectory(path)
+            
+        
+            
+        return True
+    
     def execute_grasp_shake(self,C, bot, paths):
     
         # bot.gripperMove(ry.ArgWord._left, +1., .5) #normal opening
