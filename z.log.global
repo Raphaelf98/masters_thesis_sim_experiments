@@ -1,5 +1,5 @@
 ** compiled at:     Jan 31 2025 16:37:40
-** execution start: 2025-05-08 18:05:29:980439
+** execution start: 2025-05-08 18:58:57:915799
 graph.cpp:initParameters:1511(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1516(3)  - success
 graph.cpp:initParameters:1524(3) opening base config file '/home/raphael/git/robotic/rai/../local.cfg'
@@ -89,9 +89,9 @@ RealSenseThread.cpp:open:84(1)   option Visual Preset=0  (Advanced-Mode Preset) 
 RealSenseThread.cpp:open:84(1)   option Laser Power=150  (Manual laser power in mw. applicable only when laser power mode is set to Manual)  [0,360]
 RealSenseThread.cpp:open:84(1)   option Emitter Enabled=1  (Emitter select, 0-disable all emitters, 1-enable laser, 2-enable laser auto (opt), 3-enable LED (opt))  [0,2]
 RealSenseThread.cpp:open:84(1)   option Frames Queue Size=16  (Max number of frames you can hold at a given time. Increasing this number will reduce frame drops but increase latency, and vice versa)  [0,32]
-RealSenseThread.cpp:open:84(1)   option Asic Temperature=33  (Current Asic Temperature (degree celsius))  [-40,125]
+RealSenseThread.cpp:open:84(1)   option Asic Temperature=28  (Current Asic Temperature (degree celsius))  [-40,125]
 RealSenseThread.cpp:open:84(1)   option Error Polling Enabled=1  (Enable / disable polling of camera internal errors)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Projector Temperature=32  (Current Projector Temperature (degree celsius))  [-40,125]
+RealSenseThread.cpp:open:84(1)   option Projector Temperature=26  (Current Projector Temperature (degree celsius))  [-40,125]
 RealSenseThread.cpp:open:84(1)   option Output Trigger Enabled=0  (Generate trigger from the camera to external device once per frame)  [0,1]
 RealSenseThread.cpp:open:84(1)   option Depth Units=0.001  (Number of meters represented by a single depth unit)  [1e-06,0.01]
 RealSenseThread.cpp:open:84(1)   option Stereo Baseline=49.893  (Distance in mm between the stereo imagers)  [49.893,49.893]
@@ -137,20 +137,3 @@ RealSenseThread.cpp:open:134(1) stream 'Color' idx:0 type:Color format:RGB8 fps3
 RealSenseThread.cpp:open:138(1)   is video: w=640 h=360 px=315.016 py=175.612 fx=455.204 fy=455.403 distorsion=Inverse Brown Conrady[0, 0, 0, 0, 0]
 RealSenseThread.cpp:open:148(1) depth scale: 0.001
 RealSenseThread.cpp:getImageAndDepth:39(0) waiting to get 60 images from RealSense for autoexposure settling
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-bot.cpp:~BotOp:135(0) shutting down BotOp...
-FrankaGripper.cpp:~FrankaGripper:29(0) shutting down FrankaGripper
-franka.cpp:~FrankaThread:14(0) shutting down Franka 0
-franka.cpp:step:356(0) EXIT FRANKA CONTROL LOOP
-RealSenseThread.cpp:~RealSenseThread:32(0) DTOR
-RealSenseThread.cpp:close:161(0) STOPPING
-** execution stop: 2025-05-08 18:05:58:917632
-** real time: 28.9373sec
-** CPU time: 14.2131
-
-** set+queried params:

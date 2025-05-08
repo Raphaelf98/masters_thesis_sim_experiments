@@ -28,6 +28,9 @@ config_file = launch_msg.get('config_file')
 
 print(f"[Server] Received launch config: name={name}, ckpt_dir={ckpt_dir}, config_file={config_file}")
 model = ContactGraspNetInference(name=name, ckpt_dir=ckpt_dir, config_file=config_file)
+
+
+
 while True:
     print("[Model Server] Waiting for inference request...")
     try:

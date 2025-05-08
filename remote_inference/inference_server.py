@@ -63,18 +63,21 @@ def monitor_process(model_id, proc, log_path):
     running_processes.pop(model_id, None)
 
 # -------- Launch --------
-def launch_model(model_id, env, script, port):
+def launch_model(model_id,ckpt_dir,name, config_file,  env, script, port):
     log_file = f"model_{model_id}_log.txt"
     log_path = os.path.join(os.getcwd(), log_file)
 
     print(f"[Launcher] Launching model ID {model_id}")
+    print(f"           Ckpt  {ckpt_dir}")
+    print(f"           Name  {name}")
+    print(f"           Cfg  {config_file}")
     print(f"           Env:    {env}")
     print(f"           Script: {script}")
     print(f"           Port:   {port}")
     print(f"           Log:    {log_path}")
 
     try:
-        cmd = f"conda run -n {env} python {script} --port {port}"
+        cmd = f"conda run -n {env} python {script} --port {port} --name {name} --ckpt_dir {ckpt_dir} --config_file {config_file}"
         with open(log_path, "w") as logfile:
             proc = subprocess.Popen(
                 cmd,
@@ -111,6 +114,9 @@ try:
         try:
             data = pickle.loads(message)
             model_id = data.get("model_id")
+            ckpt_dir = launch_msg.get('ckpt_dir')
+            name = launch_msg.get('name')
+            config_file = launch_msg.get('config_file')
 
             print(f"[Launcher] Requested model ID: {model_id}")
             if model_id not in MODEL_CONFIGS:
@@ -129,7 +135,7 @@ try:
             if proc is None or proc.poll() is not None:
                 if proc is not None:
                     print(f"[Launcher] Detected dead process for model ID {model_id}, restarting...")
-                launch_model(model_id, env, script, port)
+                launch_model(model_id, ckpt_dir,name, config_file, env, script, port)
                 current_model_id = model_id
                 socket.send(pickle.dumps({'status': 'running', 'port': port}))
             else:
