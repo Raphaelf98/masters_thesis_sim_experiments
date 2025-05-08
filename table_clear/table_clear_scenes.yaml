@@ -31,306 +31,306 @@ SCENES:
         scale: 0.6
         rotation: [0, 0, 0]
       
-    scene1b:
-      obj_book:
-        idx: 26
-        scale: 0.8
-        rotation: [40, 0, 0]
-      obj_mug:
-        idx: 180
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_cylinder:
-        idx: 8
-        scale: 1
-        rotation: [45, 0, 0]
-      obj_soapbottle:
-        idx: 14
-        scale: 0.3
-        rotation: [0, 0, 0]
-      obj_bowl:
-        idx: 47
-        scale: 0.25
-        rotation: [0, 0, 0]
+    # scene1b:
+    #   obj_book:
+    #     idx: 26
+    #     scale: 0.8
+    #     rotation: [40, 0, 0]
+    #   obj_mug:
+    #     idx: 180
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_cylinder:
+    #     idx: 8
+    #     scale: 1
+    #     rotation: [45, 0, 0]
+    #   obj_soapbottle:
+    #     idx: 14
+    #     scale: 0.3
+    #     rotation: [0, 0, 0]
+    #   obj_bowl:
+    #     idx: 47
+    #     scale: 0.25
+    #     rotation: [0, 0, 0]
 
-    scene2a:
-      obj_box1:
-        idx: 31
-        scale: 0.2
-        rotation: [90, 90, 90]
-      obj_cartoonfig:
-        idx: 727
-        scale: 0.8
-        rotation: [0, 0, 0]
-      obj_vaseround2:
-        idx: 45
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_box2:
-        idx: 67
-        scale: 0.3
-        rotation: [90, 90, 0]
-      obj_microscope:
-        idx: 138
-        scale: 0.5
-        rotation: [0, 0, 0]
-      obj_mug:
-        idx: 180
-        scale: 0.6
-        rotation: [0, 0, 0]
-    scene2b:
-      obj_mug:
-        idx: 180
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_cartoonfig:
-        idx: 727
-        scale: 0.8
-        rotation: [0, 0, 0]
-      obj_vaseround2:
-        idx: 45
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_box2:
-        idx: 67
-        scale: 0.3
-        rotation: [90, 90, 0]
-      obj_box1:
-        idx: 31
-        scale: 0.2
-        rotation: [90, 90, 90]
-      obj_microscope:
-        idx: 138
-        scale: 0.5
-        rotation: [0, 0, 0]
+    # scene2a:
+    #   obj_box1:
+    #     idx: 31
+    #     scale: 0.2
+    #     rotation: [90, 90, 90]
+    #   obj_cartoonfig:
+    #     idx: 727
+    #     scale: 0.8
+    #     rotation: [0, 0, 0]
+    #   obj_vaseround2:
+    #     idx: 45
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_box2:
+    #     idx: 67
+    #     scale: 0.3
+    #     rotation: [90, 90, 0]
+    #   obj_microscope:
+    #     idx: 138
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
+    #   obj_mug:
+    #     idx: 180
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    # scene2b:
+    #   obj_mug:
+    #     idx: 180
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_cartoonfig:
+    #     idx: 727
+    #     scale: 0.8
+    #     rotation: [0, 0, 0]
+    #   obj_vaseround2:
+    #     idx: 45
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_box2:
+    #     idx: 67
+    #     scale: 0.3
+    #     rotation: [90, 90, 0]
+    #   obj_box1:
+    #     idx: 31
+    #     scale: 0.2
+    #     rotation: [90, 90, 90]
+    #   obj_microscope:
+    #     idx: 138
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
       
-    scene3a:
+    # scene3a:
       
-      obj_book:
-        idx: 82
-        scale: 1
-        rotation: [90, 90, 0]
-      obj_sphere:
-        idx: 92
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_can:
-        idx: 118
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_headphone:
-        idx: 262
-        scale: 0.2
-        rotation: [90, 0,90]
-      obj_box2:
-        idx: 67
-        scale: 0.3
-        rotation: [90, 0,90]  
-    scene3b:
-      obj_can:
-        idx: 118
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_headphone:
-        idx: 262
-        scale: 0.2
-        rotation: [90, 0,90]
-      obj_book:
-        idx: 82
-        scale: 1
-        rotation: [90, 90, 0]
-      obj_sphere:
-        idx: 92
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_box2:
-        idx: 67
-        scale: 0.3
-        rotation: [90, 0,90]  
-    scene4a:
-      obj_rubcube:
-        idx: 93
-        scale: 0.2
-        rotation: [0, 0, 0]
-      obj_torus:
-        idx: 105
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_bottleround:
-        idx: 130
-        scale: 0.3
-        rotation: [0, 0, 0]
-      obj_microscope:
-        idx: 138
-        scale: 0.5
-        rotation: [0, 0, 0]
-      obj_can2:
-        idx: 182
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_pig:
-        idx: 237
-        scale: 0.4
-        rotation: [0, 0, 0]
-    scene4b:
-      obj_microscope:
-        idx: 138
-        scale: 0.5
-        rotation: [0, 0, 0]
-      obj_torus:
-        idx: 105
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_can2:
-        idx: 182
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_pig:
-        idx: 237
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_rubcube:
-        idx: 93
-        scale: 0.2
-        rotation: [0, 0, 0]
-      obj_bottleround:
-        idx: 130
-        scale: 0.3
-        rotation: [0, 0, 0]
+    #   obj_book:
+    #     idx: 82
+    #     scale: 1
+    #     rotation: [90, 90, 0]
+    #   obj_sphere:
+    #     idx: 92
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_can:
+    #     idx: 118
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_headphone:
+    #     idx: 262
+    #     scale: 0.2
+    #     rotation: [90, 0,90]
+    #   obj_box2:
+    #     idx: 67
+    #     scale: 0.3
+    #     rotation: [90, 0,90]  
+    # scene3b:
+    #   obj_can:
+    #     idx: 118
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_headphone:
+    #     idx: 262
+    #     scale: 0.2
+    #     rotation: [90, 0,90]
+    #   obj_book:
+    #     idx: 82
+    #     scale: 1
+    #     rotation: [90, 90, 0]
+    #   obj_sphere:
+    #     idx: 92
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_box2:
+    #     idx: 67
+    #     scale: 0.3
+    #     rotation: [90, 0,90]  
+    # scene4a:
+    #   obj_rubcube:
+    #     idx: 93
+    #     scale: 0.2
+    #     rotation: [0, 0, 0]
+    #   obj_torus:
+    #     idx: 105
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_bottleround:
+    #     idx: 130
+    #     scale: 0.3
+    #     rotation: [0, 0, 0]
+    #   obj_microscope:
+    #     idx: 138
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
+    #   obj_can2:
+    #     idx: 182
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_pig:
+    #     idx: 237
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    # scene4b:
+    #   obj_microscope:
+    #     idx: 138
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
+    #   obj_torus:
+    #     idx: 105
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_can2:
+    #     idx: 182
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_pig:
+    #     idx: 237
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_rubcube:
+    #     idx: 93
+    #     scale: 0.2
+    #     rotation: [0, 0, 0]
+    #   obj_bottleround:
+    #     idx: 130
+    #     scale: 0.3
+    #     rotation: [0, 0, 0]
 
-    scene5a:
-      obj_statue:
-        idx: 492
-        scale: 0.2
-        rotation: [0, 180, 0]
-      obj_sandwich:
-        idx: 500
-        scale: 0.13
-        rotation: [0, 0, 0]
-      obj_table:
-        idx: 504
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_glass:
-        idx: 590
-        scale: 0.5
-        rotation: [0, 0, 0]
-      obj_laptop:
-        idx: 722
-        scale: 0.8
-        rotation: [0, 0, 0]
-    scene5b:
-      obj_table:
-        idx: 504
-        scale: 0.6
-        rotation: [0, 0, 0]
-      obj_glass:
-        idx: 590
-        scale: 0.5
-        rotation: [0, 0, 0]
-      obj_laptop:
-        idx: 722
-        scale: 0.8
-        rotation: [0, 0, 0]
-      obj_statue:
-        idx: 492
-        scale: 0.2
-        rotation: [0, 180, 0]
-      obj_sandwich:
-        idx: 500
-        scale: 0.13
-        rotation: [0, 0, 0]
+    # scene5a:
+    #   obj_statue:
+    #     idx: 492
+    #     scale: 0.2
+    #     rotation: [0, 180, 0]
+    #   obj_sandwich:
+    #     idx: 500
+    #     scale: 0.13
+    #     rotation: [0, 0, 0]
+    #   obj_table:
+    #     idx: 504
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_glass:
+    #     idx: 590
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
+    #   obj_laptop:
+    #     idx: 722
+    #     scale: 0.8
+    #     rotation: [0, 0, 0]
+    # scene5b:
+    #   obj_table:
+    #     idx: 504
+    #     scale: 0.6
+    #     rotation: [0, 0, 0]
+    #   obj_glass:
+    #     idx: 590
+    #     scale: 0.5
+    #     rotation: [0, 0, 0]
+    #   obj_laptop:
+    #     idx: 722
+    #     scale: 0.8
+    #     rotation: [0, 0, 0]
+    #   obj_statue:
+    #     idx: 492
+    #     scale: 0.2
+    #     rotation: [0, 180, 0]
+    #   obj_sandwich:
+    #     idx: 500
+    #     scale: 0.13
+    #     rotation: [0, 0, 0]
       
 
-    scene6a:
-      obj_cartoonfig:
-        idx: 727
-        scale: 1
-        rotation: [0, 0, 0]
-      obj_vasecury:
-        idx: 731
-        scale: 0.3
-        rotation: [0, 0, 0]
-      obj_banana:
-        idx: 831
-        scale: 1
-        rotation: [0, 0, 0]
-      obj_rubcube:
-        idx: 93
-        scale: 0.2
-        rotation: [0, 0, 0]
-      obj_can:
-        idx: 118
-        scale: 0.4
-        rotation: [0, 0, 0]
-    scene6b:
+    # scene6a:
+    #   obj_cartoonfig:
+    #     idx: 727
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    #   obj_vasecury:
+    #     idx: 731
+    #     scale: 0.3
+    #     rotation: [0, 0, 0]
+    #   obj_banana:
+    #     idx: 831
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    #   obj_rubcube:
+    #     idx: 93
+    #     scale: 0.2
+    #     rotation: [0, 0, 0]
+    #   obj_can:
+    #     idx: 118
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    # scene6b:
       
-      obj_banana:
-        idx: 831
-        scale: 1
-        rotation: [0, 0, 0]
-      obj_rubcube:
-        idx: 93
-        scale: 0.2
-        rotation: [0, 0, 0]
-      obj_can:
-        idx: 118
-        scale: 0.4
-        rotation: [0, 0, 0]
-      obj_cartoonfig:
-        idx: 727
-        scale: 1
-        rotation: [0, 0, 0]
-      obj_vasecury:
-        idx: 731
-        scale: 0.3
-        rotation: [0, 0, 0]
+    #   obj_banana:
+    #     idx: 831
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    #   obj_rubcube:
+    #     idx: 93
+    #     scale: 0.2
+    #     rotation: [0, 0, 0]
+    #   obj_can:
+    #     idx: 118
+    #     scale: 0.4
+    #     rotation: [0, 0, 0]
+    #   obj_cartoonfig:
+    #     idx: 727
+    #     scale: 1
+    #     rotation: [0, 0, 0]
+    #   obj_vasecury:
+    #     idx: 731
+    #     scale: 0.3
+    #     rotation: [0, 0, 0]
           
 
         
         
 
-  evaluation:
-    speaker:
-      idx: 16
-      scale: 1 #0.12
-      rotation: [14, 0, 0]
-    cube:
-      idx: 77
-      scale: 1.0
-      rotation: [10, -45, -45]
-    box:
-      idx: 26
-      scale: 0.7
-      rotation: [60, 0, 0]
-    cylinder:
-      idx: 43
-      scale: 0.25
-      rotation: [0, 0, 0]
-    box2:
-      idx: 67
-      scale: 0.8
-      rotation: [90, 90, 0]
-    can:
-      idx: 80
-      scale: 1.2
-      rotation: [0, 0, 0]
-    book:
-      idx: 82
-      scale: 1.4
-      rotation: [90, 80, 0]
-    mug:
-      idx: 180
-      scale: 1.0
-      rotation: [90, 0, 0]
-    bottle:
-      idx: 85
-      scale: 1.6
-      rotation: [0, 0, 0]
-    laundry_detergent:
-      idx: 718
-      scale: 1.5
-      rotation: [45, 0, 0]
+  # evaluation:
+  #   speaker:
+  #     idx: 16
+  #     scale: 1 #0.12
+  #     rotation: [14, 0, 0]
+  #   cube:
+  #     idx: 77
+  #     scale: 1.0
+  #     rotation: [10, -45, -45]
+  #   box:
+  #     idx: 26
+  #     scale: 0.7
+  #     rotation: [60, 0, 0]
+  #   cylinder:
+  #     idx: 43
+  #     scale: 0.25
+  #     rotation: [0, 0, 0]
+  #   box2:
+  #     idx: 67
+  #     scale: 0.8
+  #     rotation: [90, 90, 0]
+  #   can:
+  #     idx: 80
+  #     scale: 1.2
+  #     rotation: [0, 0, 0]
+  #   book:
+  #     idx: 82
+  #     scale: 1.4
+  #     rotation: [90, 80, 0]
+  #   mug:
+  #     idx: 180
+  #     scale: 1.0
+  #     rotation: [90, 0, 0]
+  #   bottle:
+  #     idx: 85
+  #     scale: 1.6
+  #     rotation: [0, 0, 0]
+  #   laundry_detergent:
+  #     idx: 718
+  #     scale: 1.5
+  #     rotation: [45, 0, 0]
 OBJECTS:
   object_workspace_ratio: 
   load_true_mass: True

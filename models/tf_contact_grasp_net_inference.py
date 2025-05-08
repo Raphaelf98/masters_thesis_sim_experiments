@@ -93,10 +93,15 @@ class TFContactGraspNetInference:
 
         # Visualize results     
         
+
         for key in pred_grasps_cam.keys():
             sorted_indices = np.argsort(scores[key])[::-1]
             scores[key] = scores[key][sorted_indices]
             pred_grasps_cam[key] = pred_grasps_cam[key][sorted_indices]
+            if isinstance(gripper_openings[key], np.ndarray) and gripper_openings[key].ndim > 0:
+                gripper_openings[key] = gripper_openings[key][sorted_indices]
+            else:
+                gripper_openings[key] = np.array([gripper_openings[key]])  # ensure it's always an array
             gripper_openings[key] = gripper_openings[key][sorted_indices]
 
         uni_grasp_list = []
@@ -127,7 +132,7 @@ class TFContactGraspNetInference:
         
 import pickle
 import subprocess
-def predict(pc_full):
+def predict(pc_full, visualize=False):
         # Save point cloud
     with open("input_pc.pkl", "wb") as f:
         pickle.dump(pc_full, f)

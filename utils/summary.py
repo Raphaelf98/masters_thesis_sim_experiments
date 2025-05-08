@@ -74,62 +74,124 @@ class Summary:
             experiment_name = f"experiment_{len(self.experiments['experiments']) + 1}"
         self.experiments['experiments'][experiment_name] = experiment.to_dict()
 
-    def summary(self):
+    # def summary(self, verbose=False):
+    #     print(f"--- Summary of {len(self.experiments)} experiments ---")
+    #     print(f"Model: {self.model}")
+    #     print(f"Checkpoint: {self.checkpoint}")
+    #     avg_success_rate = 0
+    #     avg_object_grasp_ratio = 0
+    #     for exp_name, exp_data in self.experiments['experiments'].items():
+    #         print(f"\n{exp_name}")
+    #         print(f"Inferences: {exp_data.get('num_inferences', 0)}")
+    #         komo_costs = exp_data.get('komo_cost', [])
+    #         if komo_costs:
+    #             # Calculate average costs for sos, eq, and ineq
+    #             avg_costs = {"sos": 0, "eq": 0, "ineq": 0}
+    #             cost_counts = {"sos": 0, "eq": 0, "ineq": 0}
+
+    #             for cost_dict in komo_costs:
+    #                 for key in ["sos", "eq", "ineq"]:
+    #                     if key in cost_dict:
+    #                         avg_costs[key] += cost_dict[key]
+    #                         cost_counts[key] += 1
+
+    #             for key in avg_costs:
+    #                 if cost_counts[key] > 0:
+    #                     avg_costs[key] /= cost_counts[key]
+
+    #             print(f"Avg SOS Cost: {avg_costs['sos']:.4f}")
+    #             print(f"Avg EQ Cost: {avg_costs['eq']:.4f}")
+    #             print(f"Avg INEQ Cost: {avg_costs['ineq']:.4f}")
+                
+                
+    #             print(f"Avg KOMO Cost: {avg_costs['sos'] + avg_costs['eq'] + avg_costs['ineq']:.4f}")
+    #         else:
+    #             print("KOMO Cost: N/A")
+    #         scene_data = exp_data.get('scene_data', {})
+    #         total_grasps = exp_data.get('total_grasps', [])
+    #         object_grasps = exp_data.get('object_grasps', [])
+    #         successful_grasps = exp_data.get('successful_grasps', 0)
+    #         object_grasps_len_list = [len(grasps) for grasps in object_grasps]
+    #         total_grasps_len_list = [len(grasps) for grasps in total_grasps]
+    #         grasp_success_ratio = successful_grasps / len(total_grasps) if len(total_grasps) > 0 else 0
+    #         object_grasp_ratio = sum(object_grasps_len_list[i]/total_grasps_len_list[i] for i in range(len(total_grasps_len_list))) / len(total_grasps_len_list) if len(total_grasps_len_list) > 0 else 0
+    #         avg_success_rate += grasp_success_ratio / len(self.experiments['experiments'])
+    #         avg_object_grasp_ratio += object_grasp_ratio / len(self.experiments['experiments'])
+    #         print(f"Total Grasps: {total_grasps_len_list}")
+    #         print(f"Object Grasps: {object_grasps_len_list}")
+    #         print(f"Successful Grasps: {successful_grasps} / {len(scene_data)}")
+    #         print(f"Grasp Succes Rate: {grasp_success_ratio}")
+    #         print(f"Object Grasp Ratio : {object_grasp_ratio}")
+    #         if 'inhand_movement' in exp_data:
+    #             print(f"Inhand Movement: {exp_data['inhand_movement']}")
+            
+    #         if scene_data:
+    #             print(f"\nScene Objects: {len(scene_data)} objects")
+    #             for obj_name, obj_data in scene_data.items():
+    #                 print(f"  - {obj_name} (ID: {obj_data['index']})")
+    #         print("-" * 40)
+
+    #     print(f"Avg Grasp Success Rate: {avg_success_rate}")
+    #     print(f"Avg Object Grasp Ratio: {avg_object_grasp_ratio}")
+    def summary(self, verbose=False):
         print(f"--- Summary of {len(self.experiments)} experiments ---")
         print(f"Model: {self.model}")
         print(f"Checkpoint: {self.checkpoint}")
         avg_success_rate = 0
         avg_object_grasp_ratio = 0
+
         for exp_name, exp_data in self.experiments['experiments'].items():
-            print(f"\n{exp_name}")
-            print(f"Inferences: {exp_data.get('num_inferences', 0)}")
-            komo_costs = exp_data.get('komo_cost', [])
-            if komo_costs:
-                # Calculate average costs for sos, eq, and ineq
-                avg_costs = {"sos": 0, "eq": 0, "ineq": 0}
-                cost_counts = {"sos": 0, "eq": 0, "ineq": 0}
-
-                for cost_dict in komo_costs:
-                    for key in ["sos", "eq", "ineq"]:
-                        if key in cost_dict:
-                            avg_costs[key] += cost_dict[key]
-                            cost_counts[key] += 1
-
-                for key in avg_costs:
-                    if cost_counts[key] > 0:
-                        avg_costs[key] /= cost_counts[key]
-
-                print(f"Avg SOS Cost: {avg_costs['sos']:.4f}")
-                print(f"Avg EQ Cost: {avg_costs['eq']:.4f}")
-                print(f"Avg INEQ Cost: {avg_costs['ineq']:.4f}")
-                
-                
-                print(f"Avg KOMO Cost: {avg_costs['sos'] + avg_costs['eq'] + avg_costs['ineq']:.4f}")
-            else:
-                print("KOMO Cost: N/A")
             scene_data = exp_data.get('scene_data', {})
             total_grasps = exp_data.get('total_grasps', [])
             object_grasps = exp_data.get('object_grasps', [])
             successful_grasps = exp_data.get('successful_grasps', 0)
+
             object_grasps_len_list = [len(grasps) for grasps in object_grasps]
             total_grasps_len_list = [len(grasps) for grasps in total_grasps]
             grasp_success_ratio = successful_grasps / len(total_grasps) if len(total_grasps) > 0 else 0
-            object_grasp_ratio = sum(object_grasps_len_list[i]/total_grasps_len_list[i] for i in range(len(total_grasps_len_list))) / len(total_grasps_len_list) if len(total_grasps_len_list) > 0 else 0
+            object_grasp_ratio = (
+                sum(object_grasps_len_list[i] / total_grasps_len_list[i] for i in range(len(total_grasps_len_list)))
+                / len(total_grasps_len_list)
+                if len(total_grasps_len_list) > 0 else 0
+            )
+
             avg_success_rate += grasp_success_ratio / len(self.experiments['experiments'])
             avg_object_grasp_ratio += object_grasp_ratio / len(self.experiments['experiments'])
-            print(f"Total Grasps: {total_grasps_len_list}")
-            print(f"Object Grasps: {object_grasps_len_list}")
-            print(f"Successful Grasps: {successful_grasps} / {len(scene_data)}")
-            print(f"Grasp Succes Rate: {grasp_success_ratio}")
-            print(f"Object Grasp Ratio : {object_grasp_ratio}")
-            if 'inhand_movement' in exp_data:
-                print(f"Inhand Movement: {exp_data['inhand_movement']}")
-            
-            if scene_data:
-                print(f"\nScene Objects: {len(scene_data)} objects")
-                for obj_name, obj_data in scene_data.items():
-                    print(f"  - {obj_name} (ID: {obj_data['index']})")
-            print("-" * 40)
+
+            if verbose:
+                print(f"\n{exp_name}")
+                print(f"Inferences: {exp_data.get('num_inferences', 0)}")
+                komo_costs = exp_data.get('komo_cost', [])
+                if komo_costs:
+                    avg_costs = {"sos": 0, "eq": 0, "ineq": 0}
+                    cost_counts = {"sos": 0, "eq": 0, "ineq": 0}
+                    for cost_dict in komo_costs:
+                        for key in ["sos", "eq", "ineq"]:
+                            if key in cost_dict:
+                                avg_costs[key] += cost_dict[key]
+                                cost_counts[key] += 1
+                    for key in avg_costs:
+                        if cost_counts[key] > 0:
+                            avg_costs[key] /= cost_counts[key]
+                    print(f"Avg SOS Cost: {avg_costs['sos']:.4f}")
+                    print(f"Avg EQ Cost: {avg_costs['eq']:.4f}")
+                    print(f"Avg INEQ Cost: {avg_costs['ineq']:.4f}")
+                    print(f"Avg KOMO Cost: {avg_costs['sos'] + avg_costs['eq'] + avg_costs['ineq']:.4f}")
+                else:
+                    print("KOMO Cost: N/A")
+                print(f"Total Grasps: {total_grasps_len_list}")
+                print(f"Object Grasps: {object_grasps_len_list}")
+                print(f"Successful Grasps: {successful_grasps} / {len(scene_data)}")
+                print(f"Grasp Success Rate: {grasp_success_ratio}")
+                print(f"Object Grasp Ratio: {object_grasp_ratio}")
+                if 'inhand_movement' in exp_data:
+                    print(f"Inhand Movement: {exp_data['inhand_movement']}")
+                if scene_data:
+                    print(f"\nScene Objects: {len(scene_data)} objects")
+                    for obj_name, obj_data in scene_data.items():
+                        print(f"  - {obj_name} (ID: {obj_data['index']})")
+                print("-" * 40)
+
         print(f"Avg Grasp Success Rate: {avg_success_rate}")
         print(f"Avg Object Grasp Ratio: {avg_object_grasp_ratio}")
     def get_experiment_file(self):

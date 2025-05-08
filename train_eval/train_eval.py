@@ -43,7 +43,7 @@ from thesis_experiments.utils.summary import ExperimentLog
 from thesis_experiments.utils.simulator import Simulator
 
 os.environ["PYOPENGL_PLATFORM"] = "egl"
-def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = None):
+def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = None, NAME: str = None):
     print('-'*50)
     print(f'{"-"*10} EVALUATING {MODEL} AT CHECKPOINT  {os.path.basename(MODEL_CKPT)} AT EPOCH {epoch}{"-"*10} ' )
     print('-'*50)
@@ -81,6 +81,9 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
     if model_object and MODEL == 'GSNet':
         model = model_object(ckpt_dir=MODEL_CKPT)
         CKPT_LOG_DIR = os.path.dirname(MODEL_CKPT)
+    elif model_object and MODEL == 'ContactFormer':
+        model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE, name= NAME)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
+        CKPT_LOG_DIR = MODEL_CKPT
     else:
         model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)#model_object(ckpt_dir=os.path.dirname(os.path.dirname(MODEL_CKPT)))
         CKPT_LOG_DIR = MODEL_CKPT
@@ -219,10 +222,10 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
 
 
 
-def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0, CONFIG_FILE: str = None):
+def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0, CONFIG_FILE: str = None, NAME: str = None):
     # Create virtual display
     
-    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch, CONFIG_FILE=CONFIG_FILE)
+    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch, CONFIG_FILE=CONFIG_FILE, NAME=NAME)
     # Stop virtual display  
     
             
@@ -240,12 +243,13 @@ if __name__ == "__main__":
     # MODEL = args.model
     # MODEL_CKPT = args.ckpt
 
-    MODEL = 'GSNet' #'ContactFormer'##
-    MODEL_CKPT = '/home/raphael/thesis/graspness_implementation/checkpoints/retrain-robo-eval/minkuresunet_epoch01.tar' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
-    
+    MODEL = 'ContactFormer' #'ContactFormer'##
+    MODEL_CKPT = '/home/raphael/thesis/contact_former/checkpoints/ptv3-train-eval-debug' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
+    NAME = 'ptv3'
+    CONFIG_FILE = 'ptv3_transformer_config.yaml'
     # sum = Summary.from_pickle('/home/raphael/thesis/graspness_implementation/checkpoints/retrain_1004/train_eval_results/experiment_0.pkl')
     # sum.summary()
-    print(train_eval(MODEL, MODEL_CKPT))
+    print(train_eval(MODEL, MODEL_CKPT,CONFIG_FILE=CONFIG_FILE, NAME=NAME))
 
    
     

@@ -125,11 +125,16 @@ if __name__ == "__main__":
             model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
 
         elif MODEL == "OriginalContactGraspNet":
-            model_object = dynamic_import("ContactGraspNetInference", "tf_contact_grasp_net_inference", MODEL_DIR)
+            model_object = dynamic_import("TFContactGraspNetInferenceWrapper", "tf_cgn_wrapper", MODEL_DIR)
 
-            NotImplementedError("OriginalContactGraspNet is not implemented")
-        if model_object:
+        if model_object and MODEL == 'GSNet':
             model = model_object(ckpt_dir=MODEL_CKPT)
+
+        elif model_object and MODEL == 'ContactFormer' or MODEL == 'ContactGraspNet':
+            model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)
+        else:
+            print(f"Model {MODEL} not found in {MODEL_DIR}")
+            model = model_object()
     else:
         print('running remote inference')
         inference_client = RemoteModelClient()
@@ -267,4 +272,4 @@ if __name__ == "__main__":
         del C 
         time.sleep(2)
         summary.summary()
-    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+    summary.pickle_save(f"grasp_shake_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")

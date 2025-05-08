@@ -105,9 +105,8 @@ def table_clear():
             model_object = dynamic_import("GSNetInference", "gsnet_inference", MODEL_DIR)
 
         elif MODEL == "OriginalContactGraspNet":
-            tf_cgn_predict = dynamic_import("predict", "tf_contact_grasp_net_inference", MODEL_DIR)
+            model_object = dynamic_import("TFContactGraspNetInferenceWrapper", "tf_cgn_wrapper", MODEL_DIR)
 
-            # NotImplementedError("OriginalContactGraspNet is not implemented")
         if model_object and MODEL == 'GSNet':
             model = model_object(ckpt_dir=MODEL_CKPT)
 
@@ -115,6 +114,7 @@ def table_clear():
             model = model_object(ckpt_dir=MODEL_CKPT, config_file=CONFIG_FILE)
         else:
             print(f"Model {MODEL} not found in {MODEL_DIR}")
+            model = model_object()
     else:
         print('running remote inference')
         inference_client = RemoteModelClient()
@@ -246,7 +246,7 @@ def table_clear():
         del C 
         time.sleep(2)
     summary.summary()
-    summary.pickle_save(f"experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+    summary.pickle_save(f"table_clear_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
 
 def headless_table_clear():
     disp = Display(visible=0, size=(1024, 768))

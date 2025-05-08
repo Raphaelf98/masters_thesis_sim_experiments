@@ -59,7 +59,7 @@ class ContactFormerInference:
             conatact_graspnet_model = importlib.util.module_from_spec(spec)
             sys.modules["checkpoiont_model"] = conatact_graspnet_model
             spec.loader.exec_module(conatact_graspnet_model)
-
+            print(f'Using model file: {self.name}')
             if self.name == 'ptv2':
                 self.ContactGraspNet = conatact_graspnet_model.ContactGraspNetPtV2
             elif self.name == 'ptv3':
