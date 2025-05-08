@@ -114,9 +114,9 @@ try:
         try:
             data = pickle.loads(message)
             model_id = data.get("model_id")
-            ckpt_dir = launch_msg.get('ckpt_dir')
-            name = launch_msg.get('name')
-            config_file = launch_msg.get('config_file')
+            ckpt_dir = data.get('ckpt_dir')
+            name = data.get('name')
+            config_file = data.get('config_file')
 
             print(f"[Launcher] Requested model ID: {model_id}")
             if model_id not in MODEL_CONFIGS:
