@@ -24,7 +24,6 @@ context = zmq.Context()
 socket = context.socket(zmq.REP)
 socket.bind(f"tcp://127.0.0.1:{args.port}")
 
-launch_msg = pickle.loads(socket.recv())
 
 
 
