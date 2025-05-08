@@ -1,0 +1,2 @@
+cube_scene: 2x red medium, small green, large turquoise, semi-large yellow
+mixed_1: 

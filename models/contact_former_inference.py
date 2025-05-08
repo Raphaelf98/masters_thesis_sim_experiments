@@ -28,7 +28,7 @@ class ContactFormerInference:
     def __init__(
         self,
         name: str = 'ptv2',
-        ckpt_dir: str = '/home/raphael/thesis/contact_former/checkpoints/ptv2-adam-sa',
+        ckpt_dir: str = '/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-robo-eval',
         np_path: str = '/test_data/7.npy',
         config_file: str = 'transformer_config.yaml',
         K: list[float] = None,

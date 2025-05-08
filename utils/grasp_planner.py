@@ -249,7 +249,22 @@ class GraspPlanner:
         return reply
 
 
+    def homing(self, C,bot,  gripper_position, gripper_quaternion):
+        way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(gripper_quaternion).setPosition(gripper_position)
+        ways = ry.KOMO_ManipulationHelper()
+        ways.setup_sequence(C, 1, 1e-2, 1e-1,True,True, False)
+        ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way1'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
+        ret = ways.solve(0)
+        motion1 = ways.sub_motion(0)
+        ret = motion1.solve(0)
+        path = motion1.path
+        
+        bot.move(path, [self.botop_config['time_approach_motion']])
+        bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
 
+        bot.gripperMove(ry.ArgWord._left) #open
+        bot.wait(C, forKeyPressed=False, forTimeToEnd=False, forGripper=True)
+        return True
     def plan(self, C, grasps, boundary_points=None,  VIEW=False):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
         print(f'Start planning with {len(grasps)} grasps')
@@ -353,7 +368,10 @@ class GraspPlanner:
         
         C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
-        ways.setup_sequence(C, 2, 1e-2, 1e-1,True,True, False)
+        if self.mode == 'real':
+            ways.setup_sequence(C, 2, 1e-2, 1e-1,False,True, False)
+        else:
+            ways.setup_sequence(C, 2, 1e-2, 1e-1,True,True, False)
         #ways.grasp_box(1., 'l_gripper', 'obj', 'l_palm', 'x', .02)
         
         if ry.__version__ == '0.2.9.dev2':
@@ -393,7 +411,7 @@ class GraspPlanner:
         
         return motion1.path, motion2.path
     
-    def table_clear_plan(self, C, grasps, drop_position=None, boundary_points=None, mode_switch_frames=None, VIEW=False):
+    def table_clear_plan(self, C, grasps, drop_position=None, boundary_points=None, mode_switch_frames=None, VIEW=False, real_robot_offset=[0.0, 0.0, 0.0]):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
         if boundary_points is None:
             if len(grasps)>0:
@@ -425,7 +443,7 @@ class GraspPlanner:
         
         way1 = C.addFrame('way1').setShape(ry.ST.marker, [.1]).setQuaternion(QuaternionProduct(grasp_goal.getQuaternion(),quat_trafo)).setPosition(grasp_goal.getPosition())
         
-        goal_grasp = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([0, 0, -grasp['depth']-grasp_offset])
+        goal_grasp = C.addFrame('way2', 'way1').setShape(ry.ST.marker, [.1]).setRelativePosition([real_robot_offset[0], real_robot_offset[1], -grasp['depth']-grasp_offset+real_robot_offset[2]])
         
         way3 = C.addFrame('way3', 'way2').setShape(ry.ST.marker, [.1]).setPosition(drop_position).setQuaternion(getQuaternionFromRotation(180,0,90))
 
@@ -441,7 +459,11 @@ class GraspPlanner:
                 pickle.dump(grasp_dict, f) 
         C.view(VIEW)
         ways = ry.KOMO_ManipulationHelper()
-        ways.setup_sequence(C, 4, 1e-2, 1e-1,True,True, False)
+        if self.mode =="real":
+            ways.setup_sequence(C, 4, 1e-2, 1e-1,False,False, False)
+            print("real robot komo problem")
+        else:
+            ways.setup_sequence(C, 4, 1e-2, 1e-1,True,True, False)
         if ry.__version__ == '0.2.9.dev2':
             ways.komo.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
             ways.komo.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())

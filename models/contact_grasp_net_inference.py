@@ -27,7 +27,7 @@ class ContactGraspNetInference:
     def __init__(
         self,
         name: str = None,
-        ckpt_dir: str = MODEL_DIR,
+        ckpt_dir: str = None,
         np_path: str = '/test_data/7.npy',
         config_file: str = 'config_original.yaml',
         K: list[float]  = None,

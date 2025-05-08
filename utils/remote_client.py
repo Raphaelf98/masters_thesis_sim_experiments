@@ -15,31 +15,60 @@ class RemoteModelClient:
         self.launcher_address = f"tcp://{server_host}:{launcher_port}"
         self.server_host = server_host  # needed to build zmq addresses
 
-    def launch_model_server(self, model_id):
+    # def launch_model_server(self, model_id):
+    #     """
+    #     Ask the launcher to ensure the model is running.
+    #     """
+    #     if model_id == 'OriginalContactGraspNet':
+    #         model_id = 0
+    #     elif model_id == 'GSNet':
+    #         model_id = 1
+    #     elif model_id == 'ContactGraspNet':
+    #         model_id = 2
+    #     elif model_id == 'ContactFormer':
+    #         model_id = 3
+    #     context = zmq.Context()
+    #     socket = context.socket(zmq.REQ)
+    #     socket.connect(self.launcher_address)
+        
+    #     print(f"[Client] Requesting launcher to start model ID {model_id}")
+    #     socket.send(pickle.dumps({'model_id': model_id}))
+    #     response = pickle.loads(socket.recv())
+
+    #     if response.get('status') in ['running', 'already running']:
+    #         print(f"[Client] Launcher reports model {model_id} is ready on port {response['port']}")
+    #     else:
+    #         raise RuntimeError(f"[Client] Failed to launch model {model_id}: {response.get('message')}")
+    def launch_model_server(self, model_id, ckpt_dir=None, name=None, config_file=None):
         """
-        Ask the launcher to ensure the model is running.
+        Ask the launcher to ensure the model is running, with optional arguments.
         """
-        if model_id == 'OriginalContactGraspNet':
-            model_id = 0
-        elif model_id == 'GSNet':
-            model_id = 1
-        elif model_id == 'ContactGraspNet':
-            model_id = 2
-        elif model_id == 'ContactFormer':
-            model_id = 3
+        model_map = {
+            'OriginalContactGraspNet': 0,
+            'GSNet': 1,
+            'ContactGraspNet': 2,
+            'ContactFormer': 3
+        }
+        model_id = model_map.get(model_id, model_id)  # allow numeric or name input
+
         context = zmq.Context()
         socket = context.socket(zmq.REQ)
         socket.connect(self.launcher_address)
-        
+
         print(f"[Client] Requesting launcher to start model ID {model_id}")
-        socket.send(pickle.dumps({'model_id': model_id}))
+        payload = {
+            'model_id': model_id,
+            'ckpt_dir': ckpt_dir,
+            'name': name,
+            'config_file': config_file
+        }
+        socket.send(pickle.dumps(payload))
         response = pickle.loads(socket.recv())
 
         if response.get('status') in ['running', 'already running']:
             print(f"[Client] Launcher reports model {model_id} is ready on port {response['port']}")
         else:
             raise RuntimeError(f"[Client] Failed to launch model {model_id}: {response.get('message')}")
-
     def request_inference(self, model_id, input_pcd, boundary=None):
         """
         Send point cloud to the model-specific port (hardcoded).

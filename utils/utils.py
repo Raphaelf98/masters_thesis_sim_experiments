@@ -13,7 +13,7 @@ import robotic as ry
 import trimesh
 import multiprocessing as mp
 import matplotlib.pyplot as plt
-
+import csv
 
 
 
@@ -490,3 +490,68 @@ def run_with_timeout_thread(func, args=(), kwargs=None, timeout=10):
     if "error" in result:
         raise result["error"]
     return result.get("value", None)
+def crop_points_by_z(points: np.ndarray, z_min: float, z_max: float) -> np.ndarray:
+    """
+    Mask a structured point cloud (H, W, 3) to retain points within a z-range.
+    
+    Args:
+        points (np.ndarray): Structured point cloud of shape (H, W, 3).
+        z_min (float): Minimum z-value to retain.
+        z_max (float): Maximum z-value to retain.
+    
+    Returns:
+        np.ndarray: Masked point cloud of shape (H, W, 3), where points outside the z-range are set to NaN.
+    """
+    assert points.shape[-1] == 3, "Input must be of shape (H, W, 3)"
+    z = points[:, :, 2]
+    mask = (z >= z_min) & (z <= z_max)
+
+    # Create a copy and mask out invalid points
+    cropped = np.full_like(points, np.nan)
+    cropped[mask] = points[mask]
+    return cropped
+
+
+def initialize_or_load_csv(csv_path, scene_name, num_objects):
+    """
+    Initializes a new CSV file with headers or loads existing values for counting.
+
+    Returns:
+        (header_written, counts): whether the header was just written, and a dictionary of counts.
+    """
+    header = ['scene', 'num_objects', 'num_inferences', 'num_grasp_attempts', 'num_successful_grasps']
+    counts = {
+        'scene': scene_name,
+        'num_objects': num_objects,
+        'num_inferences': 0,
+        'num_grasp_attempts': 0,
+        'num_successful_grasps': 0
+    }
+
+    # File does not exist — create and initialize it
+    if not os.path.exists(csv_path):
+        with open(csv_path, 'w', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=header)
+            writer.writeheader()
+            writer.writerow(counts)
+        return True, counts
+
+    # File exists — read the last line to resume counting
+    with open(csv_path, 'r', newline='') as f:
+        reader = list(csv.DictReader(f))
+        if len(reader) > 0:
+            last_entry = reader[-1]
+            counts['num_inferences'] = int(last_entry['num_inferences'])
+            counts['num_grasp_attempts'] = int(last_entry['num_grasp_attempts'])
+            counts['num_successful_grasps'] = int(last_entry['num_successful_grasps'])
+
+    return False, counts
+
+def update_csv(csv_path, counts):
+    """
+    Appends the latest counts as a new row in the CSV file.
+    """
+    header = ['scene', 'num_objects', 'num_inferences', 'num_grasp_attempts', 'num_successful_grasps']
+    with open(csv_path, 'a', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=header)
+        writer.writerow(counts)

@@ -8,12 +8,28 @@ EXPERIMENT:
   max_inference_attempts: 2
   log_dir: log
   run_remote_inference: False
-
+  home_position:
+    - 0.0038932803108106748
+    - 0.24376996353043076
+    - 1.289698499126367
+  home_quaternion: 
+    - -0.2726611489060424
+    - -0.07052702131903946
+    - 0.26629094463416186
+    - -0.921
+  sparsify_point_cloud: False
+  sparsify_point_cloud_pts: 80000
+  sparsify_point_cloud_std: 0.8
+  max_z_range: 0.75
+  gripper_offset:
+    - 0.0
+    - 0.0
+    - 0.01
 VISUALIZATION:
   visualize_candidates_o3d: True
   visualize_best_o3d: False
   visualize_view: False
-
+  komo_view : False
   RAI:
   using_real_robot: False
   robot_scenario: scenarios/pandaSingleTopFrontCam.g

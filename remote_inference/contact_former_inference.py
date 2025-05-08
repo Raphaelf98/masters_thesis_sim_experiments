@@ -11,21 +11,23 @@ sys.path.append(EXPERIMENT_DIR)
 from models.contact_former_inference import ContactFormerInference  # Adjust if needed
 
 
-import zmq
-import pickle
-import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=5555)
 args = parser.parse_args()
 
 context = zmq.Context()
-
 socket = context.socket(zmq.REP)
-# socket.setsockopt(zmq.LINGER, 0) 
 socket.bind(f"tcp://127.0.0.1:{args.port}")
 
-model = ContactFormerInference()
+launch_msg = pickle.loads(socket.recv())
+ckpt_dir = launch_msg.get('ckpt_dir')
+name = launch_msg.get('name')
+config_file = launch_msg.get('config_file')
+
+print(f"[Server] Received launch config: name={name}, ckpt_dir={ckpt_dir}, config_file={config_file}")
+
+model = ContactFormerInference(name=name, ckpt_dir=ckpt_dir, config_file=config_file)
 
 while True:
     request = socket.recv()

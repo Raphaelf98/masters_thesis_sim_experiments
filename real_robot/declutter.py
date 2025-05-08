@@ -12,10 +12,7 @@ import importlib.util
 import time
 from datetime import datetime
 import copy
-import os
-import argparse
-import sys
-
+import csv
 
 import robotic as ry
 REAL_ROBOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +35,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Table Clear Experiment')
     parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
                         help='Model to use for training and evaluation')
+    parser.add_argument('--name', type=str, default='ptv2', choices=['ptv2', 'ptv3'],
+                        help='Model to use for training and evaluation')
     parser.add_argument('--ckpt', type=str, required=True,
                         help='Path to model checkpoint')
     parser.add_argument('--config_file', type=str, required=True,
@@ -46,6 +45,10 @@ if __name__ == "__main__":
                         help='Results directory to save the results')
     parser.add_argument('--exp_tag', type=str, default='',
                         help='Tag for results directory')
+    # parser.add_argument('--scene', type=str, required=True, help='Scene name or ID')
+    # parser.add_argument('--num_objects', type=int, required=True, help='Number of objects in the scene')
+    # parser.add_argument('--csv_path', type=str, required=True, help='Path to output CSV file')
+
     FLAGS = parser.parse_args()
     CONFIG = load_config(os.path.join(REAL_ROBOT_DIR,"real_robot.yaml"))
 
@@ -54,17 +57,32 @@ if __name__ == "__main__":
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
+    NAME = FLAGS.name # only applies for transformer
+
+    # SCENE_NAME = FLAGS.scene
+    # NUM_OBJECTS = FLAGS.num_objects
+    # CSV_PATH = FLAGS.csv_path
+    scene_name = "debug_scene"
+    num_objects = 4
+    csv_path = "/home/raphael/thesis_experiments/real_robot/GSNet/results"
+    # scene_name = CONFIG['EXPERIMENT']['scene']
+    # num_objects = CONFIG['EXPERIMENT']['num_objects']
+    csv_path = os.path.join(csv_path, f"{scene_name}_results.csv")
+    _, experiment_counts = initialize_or_load_csv(csv_path, scene_name, num_objects)
+
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
 
     EXPERIMENT = CONFIG['EXPERIMENT']
 
-    
+    home_position = np.array(EXPERIMENT['home_position'])
+    home_quaternion = np.array(EXPERIMENT['home_quaternion'])
+    gripper_offset = np.array(EXPERIMENT['gripper_offset'])
     print('running remote inference')
     inference_client = RemoteModelClient()
         
-    inference_client.launch_model_server(MODEL)
+    inference_client.launch_model_server(MODEL, ckpt_dir=MODEL_CKPT, name=NAME, config_file=CONFIG_FILE)
     print(f'{ry.compiled()} Version {ry.__version__}')
 
     C = ry.Config()
@@ -72,9 +90,10 @@ if __name__ == "__main__":
     C.view(False, 'this is your workspace data structure C -- NOT THE SIMULTATION')
     bot = ry.BotOp(C, useRealRobot=True)
     bot.sync(C)
-    # bot.home(C)
-    bot.wait(C, forKeyPressed=False, forTimeToEnd=True)
+    
+
     planner = GraspPlanner(C,CONFIG, log = None, MODEL=MODEL, mode='real' )
+    planner.homing(C, bot, home_position, home_quaternion)
     planner.opti_track_calibrate(C)
 
 
@@ -84,10 +103,11 @@ if __name__ == "__main__":
     while bot.getKeyPressed()!=ord('q'):
         image, depth, points  = bot.getImageDepthPcl("realsense_cam_trans")
         pcloud=convert_to_set(points)
-        
-        if bot.getKeyPressed()==ord('f') or filtered:
+        if EXPERIMENT['max_z_range']:
+            points= crop_points_by_z(points, z_min=0.1, z_max=EXPERIMENT['max_z_range'])
+        if EXPERIMENT['sparsify_point_cloud'] or filtered:
             filtered= True
-            _, points= convert_to_set_with_sparsification(points,num_samples=20000,std_ratio=0.4, visualize=False)
+            _, points= convert_to_set_with_sparsification(points,num_samples=EXPERIMENT['sparsify_point_cloud_pts'],std_ratio=EXPERIMENT['sparsify_point_cloud_std'], visualize=False)
             pcloud=convert_to_set(points)
 
         pcl.setPointCloud(points, image)
@@ -97,7 +117,9 @@ if __name__ == "__main__":
 
         if bot.getKeyPressed()==ord('i'):
             print("Running Inference")
-            
+            experiment_counts['num_inferences'] += 1
+            # your inference logic ...
+            update_csv(csv_path, experiment_counts)
             #pcl.setPointCloud(masked_depth, image)
             print('running remote inference')
             grasps,_ = inference_client.request_inference(MODEL, pcloud)
@@ -110,7 +132,7 @@ if __name__ == "__main__":
                     continue
             else:
                 print("Grasps found")
-                path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points)
+                path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points, real_robot_offset=gripper_offset)
 
             if path1 is None or path2 is None or path3 is None or path4 is None:
                 print('No path found')
@@ -124,11 +146,19 @@ if __name__ == "__main__":
             if path1 is None:
                 print("grasping not possible")
             else:
+                experiment_counts['num_grasp_attempts'] += 1
+                # your grasp logic ...
+                update_csv(csv_path, experiment_counts)
                 print("Executing Grasp")
                 # robot_grasp(C,path, back_path)
                 planner.execute_table_clear(C, bot, path1, path2, path3, path4)
+                planner.execute_table_drop(C, bot,  path4)
 
-
+        if bot.getKeyPressed()==ord('s'):
+            print("Logging grasp success")
+           
+            experiment_counts['num_successful_grasps'] += 1
+            update_csv(csv_path, experiment_counts)
         C.view(True)
 
     del C
