@@ -17,6 +17,9 @@ import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=6002)
 parser.add_argument('--ckpt_dir', default='/home/raphael/thesis/contact_graspnet/checkpoints/scene_test_2048_bs3_hor_sigma_001', help='Log dir [default: checkpoints/scene_test_2048_bs3_hor_sigma_001]')
+parser.add_argument('--port', type=int, default=5555)
+parser.add_argument('--name', type=str, default="noname")
+parser.add_argument('--config_file', type=str, default="no config")
 args = parser.parse_args()
 
 context = zmq.Context()
