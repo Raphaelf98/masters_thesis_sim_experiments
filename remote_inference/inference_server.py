@@ -24,7 +24,7 @@ LAUNCHER_PORT = 5555
 context = zmq.Context()
 socket = context.socket(zmq.REP)
 socket.bind(f"tcp://127.0.0.1:{LAUNCHER_PORT}")
-
+env_vars["PYTHONUNBUFFERED"] = "1"
 running_processes = {}
 current_model_id = None
 
@@ -88,7 +88,8 @@ def launch_model(model_id,ckpt_dir,name, config_file,  env, script, port):
                 stderr=subprocess.STDOUT,
                 text=True,
                 bufsize=1,
-                preexec_fn=os.setsid
+                preexec_fn=os.setsid,
+                 env=env_vars
             )
             running_processes[model_id] = proc
             print(f"[Launcher] Model ID {model_id} launched with PID {proc.pid}")

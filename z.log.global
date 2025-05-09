@@ -1,5 +1,5 @@
 ** compiled at:     Jan 31 2025 16:37:40
-** execution start: 2025-05-09 18:45:49:228774
+** execution start: 2025-05-09 18:54:14:497439
 graph.cpp:initParameters:1511(3) opening config file 'rai.cfg'
 graph.cpp:initParameters:1516(3)  - success
 graph.cpp:initParameters:1524(3) opening base config file '/home/raphael/git/robotic/rai/../local.cfg'
@@ -77,7 +77,6 @@ optitrack.cpp:pull:60(0) WARNING: optitrack_baseFrame not set - using non-calibr
 optitrack.cpp:pull:72(0) creating new frame 'blue_block'
 optitrack.cpp:pull:72(0) creating new frame 'panda_marker_frame'
 optitrack.cpp:pull:72(0) creating new frame 'realsense_cam'
-optitrack.cpp:poseFilter:24(-1) rejecting jumping optitrack signal! err:0.000153114 0.999166
 kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
 kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
 RealSenseThread.cpp:open:79(1) sensor Stereo Module
@@ -88,9 +87,9 @@ RealSenseThread.cpp:open:84(1)   option Visual Preset=0  (Advanced-Mode Preset) 
 RealSenseThread.cpp:open:84(1)   option Laser Power=150  (Manual laser power in mw. applicable only when laser power mode is set to Manual)  [0,360]
 RealSenseThread.cpp:open:84(1)   option Emitter Enabled=1  (Emitter select, 0-disable all emitters, 1-enable laser, 2-enable laser auto (opt), 3-enable LED (opt))  [0,2]
 RealSenseThread.cpp:open:84(1)   option Frames Queue Size=16  (Max number of frames you can hold at a given time. Increasing this number will reduce frame drops but increase latency, and vice versa)  [0,32]
-RealSenseThread.cpp:open:84(1)   option Asic Temperature=35  (Current Asic Temperature (degree celsius))  [-40,125]
+RealSenseThread.cpp:open:84(1)   option Asic Temperature=31  (Current Asic Temperature (degree celsius))  [-40,125]
 RealSenseThread.cpp:open:84(1)   option Error Polling Enabled=1  (Enable / disable polling of camera internal errors)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Projector Temperature=32  (Current Projector Temperature (degree celsius))  [-40,125]
+RealSenseThread.cpp:open:84(1)   option Projector Temperature=28  (Current Projector Temperature (degree celsius))  [-40,125]
 RealSenseThread.cpp:open:84(1)   option Output Trigger Enabled=0  (Generate trigger from the camera to external device once per frame)  [0,1]
 RealSenseThread.cpp:open:84(1)   option Depth Units=0.001  (Number of meters represented by a single depth unit)  [1e-06,0.01]
 RealSenseThread.cpp:open:84(1)   option Stereo Baseline=49.893  (Distance in mm between the stereo imagers)  [49.893,49.893]
