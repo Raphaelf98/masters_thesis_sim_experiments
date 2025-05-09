@@ -202,7 +202,6 @@ def pick_drop():
             bot.sync(C, 2)
         
         for i in range(CONFIG['EXPERIMENT']['max_num_picks']):
-            C.view(not RUN_HEADLESS)
             if not SIM:
                 bot = ry.BotOp(C, useRealRobot=False)
                 bot.sync(C, 2)

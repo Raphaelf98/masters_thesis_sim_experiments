@@ -56,7 +56,7 @@ SCENES:
         idx: 31
         scale: 0.2
         rotation: [90, 90, 90]
-        
+
     scene2a:
       obj_box1:
         idx: 31
@@ -235,6 +235,7 @@ SCENES:
         idx: 67
         scale: 0.3
         rotation: [90, 90, 0]
+
     scene5b:
       obj_table:
         idx: 504
@@ -256,13 +257,12 @@ SCENES:
         idx: 500
         scale: 0.1
         rotation: [0, 0, 0]
-    obj_vasehex:
+      obj_vasehex:
         idx: 65
         scale: 0.25
         rotation: [0, 0, 0]
 
     scene6a:
-      
       obj_bottlesauce:
         idx: 64
         scale: 0.25
