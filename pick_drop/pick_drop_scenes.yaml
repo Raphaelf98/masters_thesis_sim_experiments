@@ -65,7 +65,7 @@ SCENES:
   
    
 OBJECTS:
-  object_workspace_ratio: 0.15
+  object_workspace_ratio:
   load_true_mass: True
   scale_mass: True
   default_mass: 0.1

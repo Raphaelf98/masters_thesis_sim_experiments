@@ -240,7 +240,7 @@ def pick_drop():
                 if not grasps_exist(grasps, experiment_log, CONFIG, i):
                     continue
 
-                path, back_path = planner.pick_drop_plan(C,grasps, boundary_points=boundary_points, drop_point=CONFIG['EXPERIMENT']['drop_point'], VIEW=not RUN_HEADLESS)
+                path, back_path = planner.pick_drop_plan(C,grasps, boundary_points=boundary_points, drop_point=CONFIG['EXPERIMENT']['drop_point'])
                 found_valid_paths = paths_valid(grasps, [path, back_path], i)
                 if found_valid_paths:
                     break
