@@ -31,7 +31,7 @@ except zmq.ZMQError as e:
 try:
     
     model = GSNetInference() 
-
+    raise "model initialized"
     print("[Server] GSNetInference model initialized.")
 except Exception as e:
     print(f"[ERROR] Failed to initialize GSNetInference model: {e}")
