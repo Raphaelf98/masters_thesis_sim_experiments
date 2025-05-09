@@ -13,6 +13,9 @@ from models.gsnet_inference import GSNetInference  # Adjust if needed
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=5555)
+parser.add_argument('--name', type=str, default="noname")
+parser.add_argument('--ckpt_dir', type=str, default="no ckpt")
+parser.add_argument('--config_file', type=str, default="no config")
 args = parser.parse_args()
 
 context = zmq.Context()

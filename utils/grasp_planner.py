@@ -422,6 +422,7 @@ class GraspPlanner:
                 return None, None,None, None
         else:
             grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+            
             if grasp is None:
                 print("No grasps in grasps")
                 return None, None,None, None
@@ -430,6 +431,7 @@ class GraspPlanner:
             cam = 'topCamera'
             C.addFrame('boundary', cam).setPointCloud(boundary_points, [0,250,0])
         elif self.mode == 'real':
+            C.addFrame('boundary', 'realsense_cam_trans').setPointCloud(boundary_points, [0,250,0])
             cam = "realsense_cam_trans"
         else:
             print("No valid mode set.")

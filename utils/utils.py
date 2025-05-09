@@ -65,58 +65,67 @@ def remove_boundary_points( points):
         right_column = points[:, -1]
         boundary = np.concatenate((top_row, bottom_row, left_column, right_column ))
         return boundary
+
 def convert_to_set(points):
     point_set = []
-    for  i,point_row in enumerate(points):
-        for j,point in enumerate(point_row):
-            point_set.append(point)
+    for i, point_row in enumerate(points):
+        for j, point in enumerate(point_row):
+            if not np.isnan(point).any():
+                point_set.append(point)
     return np.array(point_set)
 def convert_to_set_with_sparsification(points, num_samples=None, std_ratio=0.5, visualize=False):
     """
     Flatten a 2D array of points into a set and sparsify it using a Gaussian distribution
-    centered in the image. Also returns a new (H, W, 3) array with zeros where no sample is drawn.
-
+    centered in the image. Handles NaNs by skipping them during sampling.
+    
     Args:
         points: A (H, W, 3) array or list of points.
-        num_samples: Number of points to sample. If None, keep all points.
+        num_samples: Number of points to sample. If None, keep all valid points.
         std_ratio: Standard deviation relative to image dimensions. Smaller = tighter sampling.
         visualize: If True, plot before and after sparsification.
 
     Returns:
         sampled_points: (N, 3) NumPy array of sampled points.
-        masked_points_2d: (H, W, 3) NumPy array with points zeroed out where not sampled.
+        masked_points_3d: (H, W, 3) NumPy array with points zeroed out where not sampled or NaN.
     """
     points = np.array(points)
     H, W = points.shape[:2]
-    flattened_points = points.reshape(-1, points.shape[-1])
+    flattened_points = points.reshape(-1, 3)
 
-    # Create normalized coordinate grid
+    # Identify valid (non-NaN) points
+    valid_mask = ~np.isnan(flattened_points).any(axis=1)
+    valid_points = flattened_points[valid_mask]
+
+    # Create normalized coordinate grid and match it to flattened array
     y_coords, x_coords = np.meshgrid(np.linspace(-1, 1, H), np.linspace(-1, 1, W), indexing='ij')
     coords = np.stack((y_coords, x_coords), axis=-1).reshape(-1, 2)
+    valid_coords = coords[valid_mask]
 
-    # Compute Gaussian likelihoods
+    # Compute Gaussian likelihoods over valid points
     sigma = std_ratio
-    center_probs = np.exp(-(coords[:, 0]**2 + coords[:, 1]**2) / (2 * sigma**2))
+    center_probs = np.exp(-(valid_coords[:, 0]**2 + valid_coords[:, 1]**2) / (2 * sigma**2))
     center_probs /= center_probs.sum()
 
-    if num_samples is None or num_samples > len(flattened_points):
-        num_samples = len(flattened_points)
+    if num_samples is None or num_samples > len(valid_points):
+        num_samples = len(valid_points)
 
-    sampled_indices = np.random.choice(len(flattened_points), size=num_samples, replace=False, p=center_probs)
-    sampled_points = flattened_points[sampled_indices]
+    sampled_indices = np.random.choice(len(valid_points), size=num_samples, replace=False, p=center_probs)
+    sampled_points = valid_points[sampled_indices]
 
-    # Create a masked points 2D array
+    # Build masked 3D output array
     masked_points_flat = np.zeros_like(flattened_points)
-    masked_points_flat[sampled_indices] = flattened_points[sampled_indices]
-    masked_points_3d = masked_points_flat.reshape(H, W, -1)
+    valid_indices = np.where(valid_mask)[0]
+    sampled_flat_indices = valid_indices[sampled_indices]
+    masked_points_flat[sampled_flat_indices] = flattened_points[sampled_flat_indices]
+    masked_points_3d = masked_points_flat.reshape(H, W, 3)
 
     if visualize:
         fig, axes = plt.subplots(1, 2, figsize=(12, 6))
-        axes[0].imshow(points[..., 2], cmap='viridis')
+        axes[0].imshow(np.nan_to_num(points[..., 2], nan=0), cmap='viridis')
         axes[0].set_title('Original Depth Map')
         axes[0].invert_yaxis()
 
-        axes[1].imshow(masked_points_2d[..., 2], cmap='viridis')
+        axes[1].imshow(masked_points_3d[..., 2], cmap='viridis')
         axes[1].set_title('Masked Depth Map (Sparse)')
         axes[1].invert_yaxis()
 
@@ -490,28 +499,72 @@ def run_with_timeout_thread(func, args=(), kwargs=None, timeout=10):
     if "error" in result:
         raise result["error"]
     return result.get("value", None)
-def crop_points_by_z(points: np.ndarray, z_min: float, z_max: float) -> np.ndarray:
+def crop_points_by_z(points: np.ndarray, z_min: float, z_max: float,
+                     x_min: int = None, x_max: int = None,
+                     y_min: int = None, y_max: int = None) -> np.ndarray:
     """
-    Mask a structured point cloud (H, W, 3) to retain points within a z-range.
-    
+    Mask a structured point cloud (H, W, 3) to retain points within a z-range
+    and optionally within an (x, y) bounding box in image coordinates.
+
     Args:
         points (np.ndarray): Structured point cloud of shape (H, W, 3).
         z_min (float): Minimum z-value to retain.
         z_max (float): Maximum z-value to retain.
-    
+        min_x (int, optional): Minimum x (column) index to retain.
+        max_x (int, optional): Maximum x (column) index to retain.
+        min_y (int, optional): Minimum y (row) index to retain.
+        max_y (int, optional): Maximum y (row) index to retain.
+
     Returns:
-        np.ndarray: Masked point cloud of shape (H, W, 3), where points outside the z-range are set to NaN.
+        np.ndarray: Masked point cloud of shape (H, W, 3), where points outside the range are set to NaN.
     """
-    assert points.shape[-1] == 3, "Input must be of shape (H, W, 3)"
+    assert points.shape[-1] == 3, "Expected input of shape (H, W, 3)"
+
+    x = points[:, :, 0]
+    y = points[:, :, 1]
     z = points[:, :, 2]
+
     mask = (z >= z_min) & (z <= z_max)
 
-    # Create a copy and mask out invalid points
+    if x_min is not None:
+        mask &= (x >= x_min)
+    if x_max is not None:
+        mask &= (x <= x_max)
+    if y_min is not None:
+        mask &= (y >= y_min)
+    if y_max is not None:
+        mask &= (y <= y_max)
+
     cropped = np.full_like(points, np.nan)
     cropped[mask] = points[mask]
     return cropped
 
 
+def crop_point_cloud_by_percent(points: np.ndarray, crop_x: float = 0.0, crop_y: float = 0.0) -> np.ndarray:
+    """
+    Crop a structured point cloud (H, W, 3) by a percentage in the x (width) and y (height) directions,
+    trimming equally from both sides.
+
+    Args:
+        points (np.ndarray): Structured point cloud of shape (H, W, 3).
+        crop_x (float): Fraction to crop from width (e.g., 0.2 removes 10% from left and right).
+        crop_y (float): Fraction to crop from height (e.g., 0.2 removes 10% from top and bottom).
+
+    Returns:
+        np.ndarray: Cropped point cloud of shape (new_H, new_W, 3).
+    """
+    assert points.ndim == 3 and points.shape[2] == 3, "Input must be of shape (H, W, 3)"
+    H, W, _ = points.shape
+
+    crop_px_x = int(W * crop_x / 2)
+    crop_px_y = int(H * crop_y / 2)
+
+    x_start = crop_px_x
+    x_end = W - crop_px_x
+    y_start = crop_px_y
+    y_end = H - crop_px_y
+
+    return points[y_start:y_end, x_start:x_end, :]
 def initialize_or_load_csv(csv_path, scene_name, num_objects):
     """
     Initializes a new CSV file with headers or loads existing values for counting.

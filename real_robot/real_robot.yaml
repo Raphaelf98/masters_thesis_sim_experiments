@@ -17,14 +17,17 @@ EXPERIMENT:
     - -0.07052702131903946
     - 0.26629094463416186
     - -0.921
-  sparsify_point_cloud: False
+  sparsify_point_cloud: True
   sparsify_point_cloud_pts: 80000
   sparsify_point_cloud_std: 0.8
-  max_z_range: 0.75
+  max_z_range: #0.7
   gripper_offset:
     - 0.0
     - 0.0
-    - 0.01
+    - -0.00
+  fov_crop:
+    horizontal: 0.2
+    vertical: 0.25
 VISUALIZATION:
   visualize_candidates_o3d: True
   visualize_best_o3d: False

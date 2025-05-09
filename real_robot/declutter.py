@@ -35,7 +35,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Table Clear Experiment')
     parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
                         help='Model to use for training and evaluation')
-    parser.add_argument('--name', type=str, default='ptv2', choices=['ptv2', 'ptv3'],
+    parser.add_argument('--name', type=str, default='ptv2', choices=['ptv2', 'ptv3', '.'],
                         help='Model to use for training and evaluation')
     parser.add_argument('--ckpt', type=str, required=True,
                         help='Path to model checkpoint')
@@ -99,19 +99,23 @@ if __name__ == "__main__":
 
     pcl = C.addFrame('pcl', "realsense_cam_trans")
     drop = C.addFrame('drop' ).setShape(ry.ST.marker, [.1]).setPosition(EXPERIMENT['drop_position'])#.setRelativeRotationMatrix(grasp["rotation"])
-    filtered = False
+    
     while bot.getKeyPressed()!=ord('q'):
         image, depth, points  = bot.getImageDepthPcl("realsense_cam_trans")
-        pcloud=convert_to_set(points)
+        
         if EXPERIMENT['max_z_range']:
             points= crop_points_by_z(points, z_min=0.1, z_max=EXPERIMENT['max_z_range'])
-        if EXPERIMENT['sparsify_point_cloud'] or filtered:
-            filtered= True
-            _, points= convert_to_set_with_sparsification(points,num_samples=EXPERIMENT['sparsify_point_cloud_pts'],std_ratio=EXPERIMENT['sparsify_point_cloud_std'], visualize=False)
-            pcloud=convert_to_set(points)
 
+        if EXPERIMENT['fov_crop']:
+            points = crop_point_cloud_by_percent(points, EXPERIMENT['fov_crop']['horizontal'],EXPERIMENT['fov_crop']['vertical'])
+            image = crop_point_cloud_by_percent(image, EXPERIMENT['fov_crop']['horizontal'],EXPERIMENT['fov_crop']['vertical'])
+        if EXPERIMENT['sparsify_point_cloud']:
+            
+            _, points= convert_to_set_with_sparsification(points,num_samples=EXPERIMENT['sparsify_point_cloud_pts'],std_ratio=EXPERIMENT['sparsify_point_cloud_std'], visualize=False)
+            # pcloud=convert_to_set(points)
+        pcloud=convert_to_set(points)
         pcl.setPointCloud(points, image)
-        boundary_points = None #remove_boundary_points(points)
+        boundary_points = remove_boundary_points(points)
         #pcl.setColor([1,0,0])
         bot.sync(C, .1)
 
