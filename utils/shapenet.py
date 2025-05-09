@@ -809,6 +809,7 @@ class ShapenetSceneBuilder:
                 f.setMass(mass,self.inertias[object_idx])
                 f.setPosition(self.placed_positions[object_idx])
                 f.setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
+                # f.setContact(1)
                 f.convertDecomposedShapeToChildFrames()
                 
                 attr = f.getAttributes()#   

@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt /home/raphael/thesis/contact_former/checkpoints/ptv2-revised-robo-eval \
   --config transformer_config.yaml \
   --exp_tag CFSA \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2SA/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2SA/results\
+  --gpu 1 

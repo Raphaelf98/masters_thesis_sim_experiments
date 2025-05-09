@@ -6,7 +6,7 @@
 EXPERIMENT:
   name: table_clear
   scene_path: table_clear/table_clear_scenes.yaml
-  drop_position: [0.7, -.25, 1.0]
+  drop_position: [0.8, -.35, 1.0]
   success_threshold: 0.20
   extra_grasp_attempts: 0
   max_inference_attempts: 2

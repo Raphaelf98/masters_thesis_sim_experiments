@@ -157,7 +157,7 @@ class Summary:
 
             avg_success_rate += grasp_success_ratio / len(self.experiments['experiments'])
             avg_object_grasp_ratio += object_grasp_ratio / len(self.experiments['experiments'])
-
+            acc_inhhand_movement = 0
             if verbose:
                 print(f"\n{exp_name}")
                 print(f"Inferences: {exp_data.get('num_inferences', 0)}")
@@ -186,6 +186,7 @@ class Summary:
                 print(f"Object Grasp Ratio: {object_grasp_ratio}")
                 if 'inhand_movement' in exp_data:
                     print(f"Inhand Movement: {exp_data['inhand_movement']}")
+                    acc_inhhand_movement += exp_data['inhand_movement'] 
                 if scene_data:
                     print(f"\nScene Objects: {len(scene_data)} objects")
                     for obj_name, obj_data in scene_data.items():
@@ -194,6 +195,8 @@ class Summary:
 
         print(f"Avg Grasp Success Rate: {avg_success_rate}")
         print(f"Avg Object Grasp Ratio: {avg_object_grasp_ratio}")
+        if acc_inhhand_movement > 0:
+            print(f"Acc Inhand Movement: {acc_inhhand_movement}")
     def get_experiment_file(self):
         return f"{self.model}_{self.checkpoint}_{datetime.now().strftime('%Y%m%d_%H')}.pkl"
     

@@ -13,7 +13,7 @@ VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False
   visualize_view: False
-  run_headless: True
+  run_headless: False
   komo_view : False
 RAI:
   using_real_robot: False
@@ -36,7 +36,7 @@ PHYSX:
   gripperKd: 100.0
 SIMULATOR:
   tau: 5e-4
-  run_realtime_simulation: True
+  run_realtime_simulation: False
 BOTSIM:
   verbose: 0
 SEED: 100

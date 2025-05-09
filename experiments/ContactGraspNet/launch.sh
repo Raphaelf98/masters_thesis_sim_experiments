@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt "/home/raphael/thesis/contact_graspnet_pt/checkpoints/robo-eval-backup" \
   --config "config_original.yaml" \
   --exp_tag CGN \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNet/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNet/results\
+  --gpu 2

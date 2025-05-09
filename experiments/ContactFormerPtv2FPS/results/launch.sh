@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt /home/raphael/thesis/contact_former/checkpoints/ptv2-revised-robo-eval-fps \
   --config transformer_config_fps.yaml \
   --exp_tag CFPFS \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2FPS/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2FPS/results\
+  --gpu 1 

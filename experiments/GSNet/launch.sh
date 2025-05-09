@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt "/home/raphael/thesis/graspness_implementation/log/log_kn/minkuresunet_epoch10.tar" \
   --config "." \
   --exp_tag GSNet \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/GSNet/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/GSNet/results\
+  --gpu 1 

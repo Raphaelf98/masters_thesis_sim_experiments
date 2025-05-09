@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import importlib.util
 import time
+from pyvirtualdisplay import Display
 
 from datetime import datetime
 import os
@@ -24,6 +25,7 @@ EXPERIMENT_DIR = os.path.dirname(GRASP_SHAKE_DIR)
 MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
 DATA_PATH = os.path.join(EXPERIMENT_DIR, "shapenet/models")
 
+
 sys.path.append(EXPERIMENT_DIR)
 sys.path.append(os.path.dirname(EXPERIMENT_DIR))
 
@@ -35,11 +37,13 @@ from utils.summary import ExperimentLog
 from utils.remote_client import RemoteModelClient
 from utils.simulator import Simulator
 
-
-def grasps_exist(grasps, experiment_log, CONFIG):
+   
+CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_experiment.yaml"))
+RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
+def grasps_exist(grasps, experiment_log, CONFIG, counter):
     if len(grasps)==0:
         print("No grasps found")
-        if i==CONFIG['EXPERIMENT']['max_inference_attempts']-1:
+        if counter==CONFIG['EXPERIMENT']['max_inference_attempts']-1:
             print("No grasps found after max attempts")
             experiment_log.log_successful_grasps(0)
             experiment_log.log_grasps([], [], 0)
@@ -52,7 +56,7 @@ def grasps_exist(grasps, experiment_log, CONFIG):
         return True
 def paths_valid(grasps, paths, counter):
     if paths is None or any(p is None for p in paths) or len(paths)==0:
-        if i == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
+        if counter == CONFIG['EXPERIMENT']['max_num_picks'] - 1:
             print("No grasps/paths for object found, switching objects .. ")
         else:        
             print("No grasps/paths for object found, regenerate pointcloud .. ") 
@@ -67,7 +71,7 @@ def set_ry_params(PHYSIX, BOTSIM):
     ry.params_add(BOTSIM)
     ry.params_print()
 
-if __name__ == "__main__":
+def grasp_shake():
     parser = argparse.ArgumentParser(description='Table Clear Experiment')
     parser.add_argument('--model', type=str, default='GSNet', choices=['GSNet', 'ContactGraspNet', 'ContactFormer', 'OriginalContactGraspNet'],
                         help='Model to use for training and evaluation')
@@ -87,7 +91,6 @@ if __name__ == "__main__":
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
 
-    CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"grasp_shake_scenes.yaml"))
     
     SIM = CONFIG['EXPERIMENT']['run_as_simulation']
@@ -229,7 +232,7 @@ if __name__ == "__main__":
                 if VISUALIZE_BEST:
                     o3d_visualize(grasps[0], pcl)
 
-                if not grasps_exist(grasps, experiment_log, CONFIG):
+                if not grasps_exist(grasps, experiment_log, CONFIG, i):
                     continue
 
                 paths = planner.grasp_shake_plan(C, grasps, boundary_points=boundary_points, shake_plan=EXPERIMENT_CONFIG['shake_plan'])
@@ -273,3 +276,14 @@ if __name__ == "__main__":
         time.sleep(2)
         summary.summary()
     summary.pickle_save(f"grasp_shake_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+
+def headless_grasp_shake():
+    disp = Display(visible=0, size=(1024, 768))
+    disp.start()
+    grasp_shake()
+    disp.stop()
+if __name__ == "__main__":
+    if RUN_HEADLESS:
+        headless_grasp_shake()
+    else:
+        grasp_shake()

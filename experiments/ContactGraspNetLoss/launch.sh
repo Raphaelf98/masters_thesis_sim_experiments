@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt "/home/raphael/thesis/contact_graspnet_pt/checkpoints/robo-eval-loss" \
   --config "config_original_surf_loss.yaml" \
   --exp_tag CGN \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNetLoss/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNetLoss/results\
+  --gpu 1 

@@ -669,8 +669,8 @@ class GraspPlanner:
     def sim_execute_table_clears(self, sim:Simulator, path1, path2,path3):
         sim.run_trajectory(path1)
         sim.close_gripper()
-        sim.run_trajectory(path2)
-        sim.run_trajectory(path3)
+        sim.run_trajectory(path2, 3)
+        sim.run_trajectory(path3, 3)
         
     def sim_execute_table_drop(self, sim:Simulator, path4):
         sim.open_gripper()

@@ -17,7 +17,9 @@ MODEL_CONFIGS = {
     2: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_grasp_net_inference.py', 5558),
     3: ('contact_former', '/home/raphael/thesis/thesis_experiments/remote_inference/contact_former_inference.py', 5559),
 }
-
+GPU = "1" 
+env_vars = os.environ.copy()
+env_vars["CUDA_VISIBLE_DEVICES"] = GPU 
 LAUNCHER_PORT = 5555
 context = zmq.Context()
 socket = context.socket(zmq.REP)

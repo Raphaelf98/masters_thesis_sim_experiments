@@ -11,61 +11,114 @@ SETTINGS:
     - 0.0
 SCENES:
   evaluation:
-     # scene1:
-      #   mug:
-      #     idx: 180
-      #     scale: 1.0
-      #     rotation: [90, 0, 0]
-      # scene2:
-      #   obj_rubcube:
-      #     idx: 93
-      #     scale: 0.2
-      #     rotation: [0, 0, 0]
-      # scene3:
-      #   obj_banana:
-      #     idx: 831
-      #     scale: 1
-      #     rotation: [0, 0, 0]
-      # scene4:
-      #   obj_microscope:
-      #     idx: 138
-      #     scale: 0.5
-      #     rotation: [0, 0, 0]
-      scene5:
-        obj_box1:
-          idx: 31
-          scale: 0.6
-          rotation: [90, 90, 90]
-      # scene6:
-      #   obj_statue:
-      #     idx: 492
-      #     scale: 0.2
-      #     rotation: [0, 180, 0]
-      scene7:
-        obj_soapbottle:
-          idx: 14
+    scene1:
+       mug:
+         idx: 180
+         scale: 1.0
+         rotation: [90, 0, 0]
+    scene2:
+      obj_rubcube:
+        idx: 93
+        scale: 0.4
+        rotation: [0, 0, 0]
+    scene3:
+      obj_banana:
+        idx: 831
+        scale: 1
+        rotation: [0, 0, 0]
+    scene4:
+      obj_microscope:
+        idx: 138
+        scale: 0.5
+        rotation: [0, 0, 0]
+    scene5:
+      obj_box1:
+        idx: 31
+        scale: 0.6
+        rotation: [90, 90, 90]
+    scene6:
+      obj_statue:
+        idx: 492
+        scale: 0.2
+        rotation: [0, 180, 0]
+    scene7:
+      obj_soapbottle:
+        idx: 14
+        scale: 0.3
+        rotation: [0, 0, 0]
+    scene8:
+      obj_roundbottle:
+        idx: 130
+        scale: 0.3
+        rotation: [0, 0, 0]
+    scene9:
+      obj_cube2:
+        idx: 836
+        scale: 0.3
+        rotation: [0, 0, 0]
+    scene10:
+       obj_lamp:
+         idx: 1
+         scale: 1.4
+         rotation: [0, 0, 0]
+    scene11:
+      obj_box2:
+          idx: 67
           scale: 0.3
-          rotation: [0, 0, 0]
-      # scene8:
-      #   obj_roundbottle:
-      #     idx: 130
-      #     scale: 0.3
-      #     rotation: [0, 0, 0]
-      # scene9:
-      #   obj_cube2:
-      #     idx: 836
-      #     scale: 0.3
-      #     rotation: [0, 0, 0]
-      scene10:
-        obj_lamp:
-          idx: 1
-          scale: 1.4
-          rotation: [0, 0, 0]
+          rotation: [90, 90, 0]
+    scene12:
+      obj_book:
+        idx: 82
+        scale: 0.8
+        rotation: [90, 90, 0]
+    scene13:
+      obj_sphere:
+        idx: 92
+        scale: 0.25
+        rotation: [0, 0, 0]
+    scene14:
+      obj_bottleround:
+        idx: 130
+        scale: 0.3
+        rotation: [0, 0, 0]
+    scene15:
+      obj_laptop:
+        idx: 722
+        scale: 0.8
+        rotation: [0, 0, 0]
+    scene16:
+      obj_cartoonfig:
+        idx: 727
+        scale: 1
+        rotation: [0, 0, 0]
+    scene17:
+      obj_pig:
+        idx: 237
+        scale: 0.4
+        rotation: [0, 0, 0]
+    scene18:
+      obj_can:
+        idx: 118
+        scale: 0.4
+        rotation: [0, 0, 0]
+    scene19:
+      obj_box2:
+        idx: 67
+        scale: 0.3
+        rotation: [90, 90, 0]
+    scene20:
+       obj_vasehex:
+        idx: 65
+        scale: 0.25
+        rotation: [0, 0, 0]
+    
+    
+    
 OBJECTS:
   object_workspace_ratio: 0.15
   load_true_mass: True
   scale_mass: True
   default_mass: 0.05
   load_inertia: True
-  scale_inertia: True
+  scale_inertia: False
 

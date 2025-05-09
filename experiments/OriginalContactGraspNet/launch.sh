@@ -6,4 +6,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --ckpt " " \
   --config " " \
   --exp_tag TFCGN \
-  --results_dir /home/raphael/thesis/thesis_experiments/experiments/OriginalContactGraspNet/results
+  --results_dir /home/raphael/thesis/thesis_experiments/experiments/OriginalContactGraspNet/results \
+  --gpu 1 
