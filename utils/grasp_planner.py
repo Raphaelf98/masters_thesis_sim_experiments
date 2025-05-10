@@ -413,6 +413,7 @@ class GraspPlanner:
     
     def table_clear_plan(self, C, grasps, drop_position=None, boundary_points=None, mode_switch_frames=None, VIEW=False, real_robot_offset=[0.0, 0.0, 0.0]):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
+        
         if boundary_points is None:
             if len(grasps)>0:
                 grasp=grasps[0]
@@ -436,6 +437,7 @@ class GraspPlanner:
         else:
             print("No valid mode set.")
             return None, None, None, None
+        
         grasp_goal = C.addFrame('grasp',cam ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"])
         
         C.view(VIEW)

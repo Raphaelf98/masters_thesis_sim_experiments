@@ -19,7 +19,54 @@ REAL_ROBOT_DIR = os.path.dirname(os.path.abspath(__file__))
 EXPERIMENT_DIR = os.path.dirname(REAL_ROBOT_DIR)
 MODEL_DIR = os.path.join(EXPERIMENT_DIR, "models")
 
+def calibrate_offset(C:ry.Config):
 
+    print("entered calibration mode")
+    def rotation_matrix(axis, angle):
+        """Returns a rotation matrix for a given axis and angle (in radians)."""
+        from scipy.spatial.transform import Rotation as R
+        return R.from_rotvec(angle * np.array(axis)).as_matrix()
+    angle = np.deg2rad(0.5)
+    while True:
+        
+        image, depth, points  = bot.getImageDepthPcl("realsense_cam_trans")
+        bot.sync(C, .1)
+        C.view(False)
+        rotation_current = C.getFrame("realsense_cam_trans").getRotationMatrix()
+        if bot.getKeyPressed()==ord('u'):
+            print("moved up")
+            position = C.getFrame("realsense_cam_trans").getPosition() + np.array([0,0,0.001])
+            
+            C.getFrame("realsense_cam_trans").setPosition(position)
+        if bot.getKeyPressed()==ord('d'):
+            print("moved down")
+            position = C.getFrame("realsense_cam_trans").getPosition() - np.array([0,0,0.001])
+            C.getFrame("realsense_cam_trans").setPosition(position)
+        if bot.getKeyPressed() == ord('x'):
+            print("rotated +x")
+            R_new = rotation_matrix([1, 0, 0], angle) @ rotation_current
+            C.getFrame("realsense_cam_trans").setRotationMatrix(R_new)
+        if bot.getKeyPressed() == ord('X'):
+            print("rotated -x")
+            R_new = rotation_matrix([1, 0, 0], -angle) @ rotation_current
+            C.getFrame("realsense_cam_trans").setRotationMatrix(R_new)
+        if bot.getKeyPressed() == ord('y'):
+            print("rotated +y")
+            R_new = rotation_matrix([0, 1, 0], angle) @ rotation_current
+            C.getFrame("realsense_cam_trans").setRotationMatrix(R_new)
+        if bot.getKeyPressed() == ord('Y'):
+            print("rotated -y")
+            R_new = rotation_matrix([0, 1, 0], -angle) @ rotation_current
+            C.getFrame("realsense_cam_trans").setRotationMatrix(R_new)
+        if bot.getKeyPressed()==ord('q'):
+            print("Exiting calibration mode and saving calibration offset.")
+            frame = C.getFrame("realsense_cam_trans")
+            current_position = frame.getPosition()
+            current_rotation = frame.getRotationMatrix()
+            calibration_offset = {"position": current_position, "rotation": current_rotation}
+            np.save("calibration_offset.npy", calibration_offset)
+            break
+        pcl.setPointCloud(points, image)
 
 sys.path.append(EXPERIMENT_DIR)
 sys.path.append(os.path.dirname(EXPERIMENT_DIR))
@@ -95,11 +142,18 @@ if __name__ == "__main__":
     planner = GraspPlanner(C,CONFIG, log = None, MODEL=MODEL, mode='real' )
     planner.homing(C, bot, home_position, home_quaternion)
     planner.opti_track_calibrate(C)
-
-
+    
     pcl = C.addFrame('pcl', "realsense_cam_trans")
     drop = C.addFrame('drop' ).setShape(ry.ST.marker, [.1]).setPosition(EXPERIMENT['drop_position'])#.setRelativeRotationMatrix(grasp["rotation"])
     
+    if EXPERIMENT['calibration']:
+        calibrate_offset(C)
+    else:
+        calibration_offset = np.load("calibration_offset.npy", allow_pickle=True).item()
+        print(calibration_offset["position"])
+        print(calibration_offset["rotation"])
+        C.getFrame("realsense_cam_trans").setRotationMatrix(calibration_offset["rotation"]).setPosition(calibration_offset["position"])
+
     while bot.getKeyPressed()!=ord('q'):
         image, depth, points  = bot.getImageDepthPcl("realsense_cam_trans")
         
@@ -127,6 +181,13 @@ if __name__ == "__main__":
             #pcl.setPointCloud(masked_depth, image)
             print('running remote inference')
             grasps,_ = inference_client.request_inference(MODEL, pcloud)
+            if VISUALIZE_CANDIDATES:
+                grasp_frames =[]
+                for i, grasp in enumerate(grasps):
+                    frame_name = f'grasp_{i}'
+                    grasp_frames.append(C.addFrame(frame_name,"realsense_cam_trans" ).setShape(ry.ST.marker, [.1]).setRelativePosition(grasp['translation']).setRelativeRotationMatrix(grasp["rotation"]))
+                C.view(True)
+                [C.delFrame(frame.name) for frame in grasp_frames]
             if grasps == 'status':
                 print('Error in inference')
                 continue
