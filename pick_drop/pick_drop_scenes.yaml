@@ -15,7 +15,7 @@ SCENES:
       scene1:
         mug:
           idx: 180
-          scale: 1.0
+          scale: 0.6
           rotation: [90, 0, 0]
       scene2:
         obj_rubcube:

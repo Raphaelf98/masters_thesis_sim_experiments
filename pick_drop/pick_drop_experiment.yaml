@@ -3,8 +3,8 @@ EXPERIMENT:
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
   drop_point: [0.0, 0.25, 1.2]
-  max_num_picks : 2
-  max_inference_attempts: 3
+  max_num_picks : 5
+  max_inference_attempts: 2
   run_remote_inference: False
   init_workspace_online: False
   run_as_simulation: True
