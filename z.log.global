@@ -1,139 +1,50 @@
-** compiled at:     Jan 31 2025 16:37:40
-** execution start: 2025-05-10 11:46:35:711912
-graph.cpp:initParameters:1511(3) opening config file 'rai.cfg'
-graph.cpp:initParameters:1516(3)  - success
-graph.cpp:initParameters:1524(3) opening base config file '/home/raphael/git/robotic/rai/../local.cfg'
-graph.cpp:initParameters:1530(3)  - failed
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis_experiments'
-util.cpp:cd_file:1043(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/./scenarios' from '/home/raphael/thesis_experiments'
-util.cpp:getIs:1072(3) opening input file 'pandaSingle.g'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1072(3) opening input file 'panda_fixGripper.g'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_file:1043(3) entering path '../panda' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:getIs:1072(3) opening input file 'panda.g'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'panda_clean.g'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link0.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link1.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link2.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link3.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link4.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link5.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link6.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'link7.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'hand.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'finger.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_file:1043(3) entering path 'franka_description/meshes/visual' from '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:getIs:1072(3) opening input file 'finger.ply'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/.local/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
-util.cpp:cd_start:1035(3) entering path '/home/raphael/thesis_experiments'
-bot.cpp:BotOp:43(0) CONNECTING TO GRIPPERS
-FrankaGripper.cpp:FrankaGripper:14(0) launching FrankaGripper 0 at 172.16.0.2
-FrankaGripper.cpp:FrankaGripper:18(0) gripper max width:0.0793641
-bot.cpp:BotOp:68(0) CONNECTING TO FRANKAS
-franka.cpp:init:34(0) FRANKA: Kp_freq:[20, 20, 20, 20, 10, 15, 10] Kd_ratio:[0.6, 0.6, 0.4, 0.4, 0.1, 0.5, 0.1] friction:[0, 0, 0, 0, 0, 0, 0]
-franka.cpp:init:46(0) launching Franka 0 at 172.16.0.2
-bot.cpp:BotOp:109(0) OPENING OPTITRACK
-optitrack.cpp:pull:52(0) creating new frame 'optitrack_base'
-optitrack.cpp:pull:60(0) WARNING: optitrack_baseFrame not set - using non-calibrated default [0 0 0]!
-optitrack.cpp:step:105(0) adding signal to entries 'blue_block'
-optitrack.cpp:step:105(0) adding signal to entries 'panda_marker_frame'
-optitrack.cpp:step:105(0) adding signal to entries 'realsense_cam'
-optitrack.cpp:step:105(0) adding signal to entries 'red_block'
-optitrack.cpp:pull:72(0) creating new frame 'blue_block'
-optitrack.cpp:pull:72(0) creating new frame 'panda_marker_frame'
-optitrack.cpp:pull:72(0) creating new frame 'realsense_cam'
-optitrack.cpp:pull:72(0) creating new frame 'red_block'
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-kin.cpp:addFrame:196(-1) frame already exists! returning existing without modifications!
-RealSenseThread.cpp:open:79(1) sensor Stereo Module
-RealSenseThread.cpp:open:84(1)   option Exposure=8500  (Depth Exposure (usec))  [1,200000]
-RealSenseThread.cpp:open:84(1)   option Gain=16  (UVC image gain)  [16,248]
-RealSenseThread.cpp:open:84(1)   option Enable Auto Exposure=1  (Enable Auto Exposure)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Visual Preset=0  (Advanced-Mode Preset)  [0,5]
-RealSenseThread.cpp:open:84(1)   option Laser Power=150  (Manual laser power in mw. applicable only when laser power mode is set to Manual)  [0,360]
-RealSenseThread.cpp:open:84(1)   option Emitter Enabled=1  (Emitter select, 0-disable all emitters, 1-enable laser, 2-enable laser auto (opt), 3-enable LED (opt))  [0,2]
-RealSenseThread.cpp:open:84(1)   option Frames Queue Size=16  (Max number of frames you can hold at a given time. Increasing this number will reduce frame drops but increase latency, and vice versa)  [0,32]
-RealSenseThread.cpp:open:84(1)   option Asic Temperature=33  (Current Asic Temperature (degree celsius))  [-40,125]
-RealSenseThread.cpp:open:84(1)   option Error Polling Enabled=1  (Enable / disable polling of camera internal errors)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Projector Temperature=31  (Current Projector Temperature (degree celsius))  [-40,125]
-RealSenseThread.cpp:open:84(1)   option Output Trigger Enabled=0  (Generate trigger from the camera to external device once per frame)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Depth Units=0.001  (Number of meters represented by a single depth unit)  [1e-06,0.01]
-RealSenseThread.cpp:open:84(1)   option Stereo Baseline=49.893  (Distance in mm between the stereo imagers)  [49.893,49.893]
-RealSenseThread.cpp:open:84(1)   option Inter Cam Sync Mode=0  (Inter-camera synchronization mode: 0:Default, 1:Master, 2:Slave, 3:Full Salve, 4-258:Genlock with burst count of 1-255 frames for each trigger, 259 and 260 for two frames per trigger with laser ON-OFF and OFF-ON.)  [0,260]
-RealSenseThread.cpp:open:84(1)   option Emitter On Off=0  (Alternating emitter pattern, toggled on/off on per-frame basis)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Global Time Enabled=1  (Enable/Disable global timestamp)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Emitter Always On=0  (Emitter always on mode: 0:disabled(default), 1:enabled)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Hdr Enabled=0  (HDR Option)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Sequence Name=0  (HDR Option)  [0,3]
-RealSenseThread.cpp:open:84(1)   option Sequence Size=2  (HDR Option)  [2,2]
-RealSenseThread.cpp:open:84(1)   option Sequence Id=0  (HDR Option)  [0,2]
-RealSenseThread.cpp:open:84(1)   option Auto Exposure Limit=200000  (Exposure limit is in microseconds. If the requested exposure limit is greater than frame time, it will be set to frame time at runtime. Setting will not take effect until next streaming session.)  [1,200000]
-RealSenseThread.cpp:open:84(1)   option Auto Gain Limit=248  (Gain limits ranges from 16 to 248. If the requested gain limit is less than 16, it will be set to 16. If the requested gain limit is greater than 248, it will be set to 248. Setting will not take effect until next streaming session.)  [16,248]
-RealSenseThread.cpp:open:84(1)   option Auto Exposure Limit Toggle=0  (Toggle Auto-Exposure Limit)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Auto Gain Limit Toggle=0  (Toggle Auto-Gain Limit)  [0,1]
-RealSenseThread.cpp:open:125(1)   I enabled auto exposure
-RealSenseThread.cpp:open:79(1) sensor RGB Camera
-RealSenseThread.cpp:open:84(1)   option Backlight Compensation=0  (Enable / disable backlight compensation)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Brightness=0  (UVC image brightness)  [-64,64]
-RealSenseThread.cpp:open:84(1)   option Contrast=50  (UVC image contrast)  [0,100]
-RealSenseThread.cpp:open:84(1)   option Exposure=166  (Controls exposure time of color camera. Setting any value will disable auto exposure)  [1,10000]
-RealSenseThread.cpp:open:84(1)   option Gain=64  (UVC image gain)  [0,128]
-RealSenseThread.cpp:open:84(1)   option Gamma=300  (UVC image gamma setting)  [100,500]
-RealSenseThread.cpp:open:84(1)   option Hue=0  (UVC image hue)  [-180,180]
-RealSenseThread.cpp:open:84(1)   option Saturation=64  (UVC image saturation setting)  [0,100]
-RealSenseThread.cpp:open:84(1)   option Sharpness=50  (UVC image sharpness setting)  [0,100]
-RealSenseThread.cpp:open:84(1)   option White Balance=4600  (Controls white balance of color image. Setting any value will disable auto white balance)  [2800,6500]
-RealSenseThread.cpp:open:84(1)   option Enable Auto Exposure=1  (Enable / disable auto-exposure)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Enable Auto White Balance=1  (Enable / disable auto-white-balance)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Frames Queue Size=16  (Max number of frames you can hold at a given time. Increasing this number will reduce frame drops but increase latency, and vice versa)  [0,32]
-RealSenseThread.cpp:open:84(1)   option Power Line Frequency=3  (Power Line Frequency)  [0,2]
-RealSenseThread.cpp:open:84(1)   option Auto Exposure Priority=0  (Restrict Auto-Exposure to enforce constant FPS rate. Turn ON to remove the restrictions (may result in FPS drop))  [0,1]
-RealSenseThread.cpp:open:84(1)   option Global Time Enabled=1  (Enable/Disable global timestamp)  [0,1]
-RealSenseThread.cpp:open:114(1)   I enabled auto exposure
-RealSenseThread.cpp:open:118(1)   I enabled auto white balance
-RealSenseThread.cpp:open:79(1) sensor Motion Module
-RealSenseThread.cpp:open:84(1)   option Frames Queue Size=16  (Max number of frames you can hold at a given time. Increasing this number will reduce frame drops but increase latency, and vice versa)  [0,32]
-RealSenseThread.cpp:open:84(1)   option Enable Motion Correction=1  (Enable/Disable Automatic Motion Data Correction)  [0,1]
-RealSenseThread.cpp:open:84(1)   option Global Time Enabled=1  (Enable/Disable global timestamp)  [0,1]
-RealSenseThread.cpp:open:134(1) stream 'Depth' idx:0 type:Depth format:Z16 fps30 id:0
-RealSenseThread.cpp:open:138(1)   is video: w=640 h=360 px=325.053 py=184.168 fx=319.469 fy=319.469 distorsion=Brown Conrady[0, 0, 0, 0, 0]
-RealSenseThread.cpp:open:134(1) stream 'Color' idx:0 type:Color format:RGB8 fps30 id:3
-RealSenseThread.cpp:open:138(1)   is video: w=640 h=360 px=315.016 py=175.612 fx=455.204 fy=455.403 distorsion=Inverse Brown Conrady[0, 0, 0, 0, 0]
-RealSenseThread.cpp:open:148(1) depth scale: 0.001
-RealSenseThread.cpp:getImageAndDepth:39(0) waiting to get 60 images from RealSense for autoexposure settling
+** compiled at:     Mar 31 2025 09:48:48
+** execution start: 2025-05-11 18:34:23:412544
+graph.cpp:initParameters:1513(3) opening config file 'rai.cfg'
+graph.cpp:initParameters:1518(3)  - success
+graph.cpp:initParameters:1526(3) opening base config file '/root/local/rai/../local.cfg'
+graph.cpp:initParameters:1532(3)  - failed
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/thesis/thesis_experiments'
+util.cpp:getIs:1076(3) opening input file 'pandaSingleTopFrontCam.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda_fixGripper.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios/../panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'panda.g'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:getIs:1076(3) opening input file 'panda_arm_hand_conv.g'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link0.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link1.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link2.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link3.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link4.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link5.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link6.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'link7.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'hand.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_file:1049(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/panda/meshes' from '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:getIs:1076(3) opening input file 'finger.h5'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/robotic/rai-robotModels/scenarios'
+util.cpp:cd_base:1040(3) entering path '/home/raphael/thesis/thesis_experiments'
+opengl.cpp:error_callback:131(-2) GLFW error 65544: X11: Failed to open display localhost:25.0
+opengl.cpp:error_callback:131(-2) GLFW error 65544: X11: Failed to open display localhost:25.0

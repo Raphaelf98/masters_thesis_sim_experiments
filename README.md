@@ -16,4 +16,4 @@
 
 # install 
 # environment
-Copy *.g file to ../robotic/rai-robotModels/scenarios
+Copy *.g file to ../robotic/rai-robotModels/scenarios  

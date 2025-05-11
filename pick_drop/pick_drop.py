@@ -36,7 +36,7 @@ from utils.summary import Summary
 from utils.summary import ExperimentLog
 from utils.remote_client import RemoteModelClient
 from utils.simulator import Simulator
-
+from utils.log import setup_logger
 CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"pick_drop_experiment.yaml"))
 RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
 
@@ -95,7 +95,8 @@ def pick_drop():
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
-
+    log_file = os.path.join(RESULTS_DIR, f"table_clear_experiment_{MODEL}_{TAG}.log")
+    setup_logger(log_file)
     SIM = CONFIG['EXPERIMENT']['run_as_simulation']
 
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']

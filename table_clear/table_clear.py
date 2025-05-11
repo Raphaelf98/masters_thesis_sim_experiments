@@ -38,7 +38,10 @@ from utils.remote_client import RemoteModelClient
 from utils.simulator import Simulator
 from utils.summary import Summary
 from utils.summary import ExperimentLog
+from utils.log import setup_logger
 CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_experiment.yaml"))
+
+
 PHYSIX = CONFIG['PHYSX']
 BOTSIM = CONFIG['BOTSIM']
 RUN_HEADLESS = CONFIG['VISUALIZATION']['run_headless']
@@ -73,7 +76,8 @@ def table_clear():
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
-
+    log_file = os.path.join(RESULTS_DIR, f"table_clear_experiment_{MODEL}_{TAG}.log")
+    setup_logger(log_file)
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
