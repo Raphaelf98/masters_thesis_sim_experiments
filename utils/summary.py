@@ -139,7 +139,7 @@ class Summary:
         print(f"Checkpoint: {self.checkpoint}")
         avg_success_rate = 0
         avg_object_grasp_ratio = 0
-
+        acc_inhhand_movement = 0
         for exp_name, exp_data in self.experiments['experiments'].items():
             scene_data = exp_data.get('scene_data', {})
             total_grasps = exp_data.get('total_grasps', [])
@@ -157,7 +157,10 @@ class Summary:
 
             avg_success_rate += grasp_success_ratio / len(self.experiments['experiments'])
             avg_object_grasp_ratio += object_grasp_ratio / len(self.experiments['experiments'])
-            acc_inhhand_movement = 0
+            inhand_mvmt = exp_data.get('inhand_movement', None)
+            if inhand_mvmt is not None:
+                acc_inhhand_movement += abs(inhand_mvmt)
+                
             if verbose:
                 print(f"\n{exp_name}")
                 print(f"Inferences: {exp_data.get('num_inferences', 0)}")
@@ -184,9 +187,8 @@ class Summary:
                 print(f"Successful Grasps: {successful_grasps} / {len(scene_data)}")
                 print(f"Grasp Success Rate: {grasp_success_ratio}")
                 print(f"Object Grasp Ratio: {object_grasp_ratio}")
-                if 'inhand_movement' in exp_data:
-                    print(f"Inhand Movement: {exp_data['inhand_movement']}")
-                    acc_inhhand_movement += exp_data['inhand_movement'] 
+                
+                
                 if scene_data:
                     print(f"\nScene Objects: {len(scene_data)} objects")
                     for obj_name, obj_data in scene_data.items():

@@ -86,6 +86,8 @@ if [[ "$MODEL" == "ContactFormer" ]]; then
     ENV_NAME="contact_former"
 elif [[ "$MODEL" == "ContactGraspNet" ]]; then
     ENV_NAME="contact_former"
+elif [[ "$MODEL" == "OriginalContactGraspNet" ]]; then
+    ENV_NAME="contact_former"
 elif [[ "$MODEL" == "GSNet" ]]; then
     ENV_NAME="graspness_cuda_env"
 else
