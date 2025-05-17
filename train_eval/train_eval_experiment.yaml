@@ -11,7 +11,7 @@ EXPERIMENT:
   max_inference_attempts: 2
   max_num_picks: 1
   log_dir: /home/raphael/thesis/thesis_experiments/results/train_eval
-  run_as_simulation: False
+  run_as_simulation: True
   calibrate_workspace: False # requires npy ws file
 VISUALIZATION:
   visualize_candidates_o3d: False
@@ -37,5 +37,8 @@ PHYSX:
   gripperKd: 100.0
 BOTSIM:
   verbose: 0
+SIMULATOR:
+  tau: 5e-4
+  run_realtime_simulation: False
 SEED: 100
   

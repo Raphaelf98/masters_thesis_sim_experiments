@@ -86,6 +86,7 @@ def pick_drop():
                         help='Results directory to save the results')
     parser.add_argument('--exp_tag', type=str, default='',
                         help='Tag for results directory')
+    parser.add_argument('--seed', type=int, default=22)
     FLAGS = parser.parse_args()
 
     SHAPENET_CONFIG = load_config(os.path.join(GRASP_SHAKE_DIR,"pick_drop_scenes.yaml"))
@@ -95,8 +96,12 @@ def pick_drop():
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
-    log_file = os.path.join(RESULTS_DIR, f"table_clear_experiment_{MODEL}_{TAG}.log")
+    SEED = FLAGS.seed
+
+    timestamp = datetime.now().strftime("%d%m%Y_%H%M")
+    log_file = os.path.join(RESULTS_DIR, f"pick_drop_experiment_{MODEL}_{TAG}_{timestamp}.log")
     setup_logger(log_file)
+    
     SIM = CONFIG['EXPERIMENT']['run_as_simulation']
 
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
@@ -106,7 +111,7 @@ def pick_drop():
     OBJECTS = SHAPENET_CONFIG["SCENES"]['evaluation']
     PHYSIX = CONFIG['PHYSX']
     BOTSIM = CONFIG['BOTSIM']
-    SEED = CONFIG['SEED']
+    
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
 
     model_object = None
@@ -151,7 +156,7 @@ def pick_drop():
     print(f'{ry.compiled()} Version {ry.__version__}')
     set_ry_params(PHYSIX, BOTSIM)
 
-    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
+    builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG, seed=SEED)
     summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
     if EXPERIMENT_CONFIG['init_workspace_online'] and not SIM:

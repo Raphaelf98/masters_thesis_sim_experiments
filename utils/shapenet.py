@@ -592,12 +592,14 @@ class ShapenetSceneBuilder:
 
     def place_primitive_object(self, object_id: int, primitive_dimensions: float= 0, rotation=[0, 0, 0], mass=0.1) -> bool:
         position = self.sample_surface_position_from_corners(size=0.1)
+        
         self.placed_positions.append(position)
         self.object_ids.append(object_id)
         self.rotations.append(rotation)
         self.dimensions.append(primitive_dimensions)
         self.object_idcs.append(object_id)
         self.masses.append(mass)
+
     def place_multiple_objects(self, object_ids: list[int]) -> None:
         
         for _, object in object_ids.items():
@@ -807,9 +809,9 @@ class ShapenetSceneBuilder:
                 self.frame_names.append(f'mesh_{self.object_idcs[object_idx]}')
                 f.setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors)
                 f.setMass(mass,self.inertias[object_idx])
+                # f.setContact(1)
                 f.setPosition(self.placed_positions[object_idx])
                 f.setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
-                # f.setContact(1)
                 f.convertDecomposedShapeToChildFrames()
                 
                 attr = f.getAttributes()#   

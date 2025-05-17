@@ -65,6 +65,7 @@ def table_clear():
                         help='Results directory to save the results')
     parser.add_argument('--exp_tag', type=str, default='',
                         help='Tag for results directory')
+    parser.add_argument('--seed', type=int, default=22)
     FLAGS = parser.parse_args()
     CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_experiment.yaml"))
     SHAPENET_CONFIG = load_config(os.path.join(TABLE_CLEAR_DIR,"table_clear_scenes.yaml"))
@@ -76,8 +77,12 @@ def table_clear():
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
     TAG= FLAGS.exp_tag
-    log_file = os.path.join(RESULTS_DIR, f"table_clear_experiment_{MODEL}_{TAG}.log")
+    SEED = FLAGS.seed
+
+    timestamp = datetime.now().strftime("%d%m%Y_%H%M")
+    log_file = os.path.join(RESULTS_DIR, f"table_clear_experiment_{MODEL}_{TAG}_{timestamp}.log")
     setup_logger(log_file)
+
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']
     VISUALIZE_VIEW = CONFIG['VISUALIZATION']['visualize_view']
@@ -85,7 +90,7 @@ def table_clear():
     
     PHYSIX = CONFIG['PHYSX']
     BOTSIM = CONFIG['BOTSIM']
-    SEED = CONFIG['SEED']
+    
     EXPERIMENT_CONFIG = CONFIG['EXPERIMENT']
     SCENES = SHAPENET_CONFIG["SCENES"]['scenes']
     EXPERIMENT = CONFIG['EXPERIMENT']
@@ -129,7 +134,7 @@ def table_clear():
     set_ry_params(PHYSIX, BOTSIM)
     object_settings = SHAPENET_CONFIG["OBJECTS"]
 
-    builder = ShapenetSceneBuilder(DATA_PATH,SHAPENET_CONFIG )
+    builder = ShapenetSceneBuilder(DATA_PATH,SHAPENET_CONFIG,seed=SEED)
     summary = Summary(log_dir=RESULTS_DIR, model=MODEL, checkpoint=MODEL_CKPT)
 
     if EXPERIMENT_CONFIG['init_workspace_online'] and not SIM:
@@ -152,9 +157,11 @@ def table_clear():
 
        
         C = ry.Config()
+        
         planner = GraspPlanner(C,CONFIG, MODEL=MODEL, log=experiment_log)
 
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
+        C.delFrame('panda_collCameraWrist')
         set_ry_params(PHYSIX, BOTSIM)
 
         builder.place_multiple_objects(scene)
@@ -191,7 +198,7 @@ def table_clear():
             boundary_points = remove_boundary_points(points)
             pcloud= convert_to_set(points)
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
-        
+            
             C.view(VISUALIZE_VIEW)
             
             

@@ -7,4 +7,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --config " " \
   --exp_tag TFCGN \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/OriginalContactGraspNet/results \
-  --gpu 1 
+  --gpu 1\
+  --num_runs 10

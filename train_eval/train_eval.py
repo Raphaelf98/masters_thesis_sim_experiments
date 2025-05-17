@@ -89,7 +89,7 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
         CKPT_LOG_DIR = MODEL_CKPT
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG)
     summary = Summary( CKPT_LOG_DIR, MODEL, MODEL_CKPT)
-    if CONFIG['EXPERIMENT']['calibrate_workspace']:
+    if CONFIG['EXPERIMENT']['calibrate_workspace'] and not SIM:
         C = ry.Config()
         C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
         bot = ry.BotOp(C, useRealRobot=False)
@@ -111,9 +111,8 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
             planner = GraspPlanner(C,CONFIG, log=experiment_log, MODEL=MODEL) 
 
             C.addFile(ry.raiPath('scenarios/pandaSingleTopFrontCam.g'))
-            bot = ry.BotOp(C, useRealRobot=False)
-            bot.sync(C, 2)
-
+            
+            
 
             object_idx = object["idx"]
             object_scale = object["scale"]
@@ -135,21 +134,33 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
             scene_data= builder.log_scene_details(OBJECTS)
             experiment_log.log_scene_data(scene_data)
             builder.delete_scene()
-
-            C.view(not RUN_HEADLESS)
-            bot = ry.BotOp(C, useRealRobot=False)
-            bot.sync(C, 2)
-
-            if VISUALIZE_VIEW and not RUN_HEADLESS:
-                C.view(True)
+            if SIM:
+                sim = Simulator(C, cam_frame= C.getFrame("topCamera"), 
+                                real_time_sim=CONFIG['SIMULATOR']['run_realtime_simulation'], 
+                                tau=CONFIG['SIMULATOR']['tau'])
+                sim.reset()
+                sim.sync_objects()  
+            else:
+                bot = ry.BotOp(C, useRealRobot=False)
+                bot.sync(C, 2)
             
-            image, depth, points = bot.getImageDepthPcl("topCamera")
+
+            C.view(VISUALIZE_VIEW)
+            
+            if SIM:
+                
+                _, _, points = sim.get_sim_pcl()
+               
+                
+                
+            else:
+                image, depth, points = bot.getImageDepthPcl("topCamera")
+
             boundary_points = remove_boundary_points(points)
             pcloud= convert_to_set(points)
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
 
-            if VISUALIZE_VIEW and not RUN_HEADLESS:
-                C.view(True)
+            C.view(VISUALIZE_VIEW)
             
             for i in range(CONFIG['EXPERIMENT']['max_inference_attempts']):
                 grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
@@ -182,10 +193,8 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
                         continue
                     
                 if SIM:
-                    sim = Simulator(C, engine=ry.SimulationEngine.physx, verbose=0)
-                    sim.run_trajectory(path, n_steps=3, real_time=False)
-                    sim.run_gripper( n_steps=3)
-                    sim.run_trajectory(back_path, n_steps=3, real_time=False)
+                    planner.sim_execute_pick(sim,path, back_path)
+                    planner.evaluate_train_eval_grasp(C,frame)
                 else:
                     planner.execute_pick(C, bot, path, back_path)
                     planner.evaluate_train_eval_grasp(C,frame)
@@ -193,7 +202,10 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
                 time.sleep(2)
                 break
             summary.add_experiment(experiment_log, experiment_name=name)
-            del bot
+            if SIM:
+                sim.delete()
+            else:
+                del bot
             del C 
             time.sleep(2)
     print(summary.get_scene_objects_report())
@@ -244,12 +256,16 @@ if __name__ == "__main__":
     # MODEL_CKPT = args.ckpt
 
     MODEL = 'ContactFormer' #'ContactFormer'##
-    MODEL_CKPT = '/home/raphael/thesis/contact_former/checkpoints/ptv3-train-eval-debug' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
-    NAME = 'ptv3'
-    CONFIG_FILE = 'ptv3_transformer_config.yaml'
+    MODEL_CKPT = '/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-robo-eval' #'/home/raphael/thesis/graspness_implementation/checkpoints/debug/minkuresunet_epoch01.tar' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-revised-1' #'/home/raphael/thesis/contact_former/checkpoints/ptv2-retrain(1)'#'
+    NAME = 'ptv2'
+    CONFIG_FILE = 'transformer_config.yaml'
     # sum = Summary.from_pickle('/home/raphael/thesis/graspness_implementation/checkpoints/retrain_1004/train_eval_results/experiment_0.pkl')
     # sum.summary()
+    from pyvirtualdisplay import Display
+    display = Display(visible=0, size=(1400, 900))
+    display.start()
     print(train_eval(MODEL, MODEL_CKPT,CONFIG_FILE=CONFIG_FILE, NAME=NAME))
+    display.stop()
 
    
     

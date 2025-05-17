@@ -47,6 +47,69 @@
 # done
 
 
+# #!/bin/bash
+
+# # Parse arguments
+# while [[ "$#" -gt 0 ]]; do
+#     case $1 in
+#         --model) MODEL="$2"; shift ;;
+#         --ckpt) CKPT="$2"; shift ;;
+#         --config) CONFIG="$2"; shift ;;
+#         --exp_tag) TAG="$2"; shift ;;
+#         --results_dir) RESULTS="$2"; shift ;;
+#         --gpu) GPU="$2"; shift ;;
+#         *) echo "Unknown parameter passed: $1"; exit 1 ;;
+#     esac
+#     shift
+# done
+
+# # Check for required arguments
+# if [[ -z "$MODEL" || -z "$CKPT" || -z "$CONFIG" || -z "$TAG" || -z "$RESULTS" ]]; then
+#     echo "Missing required arguments!"
+#     echo "Usage: $0 --model MODEL --ckpt CKPT --config CONFIG --exp_tag TAG --results_dir DIR [--gpu GPU_ID]"
+#     exit 1
+# fi
+
+# # Set default GPU if not provided
+# if [[ -z "$GPU" ]]; then
+#     GPU=0
+# fi
+
+# # Set environment variable for CUDA
+# export CUDA_VISIBLE_DEVICES="$GPU"
+
+# # Determine script root
+# ROOT_DIR=$(dirname "$(dirname "$(realpath "$0")")")
+
+# # Select environment
+# if [[ "$MODEL" == "ContactFormer" ]]; then
+#     ENV_NAME="contact_former"
+# elif [[ "$MODEL" == "ContactGraspNet" ]]; then
+#     ENV_NAME="contact_former"
+# elif [[ "$MODEL" == "OriginalContactGraspNet" ]]; then
+#     ENV_NAME="contact_former"
+# elif [[ "$MODEL" == "GSNet" ]]; then
+#     ENV_NAME="graspness_cuda_env"
+# else
+#     echo "Unknown model: $MODEL"
+#     exit 1
+# fi
+
+# # Run all three experiment tasks
+# for TASK in grasp_shake table_clear pick_drop; do
+#     SCRIPT_PATH="$ROOT_DIR/$TASK/${TASK}.py"
+#     if [[ -f "$SCRIPT_PATH" ]]; then
+#         echo "Launching $TASK for $MODEL on GPU $GPU..."
+#         conda run -n "$ENV_NAME" python "$SCRIPT_PATH" \
+#             --model "$MODEL" \
+#             --ckpt "$CKPT" \
+#             --config "$CONFIG" \
+#             --results_dir "$RESULTS" \
+#             --exp_tag "$TAG"
+#     else
+#         echo "Missing Python script: $SCRIPT_PATH"
+#     fi
+# done
 #!/bin/bash
 
 # Parse arguments
@@ -58,6 +121,7 @@ while [[ "$#" -gt 0 ]]; do
         --exp_tag) TAG="$2"; shift ;;
         --results_dir) RESULTS="$2"; shift ;;
         --gpu) GPU="$2"; shift ;;
+        --num_runs) NUM_RUNS="$2"; shift ;;
         *) echo "Unknown parameter passed: $1"; exit 1 ;;
     esac
     shift
@@ -66,14 +130,13 @@ done
 # Check for required arguments
 if [[ -z "$MODEL" || -z "$CKPT" || -z "$CONFIG" || -z "$TAG" || -z "$RESULTS" ]]; then
     echo "Missing required arguments!"
-    echo "Usage: $0 --model MODEL --ckpt CKPT --config CONFIG --exp_tag TAG --results_dir DIR [--gpu GPU_ID]"
+    echo "Usage: $0 --model MODEL --ckpt CKPT --config CONFIG --exp_tag TAG --results_dir DIR [--gpu GPU_ID] [--num_runs N]"
     exit 1
 fi
 
-# Set default GPU if not provided
-if [[ -z "$GPU" ]]; then
-    GPU=0
-fi
+# Set defaults
+GPU=${GPU:-0}
+NUM_RUNS=${NUM_RUNS:-1}
 
 # Set environment variable for CUDA
 export CUDA_VISIBLE_DEVICES="$GPU"
@@ -82,11 +145,7 @@ export CUDA_VISIBLE_DEVICES="$GPU"
 ROOT_DIR=$(dirname "$(dirname "$(realpath "$0")")")
 
 # Select environment
-if [[ "$MODEL" == "ContactFormer" ]]; then
-    ENV_NAME="contact_former"
-elif [[ "$MODEL" == "ContactGraspNet" ]]; then
-    ENV_NAME="contact_former"
-elif [[ "$MODEL" == "OriginalContactGraspNet" ]]; then
+if [[ "$MODEL" == "ContactFormer" || "$MODEL" == "ContactGraspNet" || "$MODEL" == "OriginalContactGraspNet" ]]; then
     ENV_NAME="contact_former"
 elif [[ "$MODEL" == "GSNet" ]]; then
     ENV_NAME="graspness_cuda_env"
@@ -95,18 +154,25 @@ else
     exit 1
 fi
 
-# Run all three experiment tasks
-for TASK in grasp_shake table_clear pick_drop; do
-    SCRIPT_PATH="$ROOT_DIR/$TASK/${TASK}.py"
-    if [[ -f "$SCRIPT_PATH" ]]; then
-        echo "Launching $TASK for $MODEL on GPU $GPU..."
-        conda run -n "$ENV_NAME" python "$SCRIPT_PATH" \
-            --model "$MODEL" \
-            --ckpt "$CKPT" \
-            --config "$CONFIG" \
-            --results_dir "$RESULTS" \
-            --exp_tag "$TAG"
-    else
-        echo "Missing Python script: $SCRIPT_PATH"
-    fi
+# Run experiment tasks multiple times with different seeds
+for (( RUN=0; RUN<NUM_RUNS; RUN++ ))
+do
+    SEED=$RUN
+    echo "==== Starting Run $RUN with SEED=$SEED ===="
+
+    for TASK in grasp_shake table_clear pick_drop; do
+        SCRIPT_PATH="$ROOT_DIR/$TASK/${TASK}.py"
+        if [[ -f "$SCRIPT_PATH" ]]; then
+            echo "Launching $TASK for $MODEL on GPU $GPU with SEED=$SEED..."
+            conda run -n "$ENV_NAME" python "$SCRIPT_PATH" \
+                --model "$MODEL" \
+                --ckpt "$CKPT" \
+                --config "$CONFIG" \
+                --results_dir "$RESULTS" \
+                --exp_tag "${TAG}_run$RUN" \
+                --seed "$SEED"
+        else
+            echo "Missing Python script: $SCRIPT_PATH"
+        fi
+    done
 done

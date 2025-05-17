@@ -485,6 +485,7 @@ class GraspPlanner:
                         best_frame = obj
                         print('best frame:', best_frame, " dist: ", dist)    
                 ways.komo.addModeSwitch([1., 4.], ry.SY.stable, ["l_gripper", best_frame], True)
+
         else:
             ways.addObjective([1.], ry.FS.poseDiff, ['l_gripper', 'way2'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
             ways.addObjective([2.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState())
@@ -503,33 +504,38 @@ class GraspPlanner:
     
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
+        
         ret_1 = motion1.solve(0)
+        # if self.vis_config['komo_view']:
+        #     motion1.komo.view(True)
         # motion1.view(True)
         if not ret_1.feasible:
             C.view(False)
             return None, None, None, None
     
         motion2 = ways.sub_motion(1)
-        ret_2 = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+        motion2.komo.addModeSwitch([0,1], ry.SY.stable, ["l_gripper", best_frame], True)
+        ret_2 = motion2.solve(1)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
         
         if not ret_2.feasible:
             C.view(False)
             return None, None, None, None
         
-        motion3 = ways.sub_motion(2)
+        motion3 = ways.sub_motion(2, accumulated_collisions=False)
         ret_3 = motion3.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
        
         if not ret_3.feasible:
             C.view(False)
             return None, None, None, None
         
-        motion4 = ways.sub_motion(3)
+        motion4 = ways.sub_motion(3, accumulated_collisions=False)
         ret_4 = motion4.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
        
         if not ret_4.feasible:
             C.view(False)
             return None, None, None, None
-    
+        if self.vis_config['komo_view']:
+            motion2.komo.view(True)
         
         return motion1.path, motion2.path, motion3.path, motion4.path
     def build_waypoints(self, shake_plan):

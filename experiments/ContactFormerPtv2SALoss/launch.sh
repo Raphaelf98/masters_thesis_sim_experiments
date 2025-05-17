@@ -7,4 +7,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --config transformer_config_surface_loss.yaml \
   --exp_tag CFSALOSS \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2SALoss/results\
-  --gpu 1 
+  --gpu 1\
+  --num_runs 10
