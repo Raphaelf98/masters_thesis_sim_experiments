@@ -272,7 +272,7 @@ class Summary:
         num_experiments = len(self.experiments['experiments'])
         grasp_success = sum(exp['successful_grasps']/num_experiments for exp in self.experiments['experiments'].values())
         avg_object_grasp_ratio = 0
-
+        avg_num_grasps = 0
         for exp in self.experiments['experiments'].values():
             
             if len(exp['total_grasps'][0]) == 0:
@@ -280,12 +280,12 @@ class Summary:
             else:
                 ratio = len(exp['object_grasps'][0])/len(exp['total_grasps'][0])
             avg_object_grasp_ratio += ratio/num_experiments
-
+            avg_num_grasps += len(exp['total_grasps'][0])/num_experiments
         # avg_object_grasp_ratio = sum((len(exp['object_grasps'][0])/len(exp['total_grasps'][0]))/num_experiments for exp in self.experiments['experiments'].values())
         
         self.experiments['grasp_success'] = grasp_success
         self.experiments['avg_object_grasp_ratio'] = avg_object_grasp_ratio
-        return grasp_success, avg_object_grasp_ratio
+        return grasp_success, avg_object_grasp_ratio, avg_num_grasps
     
     @classmethod
     def from_pickle(cls, filepath):

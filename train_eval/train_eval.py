@@ -211,7 +211,7 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
     print(summary.get_scene_objects_report())
     # Create a unique timestamp for the experiment name
     
-    success_rate, object_grasp_ratio = summary.get_train_eval_metrics()
+    success_rate, object_grasp_ratio, avg_num_grasps = summary.get_train_eval_metrics()
     file_name = f"experiment_{epoch}.pkl"
     # Create a directory for experiment results in the MODEL_CKPT path
     if  MODEL == "GSNet":
@@ -230,18 +230,18 @@ def train_eval(MODEL:str , MODEL_CKPT: str, epoch:int = 0, CONFIG_FILE: str = No
     print(f" {40*'-'}")
     print(f"Saved experiment results to {file_path}")
     print(f" {40*'-'}")
-    return success_rate, object_grasp_ratio
+    return success_rate, object_grasp_ratio, avg_num_grasps
 
 
 
 def virtual_train_eval(MODEL: str, MODEL_CKPT: str, epoch: int = 0, CONFIG_FILE: str = None, NAME: str = None):
     # Create virtual display
     
-    success_rate, object_grasp_ratio = train_eval(MODEL, MODEL_CKPT, epoch=epoch, CONFIG_FILE=CONFIG_FILE, NAME=NAME)
+    success_rate, object_grasp_ratio, avg_num_grasps = train_eval(MODEL, MODEL_CKPT, epoch=epoch, CONFIG_FILE=CONFIG_FILE, NAME=NAME)
     # Stop virtual display  
     
             
-    return success_rate, object_grasp_ratio
+    return success_rate, object_grasp_ratio, avg_num_grasps
 
 if __name__ == "__main__":
     # parser = argparse.ArgumentParser(description='Train and evaluate a model for robotic grasping')

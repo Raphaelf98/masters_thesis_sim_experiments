@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Set the CUDA device
-export CUDA_VISIBLE_DEVICES=3
+export CUDA_VISIBLE_DEVICES=0
 
 # Activate the correct Python environment (optional, only if needed)
 # source /home/raphael/miniconda3/bin/activate contact_former

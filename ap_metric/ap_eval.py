@@ -76,30 +76,35 @@ def convert_cgn_to_gsnet(R_cgn: np.ndarray) -> np.ndarray:
     # --- 3.  Apply the offset *after* the CGN rotation ---------------
     # r_gsnet = r_offset * r_cgn  (SciPy’s Rotation multiplication rule)
     q_gsnet = QuaternionProduct(q_offset, q_cgn)
-
+    # q_gsnet = QuaternionProduct(q_cgn, q_offset )
     # --- 4.  Back to a rotation matrix -------------------------------
     return R.from_quat(q_gsnet).as_matrix()
+
 def pred_decode(uni_grasp_list):
     grasp_array = []
 
     for grasp in uni_grasp_list:
         score = grasp['score']
         width = grasp['width']
-        height = grasp['height'] if grasp['height'] is not None else 0.02  # fallback if None
-        depth = 0.0548
-        rotation = grasp['rotation']  # (3, 3)
-    
-        translation = grasp['translation']       # 3-vector in the same (world) frame
+        height = grasp['height'] if grasp['height'] is not None else 0.02
+        depth = 0.0548  # Standard depth parameter for GSNet
+        
+        # ISOLATED TRANSLATION ADJUSTMENT:
+        # 1. Get original data
+        rotation_orig = grasp['rotation']  # Original rotation matrix
+        translation_orig = grasp['translation'].copy()  # Original translation vector
+        
+        # 2. Calculate offset in original coordinate system
+        gripper_offset = 0.1034 - depth  # Difference between coordinate systems
+        
+ 
+        # Convert rotation matrix first
+        rotation_gsnet = convert_cgn_to_gsnet(rotation_orig)
+        approach_vector = rotation_gsnet[:, 0]  # GSNet approach = X
 
-        d = 0.1034 - depth                    # distance you want to move
-        z_axis_world = rotation[:, 2]         # 3rd column → local +Z expressed in world
-
-        translation += d * z_axis_world  
-        rotation = convert_cgn_to_gsnet(rotation) # (9,)
-        
-        
-        
-        rotation = rotation.reshape(9)
+        # Offset along the correct approach direction
+        translation = translation_orig + gripper_offset * approach_vector
+        rotation = rotation_gsnet.reshape(9)
         object_id = grasp['object_id']
 
         single_grasp = np.concatenate([
@@ -114,6 +119,7 @@ def pred_decode(uni_grasp_list):
     
     return grasp_array
 
+
 def save_grasps_to_dumpdir(grasps, dir, scene_list, batch_idx, batch_size, collision_thresh):
     
 
@@ -125,11 +131,11 @@ def save_grasps_to_dumpdir(grasps, dir, scene_list, batch_idx, batch_size, colli
         preds = grasp_preds
         gg = GraspGroup(preds)
         # collision detection
-        # if collision_thresh > 0:
-        #     cloud = test_dataset.get_data(data_idx, return_raw_cloud=True)
-        #     mfcdetector = collision_detector.ModelFreeCollisionDetector(cloud, voxel_size=0.005)
-        #     collision_mask = mfcdetector.detect(gg, approach_dist=0.05, collision_thresh=collision_thresh)
-        #     gg = gg[~collision_mask]
+        if collision_thresh > 0:
+            cloud = test_dataset.get_data(data_idx, return_raw_cloud=True)
+            mfcdetector = collision_detector.ModelFreeCollisionDetector(cloud, voxel_size=0.005)
+            collision_mask = mfcdetector.detect(gg, approach_dist=0.05, collision_thresh=collision_thresh)
+            gg = gg[~collision_mask]
         # save grasps
         save_dir = os.path.join(dir, scene_list[data_idx], "realsense")
         save_path = os.path.join(save_dir, str(data_idx % 256).zfill(4) + '.npy')
@@ -228,7 +234,7 @@ if __name__ == "__main__":
                     batch_data[key] = batch_data[key].to(device)
             
             pcl = batch_data["point_clouds"]
-            grasps, pcl = model.predict(pcl[0].cpu().numpy(), visualize=False) 
+            grasps, pcl = model.predict(pcl[0].cpu().numpy(), visualize=True) 
             save_grasps_to_dumpdir(grasps, RESULTS_DIR, scene_list, batch_idx, BATCH_SIZE, COLLISION_THRESH)
     elif FLAGS.eval:
         if FLAGS.debug:
