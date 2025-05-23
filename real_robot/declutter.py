@@ -140,7 +140,7 @@ if __name__ == "__main__":
     
 
     planner = GraspPlanner(C,CONFIG, log = None, MODEL=MODEL, mode='real' )
-    planner.homing(C, bot, home_position, home_quaternion)
+    # planner.homing(C, bot, home_position, home_quaternion)
     planner.opti_track_calibrate(C)
     
     pcl = C.addFrame('pcl', "realsense_cam_trans")
@@ -148,6 +148,8 @@ if __name__ == "__main__":
     
     if EXPERIMENT['calibration']:
         calibrate_offset(C)
+    elif EXPERIMENT['continuous_mode']:
+        print("in continuous mode")
     else:
         calibration_offset = np.load("calibration_offset.npy", allow_pickle=True).item()
         print(calibration_offset["position"])
