@@ -8,12 +8,13 @@ EXPERIMENT:
   scene_path: table_clear/table_clear_scenes.yaml
   drop_position: [0.8, -.35, 1.0]
   success_threshold: 0.20
-  extra_grasp_attempts: 2
+  extra_grasp_attempts: 0
   max_inference_attempts: 2
   log_dir: log
   run_remote_inference: False
   init_workspace_online: False
   run_as_simulation: True
+
 VISUALIZATION:
   visualize_candidates_o3d: False
   visualize_best_o3d: False
@@ -43,6 +44,6 @@ BOTSIM:
   verbose: 0
 SIMULATOR:
   tau: 5e-4
-  run_realtime_simulation: True
+  run_realtime_simulation: False
 SEED: 100
   

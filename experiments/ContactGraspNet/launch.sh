@@ -7,4 +7,5 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --config "config_original.yaml" \
   --exp_tag CGN \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNet/results\
-  --gpu 2
+  --gpu 5\
+  --num_runs 5

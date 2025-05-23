@@ -215,7 +215,7 @@ def pick_drop():
             C.view(VISUALIZE_VIEW)
 
             if SIM:
-                
+                sim.sync_objects(factor=5)
                 _, _, points = sim.get_sim_pcl()
                
                 
@@ -256,11 +256,11 @@ def pick_drop():
             if found_valid_paths:
                 if SIM: 
                     planner.sim_execute_pick( sim, path, back_path)
-                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
+                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame,threshold=CONFIG['EXPERIMENT']['success_threshold'])
                     planner.sim_execute_gripper_open( sim)
                 else:
                     planner.execute_pick(C, bot, path, back_path)
-                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame)
+                    grasp_success = planner.evaluate_pick_drop_grasp(C,frame,threshold=CONFIG['EXPERIMENT']['success_threshold'])
                     planner.execute_drop(C, bot)
 
                 if grasp_success:
@@ -284,7 +284,7 @@ def pick_drop():
         del C 
         time.sleep(2)
         summary.summary()
-    summary.pickle_save(f"pick_drop_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+    summary.pickle_save(f"pick_drop_experiment_{MODEL}_{TAG}__SEED{SEED}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
 
 
 def headless_pick_drop():

@@ -57,7 +57,8 @@ class ShapenetSceneBuilder:
         self.object_ids = []
         self.primitive_scale = []
         self.dimensions = []
-        
+        print(f'Placing scene objects with SEED {seed}')
+
     def initialize_workspace(self,C:ry.Config, bot:ry.BotOp, VISUALIZE_VIEW=False,save_workspace_coords=False):
         _, _, points = bot.getImageDepthPcl("topCamera")
         camera_center = C.getFrame("topCamera").getPosition()
@@ -750,7 +751,7 @@ class ShapenetSceneBuilder:
     def get_path_to_object(self, obj_idx : int) -> str:
         return self.path+"/"+self.get_object_id(obj_idx)
     
-    def add_objects_to_scene(self, C: ry.Config) -> None:
+    def add_objects_to_scene(self, C: ry.Config, set_contact=False, debug=False) -> None:
         """
         Adds an object to the RAI scene.
 
@@ -793,23 +794,25 @@ class ShapenetSceneBuilder:
                 alpha, beta, gamma = 0, 0, 0
             print('OBJECT INERTIA:', self.inertias[object_idx])
             if ry.__version__ == '0.2.9.dev2':
-                debug_frame = {
-                    "vertices": decomp_mesh.vertices,
-                    "faces": decomp_mesh.faces,
-                    "cvxParts": self.convex_parts[object_idx],
-                    "mass": mass,
-                    "inertia": self.inertias[object_idx],
-                    "position": self.placed_positions[object_idx],
-                    "rotation": getQuaternionFromRotation(alpha, beta, gamma),
-                    "colors": self.object_colors[object_idx]
-                }
-                debug_frames.append(debug_frame)
+                if debug:
+                    debug_frame = {
+                        "vertices": decomp_mesh.vertices,
+                        "faces": decomp_mesh.faces,
+                        "cvxParts": self.convex_parts[object_idx],
+                        "mass": mass,
+                        "inertia": self.inertias[object_idx],
+                        "position": self.placed_positions[object_idx],
+                        "rotation": getQuaternionFromRotation(alpha, beta, gamma),
+                        "colors": self.object_colors[object_idx]
+                    }
+                    debug_frames.append(debug_frame)
                 converted_colors = self.object_colors[object_idx]
                 f = C.addFrame(f'mesh_{self.object_idcs[object_idx]}')
                 self.frame_names.append(f'mesh_{self.object_idcs[object_idx]}')
                 f.setMesh(decomp_mesh.vertices, decomp_mesh.faces, cvxParts=self.convex_parts[object_idx], colors=converted_colors)
                 f.setMass(mass,self.inertias[object_idx])
-                # f.setContact(1)
+                if set_contact:
+                    f.setContact(1)
                 f.setPosition(self.placed_positions[object_idx])
                 f.setQuaternion(getQuaternionFromRotation(alpha,beta,gamma)) 
                 f.convertDecomposedShapeToChildFrames()
@@ -821,8 +824,9 @@ class ShapenetSceneBuilder:
                 # C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))
                 C.addFrame(f'mesh_{self.object_idcs[object_idx]}','', f'mesh_decomp: <{self.updated_h5s[object_idx]}>').setMass(mass).setPosition(self.placed_positions[object_idx]).setQuaternion(getQuaternionFromRotation(alpha,beta,gamma))  #.setContact(1).setMesh(vert,tri).setPosition(self.placed_positions[object_idx])
             frames.append(f'mesh_{self.object_idcs[object_idx]}')
-        with open("debug_scene.pkl", "wb") as f:
-            pickle.dump(debug_frames, f) 
+        if debug:
+            with open("debug_scene.pkl", "wb") as f:
+                pickle.dump(debug_frames, f) 
         return frames
 
     def add_primitive_objects_to_scene(self, C: ry.Config) -> None:

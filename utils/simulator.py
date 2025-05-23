@@ -34,8 +34,8 @@ class Simulator:
         # Note: has to be in this specific order because spline has to be for reset state
         self._sim.setState(*self._sim.getState())
         self._sim.resetSplineRef()
-    def sync_objects(self): 
-        for i in range(3000):
+    def sync_objects(self, factor: int = 1) -> None: 
+        for i in range(factor*3000):
             self._sim.step([], self.tau, ry.ControlMode.spline)
     def close_gripper(self):
         # self._sim.closeGripper("l_gripper")

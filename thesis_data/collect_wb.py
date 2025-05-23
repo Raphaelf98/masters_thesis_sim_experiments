@@ -1,39 +1,52 @@
 import wandb
 import matplotlib.pyplot as plt
-import numpy as np
 import matplotlib as mpl
+import argparse
 
-# First, define the LaTeX setup before plotting.
-def setup_latex_plots():
-    mpl.use("pgf")
+# Setup LaTeX-style plots (but saves to PDF)
+def setup_pdf_plots():
     mpl.rcParams.update({
-        "pgf.texsystem": "pdflatex",
         "font.family": "serif",
         "text.usetex": True,
-        "pgf.rcfonts": False,
         "figure.figsize": (5, 3),
-        "pgf.preamble": "\n".join([
-            r"\usepackage[utf8x]{inputenc}",
-            r"\usepackage[T1]{fontenc}",
-            r"\usepackage{times}"
-        ]),
+        "text.latex.preamble": r"\usepackage{times}",
     })
 
-# Load Wandb data
+# Load WandB run data
 def load_wandb_data(username, project, run_id):
     api = wandb.Api()
     run = api.run(f"{username}/{project}/{run_id}")
-    df = run.history()
+    df = run.history(keys=None, pandas=True)
     return df
 
-# Separate data
-def prepare_data(df):
-    df_train = df[['_step', 'loss']].dropna(subset=['loss'])
-    df_eval = df[['_step', 'grasp_success', 'object_grasp_ratio']].dropna(how='all', subset=['grasp_success', 'object_grasp_ratio'])
-    df_val = df[['_step', 'validation/loss']].dropna(subset=['validation/loss'])
-    return df_train, df_eval, df_val
+# Extract valid grasp_success data and assign synthetic step indices
+def prepare_eval_data(df, log_interval):
+    def is_float(val):
+        try:
+            float(val)
+            return True
+        except (ValueError, TypeError):
+            return False
 
-# Plot individual metrics
+    valid_rows = df[df['grasp_success'].apply(is_float)].copy()
+
+    if valid_rows.empty:
+        print("No valid 'grasp_success' entries found.")
+        return [], []
+
+    valid_rows['grasp_success'] = valid_rows['grasp_success'].astype(float)
+    print(f"Total valid grasp_success entries: {len(valid_rows)}")
+
+    # Assign synthetic steps assuming periodic logging
+    steps = [log_interval * (i + 1) for i in range(len(valid_rows))]
+    grasp_success = valid_rows['grasp_success'].tolist()
+
+    for step, gs in zip(steps, grasp_success):
+        print(f"Step: {step}, Grasp Success: {gs}")
+
+    return steps, grasp_success
+
+# Plot helper
 def plot_metric(x, y, xlabel, ylabel, title, color='blue'):
     plt.figure(figsize=(10, 4))
     plt.plot(x, y, color=color, linewidth=1.5)
@@ -43,49 +56,28 @@ def plot_metric(x, y, xlabel, ylabel, title, color='blue'):
     plt.grid(True)
     plt.tight_layout()
 
-# Main execution
+# Main entry point
 if __name__ == "__main__":
-    username = 'raphael98-technical-university-of-berlin'
-    project = 'ContactGraspNet'
-    run_id = 'u8v57k0b'
+    parser = argparse.ArgumentParser(description="Plot WandB training metrics.")
+    parser.add_argument('--project', type=str, required=True, help='WandB project name')
+    parser.add_argument('--run_id', type=str, required=True, help='WandB run ID')
+    parser.add_argument('--username', type=str, default='raphael98-technical-university-of-berlin', help='WandB username')
+    parser.add_argument('--log_interval', type=int, default=1501, help='Step interval for grasp_success logging')
+    parser.add_argument('-p', '--preview', action='store_true', help='Show plot before saving')
+    parser.add_argument('--out', type=str, default='/home/raphael/mount/plots/test_train.pdf', help='Output PDF path')
+    args = parser.parse_args()
 
-    df = load_wandb_data(username, project, run_id)
-    df_train, df_eval, df_val = prepare_data(df)
+    df = load_wandb_data(args.username, args.project, args.run_id)
+    steps, grasp_success = prepare_eval_data(df, args.log_interval)
 
-    # Call this before any plotting commands!
-    setup_latex_plots()
+    if not steps:
+        print("Aborting: No valid data for plotting.")
+        exit(1)
 
-    # Plot and directly save to PGF (Do NOT call plt.show())
-    plot_metric(df_train['_step'], df_train['loss'], 'Training Steps', 'Loss', 'Loss over Training Steps', 'blue')
-    plt.savefig('/home/raphael/mount/plots/test_train.pgf')
+    setup_pdf_plots()
+    plot_metric(steps, grasp_success, 'Training Steps', 'Grasp Success', 'Grasp Success over Training Steps', 'blue')
 
-    # Repeat the process separately for each metric you want to save in PGF format
+    if args.preview:
+        plt.show()
 
-# import matplotlib.pyplot as plt
-# import matplotlib as mpl
-
-# mpl.use("pgf")
-# mpl.rcParams.update({
-#     "pgf.texsystem": "pdflatex",
-#     "font.family": "serif",
-#     "text.usetex": True,
-#     "pgf.rcfonts": False,
-#     "font.size": 10,
-#     "figure.figsize": (5, 3),
-#     "pgf.preamble": "\n".join([
-#         r"\usepackage[utf8x]{inputenc}",
-#         r"\usepackage[T1]{fontenc}",
-#         r"\usepackage{times}"
-#     ])
-# })
-
-# # Example plot to ensure content is plotted
-# plt.plot([1, 2, 3], [4, 5, 6], label="Sample Line")
-
-# plt.xlabel("X Axis")
-# plt.ylabel("Y Axis")
-# plt.title("Sample Plot")
-# plt.legend()
-
-# # Save after plotting commands
-# plt.savefig("/home/raphael/mount/plots/abctrain.pgf")
+    plt.savefig(args.out)

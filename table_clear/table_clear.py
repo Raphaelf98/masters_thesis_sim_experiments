@@ -166,7 +166,7 @@ def table_clear():
 
         builder.place_multiple_objects(scene)
         builder.render_scene()
-        frames = builder.add_objects_to_scene(C)
+        frames = builder.add_objects_to_scene(C, set_contact=True)
         
         scene_data= builder.log_scene_details(SCENES[name])
         experiment_log.log_scene_data(scene_data)
@@ -185,13 +185,14 @@ def table_clear():
         C.view(VISUALIZE_VIEW)
         number_of_objects = len(frames)
         for i in range(number_of_objects+EXPERIMENT_CONFIG['extra_grasp_attempts']):
-            time.sleep(2)
+            
             if SIM:
-                
+                sim.sync_objects(factor=5)
                 _, _, points = sim.get_sim_pcl()
                 
                 
             else:
+                time.sleep(2)
                 _, _, points = bot.getImageDepthPcl("topCamera")
                 
 
@@ -235,6 +236,7 @@ def table_clear():
                     planner.sim_execute_table_clears( sim, path1, path2, path3)
                     frames, remove_frame = planner.evaluate_table_clear_grasp(C,frames, threshold=EXPERIMENT['success_threshold'])
                     planner.sim_execute_table_drop( sim, path4)
+                    sim.sync_objects(factor=1)
                     sim.reset()
                     break
                 else:
@@ -257,7 +259,7 @@ def table_clear():
         del C 
         time.sleep(2)
     summary.summary()
-    summary.pickle_save(f"table_clear_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+    summary.pickle_save(f"table_clear_experiment_{MODEL}_{TAG}_SEED{SEED}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
 
 def headless_table_clear():
     disp = Display(visible=0, size=(1024, 768))

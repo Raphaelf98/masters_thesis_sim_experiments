@@ -154,6 +154,7 @@ def grasp_shake():
 
    
     print(f'{ry.compiled()} Version {ry.__version__}')
+    
     set_ry_params(PHYSIX, BOTSIM)
    
     builder = ShapenetSceneBuilder(DATA_PATH, SHAPENET_CONFIG, seed=SEED)
@@ -207,7 +208,7 @@ def grasp_shake():
                 bot.sync(C, 2)
 
             if SIM:
-                
+                sim.sync_objects(factor=1)
                 _, _, points = sim.get_sim_pcl()
                 
                 
@@ -283,7 +284,7 @@ def grasp_shake():
         del C 
         time.sleep(2)
         summary.summary()
-    summary.pickle_save(f"grasp_shake_experiment_{MODEL}_{TAG}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
+    summary.pickle_save(f"grasp_shake_experiment_{MODEL}_{TAG}__SEED{SEED}_{datetime.now().strftime('%Y%m%d_%H%M')}.pkl")
 
 def headless_grasp_shake():
     disp = Display(visible=0, size=(1024, 768))

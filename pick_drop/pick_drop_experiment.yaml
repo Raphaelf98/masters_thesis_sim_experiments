@@ -3,6 +3,7 @@ EXPERIMENT:
   scene_path: scenes/pick_drop_scene.yaml
   log_dir: log
   drop_point: [0.0, 0.25, 1.2]
+  success_threshold: 0.2
   max_num_picks : 5
   max_inference_attempts: 2
   run_remote_inference: False
@@ -36,7 +37,7 @@ PHYSX:
   gripperKd: 100.0
 SIMULATOR:
   tau: 5e-4
-  run_realtime_simulation: False
+  run_realtime_simulation: True
 BOTSIM:
   verbose: 0
 SEED: 100
