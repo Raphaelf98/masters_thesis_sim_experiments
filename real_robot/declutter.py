@@ -90,11 +90,13 @@ if __name__ == "__main__":
                         help='Config file for the model')
     parser.add_argument('--results_dir', type=str, required=True,
                         help='Results directory to save the results')
-    parser.add_argument('--exp_tag', type=str, default='',
-                        help='Tag for results directory')
-    # parser.add_argument('--scene', type=str, required=True, help='Scene name or ID')
-    # parser.add_argument('--num_objects', type=int, required=True, help='Number of objects in the scene')
-    # parser.add_argument('--csv_path', type=str, required=True, help='Path to output CSV file')
+    parser.add_argument('--scene', type=str, required=True,
+                        help='scene1, scene2 ...')
+    parser.add_argument('--num_objects', type=int, required=True,
+                        help='1, 2 ...')
+    parser.add_argument('--exp_tag', type=str, required=False,
+                        help='CF, CGN ...')
+
 
     FLAGS = parser.parse_args()
     CONFIG = load_config(os.path.join(REAL_ROBOT_DIR,"real_robot.yaml"))
@@ -103,19 +105,14 @@ if __name__ == "__main__":
     MODEL_CKPT= FLAGS.ckpt
     CONFIG_FILE= FLAGS.config_file
     RESULTS_DIR= FLAGS.results_dir
-    TAG= FLAGS.exp_tag
     NAME = FLAGS.name # only applies for transformer
+    SCENE = FLAGS.scene
+    NUM_OBJECTS = FLAGS.num_objects
+    EXP_TAG = FLAGS.exp_tag
 
-    # SCENE_NAME = FLAGS.scene
-    # NUM_OBJECTS = FLAGS.num_objects
-    # CSV_PATH = FLAGS.csv_path
-    scene_name = "debug_scene"
-    num_objects = 4
-    csv_path = "/home/raphael/thesis_experiments/real_robot/GSNet/results"
-    # scene_name = CONFIG['EXPERIMENT']['scene']
-    # num_objects = CONFIG['EXPERIMENT']['num_objects']
-    csv_path = os.path.join(csv_path, f"{scene_name}_results.csv")
-    _, experiment_counts = initialize_or_load_csv(csv_path, scene_name, num_objects)
+
+    csv_path = os.path.join(RESULTS_DIR, f"{MODEL}_{SCENE}_{EXP_TAG}_results.csv")
+    _, experiment_counts = initialize_or_load_csv(csv_path, SCENE, NUM_OBJECTS)
 
     VISUALIZE_CANDIDATES = CONFIG['VISUALIZATION']['visualize_candidates_o3d']
     VISUALIZE_BEST = CONFIG['VISUALIZATION']['visualize_best_o3d']

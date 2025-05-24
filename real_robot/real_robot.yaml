@@ -1,7 +1,8 @@
 EXPERIMENT:
   name: table_clear
   scene_path: table_clear/table_clear_scenes.yaml
-  drop_position: [-0.5,  .4, 1.0]
+  drop_position: [-0.61620786, -0.38739349,  0.91845621]
+  drop_quaternion: [0.70869324, -0.00270045, -0.01901496, -0.7052553]
   drop_valid_radius: 0.1
   success_threshold: 0.05
   max_grasp_attempts: 2
@@ -20,14 +21,14 @@ EXPERIMENT:
   sparsify_point_cloud: True
   sparsify_point_cloud_pts: 80000
   sparsify_point_cloud_std: 0.8
-  max_z_range: 0.6 #0.7
+  max_z_range: 0.85 #0.7
   gripper_offset:
     - 0.00
     - 0.0
     - -0.00
   fov_crop:
-    horizontal: 0.2
-    vertical: 0.25
+    horizontal: 0.3
+    vertical: 0.425
   calibration: False
   continuous_mode: True
 VISUALIZATION:
