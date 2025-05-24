@@ -572,11 +572,12 @@ def initialize_or_load_csv(csv_path, scene_name, num_objects):
     Returns:
         (header_written, counts): whether the header was just written, and a dictionary of counts.
     """
-    header = ['scene', 'num_objects', 'num_inferences', 'num_grasp_attempts', 'num_successful_grasps']
+    header = ['scene', 'num_objects', 'num_inferences','num_fallbacks', 'num_grasp_attempts', 'num_successful_grasps']
     counts = {
         'scene': scene_name,
         'num_objects': num_objects,
         'num_inferences': 0,
+        'num_fallbacks': 0,
         'num_grasp_attempts': 0,
         'num_successful_grasps': 0
     }
@@ -595,6 +596,7 @@ def initialize_or_load_csv(csv_path, scene_name, num_objects):
         if len(reader) > 0:
             last_entry = reader[-1]
             counts['num_inferences'] = int(last_entry['num_inferences'])
+            counts['num_fallbacks'] = int(last_entry['num_fallbacks'])
             counts['num_grasp_attempts'] = int(last_entry['num_grasp_attempts'])
             counts['num_successful_grasps'] = int(last_entry['num_successful_grasps'])
 
@@ -604,7 +606,7 @@ def update_csv(csv_path, counts):
     """
     Appends the latest counts as a new row in the CSV file.
     """
-    header = ['scene', 'num_objects', 'num_inferences', 'num_grasp_attempts', 'num_successful_grasps']
+    header = ['scene', 'num_objects', 'num_inferences','num_fallbacks', 'num_grasp_attempts', 'num_successful_grasps']
     with open(csv_path, 'a', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=header)
         writer.writerow(counts)

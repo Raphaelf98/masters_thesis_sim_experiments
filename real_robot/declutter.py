@@ -134,7 +134,8 @@ if __name__ == "__main__":
     C.view(False, 'this is your workspace data structure C -- NOT THE SIMULTATION')
     bot = ry.BotOp(C, useRealRobot=True)
     bot.sync(C)
-    
+    C.delFrame('panda_collCameraWrist')
+
 
     planner = GraspPlanner(C,CONFIG, log = None, MODEL=MODEL, mode='real' )
     # planner.homing(C, bot, home_position, home_quaternion)
@@ -180,6 +181,8 @@ if __name__ == "__main__":
             #pcl.setPointCloud(masked_depth, image)
             print('running remote inference')
             grasps,_ = inference_client.request_inference(MODEL, pcloud)
+            grasps = grasps[:EXPERIMENT['topk']]
+
             if VISUALIZE_CANDIDATES:
                 grasp_frames =[]
                 for i, grasp in enumerate(grasps):
@@ -196,7 +199,53 @@ if __name__ == "__main__":
                     continue
             else:
                 print("Grasps found")
-                path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points, real_robot_offset=gripper_offset)
+                
+                while True:
+                    state = "continue"
+                    path1, path2, path3, path4, grasps = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],boundary_points= boundary_points, real_robot_offset=gripper_offset)
+                    if path1 is not None and path2  is not None and path3  is not None and path4 is not None:
+                        
+                        while bot.getKeyPressed() !=ord('f') or bot.getKeyPressed() !=ord('c') :
+                            if bot.getKeyPressed() ==ord('f'):
+                                state = "fallback"
+                                experiment_counts['num_fallbacks'] += 1
+                                try:
+                                    grasps.pop(0)
+                                except:
+                                    print("no grasps left")
+                                    break
+                                print("falling back")
+                                print(f"# {len(grasps)} left")
+                                time.sleep(1)
+                                bot.sync(C, .1)
+                                break
+                            if bot.getKeyPressed() ==ord('c'):
+                                state = "break"
+                                print("continuing")
+                                time.sleep(1)
+                                bot.sync(C, .1)
+                                break
+                            print("waiting for decision .. ")
+                            time.sleep(1)
+                            bot.sync(C, .1)
+
+
+                        if state == 'fallback':
+                            continue
+                        if state == 'break':
+                            break
+                    else:
+                        try:
+                            grasps.pop(0)
+                        except:
+                            print("no grasps left")
+                            break # fallback to next best grasp candidate
+                        experiment_counts['num_fallbacks'] += 1
+                       
+                        if len(grasps) == 0:
+                            print("No more grasps left to fall back to")
+                            break
+
 
             if path1 is None or path2 is None or path3 is None or path4 is None:
                 print('No path found')
@@ -215,6 +264,7 @@ if __name__ == "__main__":
                 update_csv(csv_path, experiment_counts)
                 print("Executing Grasp")
                 # robot_grasp(C,path, back_path)
+
                 planner.execute_table_clear(C, bot, path1, path2, path3, path4)
                 planner.execute_table_drop(C, bot,  path4)
 

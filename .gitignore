@@ -32,5 +32,5 @@ ap_metric/dump_dir
 debug_grasp.pkl
 debug_scene.pkl
 *.pkl
-*.csv
+
 experiments/*/results

@@ -7,8 +7,10 @@ EXPERIMENT:
   success_threshold: 0.05
   max_grasp_attempts: 2
   max_inference_attempts: 2
+  fallback_iterations: 10
   log_dir: log
   run_remote_inference: False
+  topk: 2000 
   home_position:
     - 0.0038932803108106748
     - 0.24376996353043076
@@ -21,7 +23,7 @@ EXPERIMENT:
   sparsify_point_cloud: True
   sparsify_point_cloud_pts: 80000
   sparsify_point_cloud_std: 0.8
-  max_z_range: 0.85 #0.7
+  max_z_range: 1 #0.7
   gripper_offset:
     - 0.00
     - 0.0
@@ -30,7 +32,7 @@ EXPERIMENT:
     horizontal: 0.3
     vertical: 0.425
   calibration: False
-  continuous_mode: True
+  continuous_mode: False
 VISUALIZATION:
   visualize_candidates_o3d: True
   visualize_best_o3d: False
