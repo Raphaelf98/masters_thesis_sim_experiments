@@ -147,7 +147,13 @@ class Summary:
             successful_grasps = exp_data.get('successful_grasps', 0)
 
             object_grasps_len_list = [len(grasps) for grasps in object_grasps]
-            total_grasps_len_list = [len(grasps) for grasps in total_grasps]
+            total_grasps_len_list = []
+            for grasps in total_grasps:
+                num_total_grasps_per_exp = len(grasps)
+                if num_total_grasps_per_exp == 0: 
+                    num_total_grasps_per_exp = -1 # makes sure that we do not divide by zero when computing object_grasp_ratio, object grasps will be zero if total grasps are zero
+                total_grasps_len_list.append(num_total_grasps_per_exp)
+
             grasp_success_ratio = successful_grasps / len(total_grasps) if len(total_grasps) > 0 else 0
             object_grasp_ratio = (
                 sum(object_grasps_len_list[i] / total_grasps_len_list[i] for i in range(len(total_grasps_len_list)))

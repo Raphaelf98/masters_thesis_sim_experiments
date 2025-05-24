@@ -8,4 +8,6 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --exp_tag CGN \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactGraspNet/results\
   --gpu 5\
-  --num_runs 5
+  --num_runs 5\
+  --experiments pick_drop\
+  --seeds 2

@@ -499,7 +499,7 @@ class GraspPlanner:
             ways.addObjective([3.], ry.FS.positionDiff, ['l_gripper', 'way3'], ry.OT.eq, scale=[1e1]) ## impose a constraint to reach a predefined grasp
             ways.addObjective([4.], ry.FS.jointState, [], ry.OT.eq, scale=[1e1], target=C.getJointState()) ## impose 'some' constaint also on the 2nd frame, here just lift, later, place with other orientation
         #ways.addObjective([2.], ry.FS.poseDiff, ["l_gripper", 'way2'], ry.OT.eq, [1e1])
-        ret = ways.solve(2)
+        ret = ways.solve(0)
         print('grasp costs/feasibilities:', ret) ## this info is a metric for how good/feasible the grasp is kinematically
 
         if not ret.feasible:
@@ -512,7 +512,7 @@ class GraspPlanner:
         motion1 = ways.sub_motion(0)
         motion1.approach([.8,1.], 'l_gripper') ## this generates the motion to the first waypoint, with the last 20% constrained to be an 'approach' to the grasp
         
-        ret_1 = motion1.solve()
+        ret_1 = motion1.solve(0)
         # if self.vis_config['komo_view']:
         #     motion1.komo.view(True)
         # motion1.view(True)
@@ -522,21 +522,21 @@ class GraspPlanner:
     
         motion2 = ways.sub_motion(1, True,  1e-3, 1e-2)
         # motion2.komo.addModeSwitch([0,1], ry.SY.stable, ["l_gripper", best_frame], True)
-        ret_2 = motion2.solve()  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+        ret_2 = motion2.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
         
         if not ret_2.feasible:
             C.view(False)
             return None, None, None, None
         
         motion3 = ways.sub_motion(2, accumulated_collisions=False)
-        ret_3 = motion3.solve()  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+        ret_3 = motion3.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
        
         if not ret_3.feasible:
             C.view(False)
             return None, None, None, None
         
         motion4 = ways.sub_motion(3, accumulated_collisions=False)
-        ret_4 = motion4.solve()  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
+        ret_4 = motion4.solve(0)  ## no additional constraints at all on the motion between 1st and 2nd waypoint; later: up and down motion
        
         if not ret_4.feasible:
             C.view(False)

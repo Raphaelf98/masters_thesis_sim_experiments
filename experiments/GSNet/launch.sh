@@ -8,4 +8,6 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --exp_tag GSNet \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/GSNet/results\
   --gpu 6\
-  --num_runs 5
+  --num_runs 5\
+  --experiments grasp_shake table_clear\
+  --seeds 0 1

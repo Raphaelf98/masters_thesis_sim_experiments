@@ -8,4 +8,4 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --exp_tag CFSA \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2SA/results\
   --gpu 6\
-  --num_runs 10 
+  --num_runs 5
