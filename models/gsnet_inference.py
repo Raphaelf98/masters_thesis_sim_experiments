@@ -78,9 +78,12 @@ class GSNetInference:
         print(f'Model has {sum(p.numel() for p in self.net.parameters() if p.requires_grad)} Parameters')
     
         self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        print(f"Using device: {self.device}")
         self.net.to(self.device)
+        print("-> Initializing GSNetInference with checkpoint:", self.checkpoint_path)
         # Load checkpoint
         checkpoint = torch.load(self.checkpoint_path)
+        print("-> Loading checkpoint from:", self.checkpoint_path)
         try:
             self.net.load_state_dict(checkpoint['model_state_dict'])
         except:
@@ -90,7 +93,7 @@ class GSNetInference:
         print("-> loaded checkpoint %s (epoch: %d)" % (self.checkpoint_path, start_epoch))
 
         self.net.eval()
-
+        print("-> GSNetInference initialized successfully.")
     def predict(self, pcl, visualize=False):
 
         if len(pcl) >= self.num_point:
