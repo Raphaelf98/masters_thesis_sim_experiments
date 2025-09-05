@@ -1,0 +1,46 @@
+2025-07-22 11:17:47,460 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 299, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 119, in pick_drop
+    import torch
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/__init__.py", line 2016, in <module>
+    from torch import _VF as _VF, functional as functional  # usort: skip
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/functional.py", line 7, in <module>
+    import torch.nn.functional as F
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/nn/__init__.py", line 8, in <module>
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/nn/modules/__init__.py", line 1, in <module>
+    from .module import Module  # usort: skip
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/nn/modules/module.py", line 29, in <module>
+    from torch.utils._python_dispatch import is_traceable_wrapper_subclass
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/__init__.py", line 8, in <module>
+    from torch.utils import (
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/__init__.py", line 1, in <module>
+    from torch.utils.data.dataloader import (
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 21, in <module>
+    import torch.utils.data.graph_settings
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/graph_settings.py", line 8, in <module>
+    from torch.utils.data.datapipes.iter.sharding import (
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/datapipes/__init__.py", line 1, in <module>
+    from torch.utils.data.datapipes import dataframe as dataframe, iter as iter, map as map
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/datapipes/dataframe/__init__.py", line 1, in <module>
+    from torch.utils.data.datapipes.dataframe.dataframes import (
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/datapipes/dataframe/dataframes.py", line 4, in <module>
+    from torch.utils.data.datapipes._decorator import functional_datapipe
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/datapipes/_decorator.py", line 7, in <module>
+    from torch.utils.data.datapipes.datapipe import IterDataPipe, MapDataPipe
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/data/datapipes/datapipe.py", line 16, in <module>
+    dill = import_dill()
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/utils/_import_utils.py", line 36, in import_dill
+    import dill
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/dill/__init__.py", line 26, in <module>
+    from ._dill import (
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/dill/_dill.py", line 177, in <module>
+    from _pyio import open as _open
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1012, in get_code
+  File "<frozen importlib._bootstrap_external>", line 672, in _compile_bytecode
+KeyboardInterrupt

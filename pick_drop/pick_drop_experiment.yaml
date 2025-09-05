@@ -37,7 +37,7 @@ PHYSX:
   gripperKd: 100.0
 SIMULATOR:
   tau: 5e-4
-  run_realtime_simulation: False
+  run_realtime_simulation: True
 BOTSIM:
   verbose: 0
 SEED: 100

@@ -1,0 +1,72 @@
+2025-07-22 11:24:19,192 [INFO]: CUDA is available! 🎉
+2025-07-22 11:24:19,254 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:24:20,240 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:24:20,241 [INFO]: CUDA Device Count: 6
+2025-07-22 11:24:20,241 [INFO]: Device name:
+2025-07-22 11:24:20,241 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:24:20,241 [INFO]: CUDA version:
+2025-07-22 11:24:20,241 [INFO]: 12.4
+2025-07-22 11:24:20,242 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:24:20,242 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:24:20,242 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:24:20,242 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:24:20,245 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:24:20,245 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:24:20,473 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:24:20,475 [INFO]: OBJECT INERTIA:
+2025-07-22 11:24:20,475 [INFO]: [[ 2.9329892e-04 -3.3774667e-11 -4.0925423e-11]
+ [-3.3774667e-11  2.9329630e-04 -2.0613269e-09]
+ [-4.0925423e-11 -2.0613269e-09  2.1038311e-04]]
+2025-07-22 11:24:20,476 [INFO]: attributes
+2025-07-22 11:24:20,477 [INFO]: {}
+2025-07-22 11:24:20,477 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:24:20,477 [INFO]: Object:     obj_box1
+2025-07-22 11:24:20,477 [INFO]:   Index:      31
+2025-07-22 11:24:20,477 [INFO]:   Position:   [-0.01589157  0.21785603  0.67509916]
+2025-07-22 11:24:20,478 [INFO]:   Rotation:   [90, 90, 90]
+2025-07-22 11:24:20,478 [INFO]:   Translation:[-0.00665284  0.00741865  0.02483069]
+2025-07-22 11:24:20,478 [INFO]:   Scaling:    0.2
+2025-07-22 11:24:20,478 [INFO]:   Mass:       0.0041
+2025-07-22 11:24:20,479 [INFO]:   Inertia:    [[0.00029329891549423337, -3.377466709086896e-11, -4.0925422772897235e-11], [-3.377466709086896e-11, 0.00029329629614949226, -2.0613268869595913e-09], [-4.0925422772897235e-11, -2.0613268869595913e-09, 0.0002103831066051498]]
+2025-07-22 11:24:20,479 [INFO]: -----------------------------------
+2025-07-22 11:24:45,821 [INFO]: Grasps found
+2025-07-22 11:24:45,822 [INFO]: Removing boundary grasps...
+2025-07-22 11:24:45,825 [INFO]: found #0 boundary grasps and #29 in total
+2025-07-22 11:24:46,021 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:24:46,022 [INFO]: { time: 0.043693, evals: 50, done: 1, feasible: 1, eq: 1.48088e-06, ineq: 0, sos: 0.146407, f: 0, x-dim: [14] }
+2025-07-22 11:24:46,156 [INFO]: Path and grasp found
+2025-07-22 11:25:08,343 [INFO]: evaluate pick drop grasp
+2025-07-22 11:25:10,347 [INFO]: Grasp was successful
+2025-07-22 11:25:19,988 [INFO]: Grasp successful
+2025-07-22 11:25:47,474 [INFO]: Grasps found
+2025-07-22 11:25:47,474 [INFO]: Removing boundary grasps...
+2025-07-22 11:25:47,476 [INFO]: found #0 boundary grasps and #25 in total
+2025-07-22 11:25:47,661 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:25:47,662 [INFO]: { time: 0.038904, evals: 29, done: 1, feasible: 1, eq: 1.74147e-06, ineq: 0, sos: 0.0882725, f: 0, x-dim: [14] }
+2025-07-22 11:25:47,789 [INFO]: Path and grasp found
+2025-07-22 11:25:59,487 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 257, in pick_drop
+    planner.sim_execute_pick( sim, path, back_path)
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 702, in sim_execute_pick
+    sim.close_gripper()
+  File "/home/raphael/thesis/thesis_experiments/utils/simulator.py", line 44, in close_gripper
+    self._sim.step([], self.tau, ry.ControlMode.spline)
+KeyboardInterrupt

@@ -1,0 +1,101 @@
+2025-07-22 12:40:33,983 [INFO]: CUDA is available! 🎉
+2025-07-22 12:40:34,040 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 12:40:35,016 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 12:40:35,017 [INFO]: CUDA Device Count: 6
+2025-07-22 12:40:35,017 [INFO]: Device name:
+2025-07-22 12:40:35,017 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 12:40:35,017 [INFO]: CUDA version:
+2025-07-22 12:40:35,018 [INFO]: 12.4
+2025-07-22 12:40:35,018 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 12:40:35,018 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 12:40:35,018 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 12:40:35,019 [INFO]: Placing scene objects with SEED 22
+2025-07-22 12:40:35,022 [INFO]: Workspace corners in camera frame:
+2025-07-22 12:40:35,022 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 12:40:35,255 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 12:40:35,257 [INFO]: OBJECT INERTIA:
+2025-07-22 12:40:35,257 [INFO]: [[ 2.9329892e-04 -3.3774667e-11 -4.0925423e-11]
+ [-3.3774667e-11  2.9329630e-04 -2.0613269e-09]
+ [-4.0925423e-11 -2.0613269e-09  2.1038311e-04]]
+2025-07-22 12:40:35,258 [INFO]: attributes
+2025-07-22 12:40:35,258 [INFO]: {}
+2025-07-22 12:40:35,258 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 12:40:35,259 [INFO]: Object:     obj_box1
+2025-07-22 12:40:35,259 [INFO]:   Index:      31
+2025-07-22 12:40:35,259 [INFO]:   Position:   [-0.01589157  0.21785603  0.67509916]
+2025-07-22 12:40:35,259 [INFO]:   Rotation:   [90, 90, 90]
+2025-07-22 12:40:35,259 [INFO]:   Translation:[-0.00665284  0.00741865  0.02483069]
+2025-07-22 12:40:35,259 [INFO]:   Scaling:    0.2
+2025-07-22 12:40:35,259 [INFO]:   Mass:       0.0041
+2025-07-22 12:40:35,259 [INFO]:   Inertia:    [[0.00029329891549423337, -3.377466709086896e-11, -4.0925422772897235e-11], [-3.377466709086896e-11, 0.00029329629614949226, -2.0613268869595913e-09], [-4.0925422772897235e-11, -2.0613268869595913e-09, 0.0002103831066051498]]
+2025-07-22 12:40:35,259 [INFO]: -----------------------------------
+2025-07-22 12:41:01,078 [INFO]: Grasps found
+2025-07-22 12:41:01,079 [INFO]: Removing boundary grasps...
+2025-07-22 12:41:01,081 [INFO]: found #0 boundary grasps and #25 in total
+2025-07-22 12:41:01,379 [INFO]: grasp costs/feasibilities:
+2025-07-22 12:41:01,379 [INFO]: { time: 0.121147, evals: 51, done: 1, feasible: 1, eq: 1.03187e-06, ineq: 0, sos: 0.136781, f: 0, x-dim: [14] }
+2025-07-22 12:41:01,515 [INFO]: Path and grasp found
+2025-07-22 12:41:40,628 [INFO]: evaluate pick drop grasp
+2025-07-22 12:41:42,632 [INFO]: Grasp was successful
+2025-07-22 12:41:59,681 [INFO]: Grasp successful
+2025-07-22 12:42:27,219 [INFO]: Grasps found
+2025-07-22 12:42:27,219 [INFO]: Removing boundary grasps...
+2025-07-22 12:42:27,221 [INFO]: found #0 boundary grasps and #22 in total
+2025-07-22 12:42:27,509 [INFO]: grasp costs/feasibilities:
+2025-07-22 12:42:27,510 [INFO]: { time: 0.070642, evals: 21, done: 1, feasible: 1, eq: 1.14737e-06, ineq: 0, sos: 0.0695314, f: 0, x-dim: [14] }
+2025-07-22 12:42:27,642 [INFO]: Path and grasp found
+2025-07-22 12:43:05,811 [INFO]: evaluate pick drop grasp
+2025-07-22 12:43:07,814 [INFO]: Grasp was successful
+2025-07-22 12:43:24,423 [INFO]: Grasp successful
+2025-07-22 12:43:51,968 [INFO]: Grasps found
+2025-07-22 12:43:51,968 [INFO]: Removing boundary grasps...
+2025-07-22 12:43:51,970 [INFO]: found #0 boundary grasps and #26 in total
+2025-07-22 12:43:52,266 [INFO]: grasp costs/feasibilities:
+2025-07-22 12:43:52,266 [INFO]: { time: 0.073063, evals: 22, done: 1, feasible: 1, eq: 1.07087e-05, ineq: 0, sos: 0.0926104, f: 0, x-dim: [14] }
+2025-07-22 12:43:52,387 [INFO]: Path and grasp found
+2025-07-22 12:44:30,922 [INFO]: evaluate pick drop grasp
+2025-07-22 12:44:32,925 [INFO]: Grasp was successful
+2025-07-22 12:44:49,480 [INFO]: Grasp successful
+2025-07-22 12:45:16,813 [INFO]: Grasps found
+2025-07-22 12:45:16,813 [INFO]: Removing boundary grasps...
+2025-07-22 12:45:16,815 [INFO]: found #0 boundary grasps and #25 in total
+2025-07-22 12:45:17,110 [INFO]: grasp costs/feasibilities:
+2025-07-22 12:45:17,110 [INFO]: { time: 0.124926, evals: 34, done: 1, feasible: 1, eq: 2.4326e-06, ineq: 0, sos: 0.0883794, f: 0, x-dim: [14] }
+2025-07-22 12:45:17,252 [INFO]: Path and grasp found
+2025-07-22 12:45:56,934 [INFO]: evaluate pick drop grasp
+2025-07-22 12:45:58,937 [INFO]: Grasp was successful
+2025-07-22 12:46:16,977 [INFO]: Grasp successful
+2025-07-22 12:46:43,056 [INFO]: Grasps found
+2025-07-22 12:46:43,056 [INFO]: Removing boundary grasps...
+2025-07-22 12:46:43,058 [INFO]: found #0 boundary grasps and #23 in total
+2025-07-22 12:46:43,350 [INFO]: grasp costs/feasibilities:
+2025-07-22 12:46:43,350 [INFO]: { time: 0.080712, evals: 27, done: 1, feasible: 1, eq: 1.00458e-07, ineq: 0, sos: 0.0918782, f: 0, x-dim: [14] }
+2025-07-22 12:46:43,494 [INFO]: Path and grasp found
+2025-07-22 12:47:20,335 [INFO]: evaluate pick drop grasp
+2025-07-22 12:47:22,337 [INFO]: Grasp was successful
+2025-07-22 12:47:37,441 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 259, in pick_drop
+    planner.sim_execute_gripper_open( sim)
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 724, in sim_execute_gripper_open
+    sim.open_gripper()
+  File "/home/raphael/thesis/thesis_experiments/utils/simulator.py", line 55, in open_gripper
+    self.C.view()
+KeyboardInterrupt

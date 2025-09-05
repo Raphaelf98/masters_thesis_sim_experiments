@@ -1,0 +1,7 @@
+Method,Task,SR,SR_std,OR,OR_std,s,s_std
+CF+SA,Grasp and Shake,0.7233,0.0665,0.0422,0.001,0.0328,0.0066
+CF+SA,Table Clear,0.6743,0.0381,0.1767,0.0085,,
+CF+SA,Pick and Drop,0.3182,0.0368,0.0403,0.004,,
+CF+FPS,Grasp and Shake,0.3800,0.0534,0.9500, 0.0000,0.0219, 0.0049
+CF+FPS,Table Clear,0.2480,0.0636,0.9972, 0.0056,,
+CF+FPS,Pick and Drop,0.1296, 0.0432,0.6545, 0.0852,,

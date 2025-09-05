@@ -226,7 +226,7 @@ def table_clear():
                     continue
                 else:
                     print("Grasps found")
-                    path1, path2, path3, path4 = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],mode_switch_frames= frames, boundary_points= boundary_points)
+                    path1, path2, path3, path4, _ = planner.table_clear_plan(C, grasps, drop_position= EXPERIMENT['drop_position'],mode_switch_frames= frames, boundary_points= boundary_points)
                 
                 if path1 is None or path2 is None or path3 is None or path4 is None:
                     print('running inference again')

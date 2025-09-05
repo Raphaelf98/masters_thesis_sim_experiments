@@ -29,8 +29,8 @@ RAI:
   gripper: l_gripper
   gripper_grasp_direction_offset: 0.01
 BOTOP:
-  time_upward_motion: 6
-  time_approach_motion: 3
+  time_upward_motion: 2
+  time_approach_motion: 2
 PHYSX:
   angularDamping: 0.1
   defaultFriction: 3.0       # reduce -> slip
@@ -44,6 +44,6 @@ BOTSIM:
   verbose: 0
 SIMULATOR:
   tau: 5e-4
-  run_realtime_simulation: False
+  run_realtime_simulation: True
 SEED: 100
   

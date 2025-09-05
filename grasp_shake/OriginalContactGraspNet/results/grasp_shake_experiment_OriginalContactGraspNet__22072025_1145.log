@@ -1,0 +1,64 @@
+2025-07-22 11:45:24,366 [INFO]: /home/raphael/thesis/thesis_experiments/grasp_shake/grasp_shake_scenes.yaml
+2025-07-22 11:45:26,064 [INFO]: CUDA is available! 🎉
+2025-07-22 11:45:26,121 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:45:27,103 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:45:27,103 [INFO]: CUDA Device Count: 6
+2025-07-22 11:45:27,103 [INFO]: Device name:
+2025-07-22 11:45:27,104 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:45:27,104 [INFO]: CUDA version:
+2025-07-22 11:45:27,104 [INFO]: 12.4
+2025-07-22 11:45:27,104 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:45:27,104 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:45:27,104 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:45:27,105 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:45:27,107 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:45:27,107 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:45:27,352 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:45:27,354 [INFO]: OBJECT INERTIA:
+2025-07-22 11:45:27,355 [INFO]: [[ 8.3064533e-06 -4.4952021e-08  1.8557310e-09]
+ [-4.4952021e-08  6.7594178e-06  6.8649484e-08]
+ [ 1.8557310e-09  6.8649484e-08  8.5254978e-06]]
+2025-07-22 11:45:27,367 [INFO]: attributes
+2025-07-22 11:45:27,367 [INFO]: {}
+2025-07-22 11:45:27,368 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:45:27,368 [INFO]: Object:     mug
+2025-07-22 11:45:27,368 [INFO]:   Index:      180
+2025-07-22 11:45:27,368 [INFO]:   Position:   [-0.01589157  0.21785603  0.69572952]
+2025-07-22 11:45:27,368 [INFO]:   Rotation:   [90, 0, 0]
+2025-07-22 11:45:27,368 [INFO]:   Translation:[-0.00665284  0.00741865  0.04546105]
+2025-07-22 11:45:27,368 [INFO]:   Scaling:    1.0
+2025-07-22 11:45:27,368 [INFO]:   Mass:       0.0009
+2025-07-22 11:45:27,368 [INFO]:   Inertia:    [[8.306453310069628e-06, -4.4952020772370815e-08, 1.855731013300499e-09], [-4.4952020772370815e-08, 6.759417829016456e-06, 6.86494843193941e-08], [1.855731013300499e-09, 6.86494843193941e-08, 8.525497833034024e-06]]
+2025-07-22 11:45:27,368 [INFO]: -----------------------------------
+2025-07-22 11:45:49,801 [INFO]: Grasps found
+2025-07-22 11:45:49,801 [INFO]: Removing boundary grasps...
+2025-07-22 11:45:49,805 [INFO]: found #0 boundary grasps and #58 in total
+2025-07-22 11:45:50,212 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:45:50,213 [INFO]: { time: 0.492385, evals: 201, done: 1, feasible: 1, eq: 0.0334191, ineq: 0, sos: 0.24882, f: 0, x-dim: [77] }
+2025-07-22 11:45:50,770 [INFO]: Path and grasp found
+2025-07-22 11:46:41,841 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/grasp_shake/grasp_shake.py", line 298, in <module>
+    grasp_shake()
+  File "/home/raphael/thesis/thesis_experiments/grasp_shake/grasp_shake.py", line 260, in grasp_shake
+    planner.sim_execute_shake( sim, paths)
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 729, in sim_execute_shake
+    sim.run_trajectory(path)
+  File "/home/raphael/thesis/thesis_experiments/utils/simulator.py", line 101, in run_trajectory
+    self.C.view()
+KeyboardInterrupt

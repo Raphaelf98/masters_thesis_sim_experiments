@@ -203,8 +203,14 @@ class Summary:
 
         print(f"Avg Grasp Success Rate: {avg_success_rate}")
         print(f"Avg Object Grasp Ratio: {avg_object_grasp_ratio}")
+        
+        stats = {"avg_success_rate": avg_success_rate,
+                "avg_object_grasp_ratio": avg_object_grasp_ratio
+        }
         if acc_inhhand_movement > 0:
             print(f"Acc Inhand Movement: {acc_inhhand_movement}")
+            stats["acc_inhhand_movement"] = acc_inhhand_movement
+        return stats
     def get_experiment_file(self):
         return f"{self.model}_{self.checkpoint}_{datetime.now().strftime('%Y%m%d_%H')}.pkl"
     

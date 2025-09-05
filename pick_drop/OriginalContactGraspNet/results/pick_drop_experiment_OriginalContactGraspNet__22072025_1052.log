@@ -1,0 +1,63 @@
+2025-07-22 10:52:08,526 [INFO]: CUDA is available! 🎉
+2025-07-22 10:52:08,587 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 10:52:09,591 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 10:52:09,591 [INFO]: CUDA Device Count: 6
+2025-07-22 10:52:09,592 [INFO]: Device name:
+2025-07-22 10:52:09,592 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 10:52:09,592 [INFO]: CUDA version:
+2025-07-22 10:52:09,592 [INFO]: 12.4
+2025-07-22 10:52:09,603 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 10:52:09,603 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 10:52:09,603 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 10:52:09,604 [INFO]: Placing scene objects with SEED 22
+2025-07-22 10:52:09,608 [INFO]: Workspace corners in camera frame:
+2025-07-22 10:52:09,608 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 10:52:10,028 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 10:52:10,032 [INFO]: OBJECT INERTIA:
+2025-07-22 10:52:10,032 [INFO]: [[9.2096918e-05 2.4710291e-16 2.4710828e-16]
+ [2.4710291e-16 9.2096918e-05 2.4711006e-16]
+ [2.4710828e-16 2.4711006e-16 9.2096918e-05]]
+2025-07-22 10:52:10,044 [INFO]: attributes
+2025-07-22 10:52:10,045 [INFO]: {}
+2025-07-22 10:52:10,045 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 10:52:10,045 [INFO]: Object:     obj_rubcube
+2025-07-22 10:52:10,045 [INFO]:   Index:      93
+2025-07-22 10:52:10,045 [INFO]:   Position:   [-0.01589157  0.21785603  0.68438627]
+2025-07-22 10:52:10,045 [INFO]:   Rotation:   [0, 0, 0]
+2025-07-22 10:52:10,045 [INFO]:   Translation:[-0.00665284  0.00741865  0.0341178 ]
+2025-07-22 10:52:10,045 [INFO]:   Scaling:    0.3
+2025-07-22 10:52:10,045 [INFO]:   Mass:       0.0032
+2025-07-22 10:52:10,045 [INFO]:   Inertia:    [[9.209691779688001e-05, 2.471029099992473e-16, 2.4710828336450645e-16], [2.471029099992473e-16, 9.209691779688001e-05, 2.4711005683973977e-16], [2.4710828336450645e-16, 2.4711005683973977e-16, 9.209691779688001e-05]]
+2025-07-22 10:52:10,045 [INFO]: -----------------------------------
+2025-07-22 10:53:32,727 [INFO]: Grasps found
+2025-07-22 10:53:32,727 [INFO]: Removing boundary grasps...
+2025-07-22 10:53:32,730 [INFO]: found #0 boundary grasps and #29 in total
+2025-07-22 10:53:32,941 [INFO]: grasp costs/feasibilities:
+2025-07-22 10:53:32,942 [INFO]: { time: 0.040747, evals: 51, done: 1, feasible: 1, eq: 1.47697e-06, ineq: 0, sos: 0.109641, f: 0, x-dim: [14] }
+2025-07-22 10:53:33,077 [INFO]: Path and grasp found
+2025-07-22 10:53:50,490 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 299, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 258, in pick_drop
+    planner.sim_execute_pick( sim, path, back_path)
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 702, in sim_execute_pick
+    sim.close_gripper()
+  File "/home/raphael/thesis/thesis_experiments/utils/simulator.py", line 47, in close_gripper
+    self.C.view()
+KeyboardInterrupt

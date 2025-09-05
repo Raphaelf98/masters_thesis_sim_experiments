@@ -1,0 +1,7 @@
+Method,Cuboid_infs,Cuboid_atts,Cuboid_fbs,Cuboid_succs,Cuboid_paths,Cuboid_colls,Kitchen_infs,Kitchen_atts,Kitchen_fbs,Kitchen_succs,Kitchen_paths,Kitchen_colls,Mixed1_infs,Mixed1_atts,Mixed1_fbs,Mixed1_succs,Mixed1_paths,Mixed1_colls,Mixed2_infs,Mixed2_atts,Mixed2_fbs,Mixed2_succs,Mixed2_paths,Mixed2_colls,SuccessRate,DeclutterRate
+GSNet,12,12,19,1,12,0,12,12,21,5,12,0,13,10,13,6,10,0,12,12,41,2,15,3,0.319,0.583
+CGN,11,11,3,6,11,0,14,9,17,6,9,0,11,11,4,6,11,0,14,8,13,6,8,0,0.623,1.0
+O-CGN,9,9,196,6,9,0,14,5,10,5,5,0,10,9,95,6,9,0,8,8,4,6,8,0,0.771,0.958
+CF,12,12,8,4,12,0,16,7,0,4,7,0,16,7,38,5,7,0,11,8,117,6,8,0,0.593,0.792
+CF+SSLoss,7,7,0,6,7,0,17,8,0,4,8,0,12,12,0,3,120,108,16,7,29,5,7,0,0.58,0.75
+CGN+SSLoss,13,12,191,0,107,95,14,5,7,3,5,0,15,12,207,2,113,101,22,7,55,3,170,163,0.299,0.333

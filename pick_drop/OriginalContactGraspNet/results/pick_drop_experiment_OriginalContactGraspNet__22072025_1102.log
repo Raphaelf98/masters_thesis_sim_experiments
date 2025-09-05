@@ -1,0 +1,93 @@
+2025-07-22 11:02:03,530 [INFO]: CUDA is available! 🎉
+2025-07-22 11:02:03,591 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:02:04,580 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:02:04,580 [INFO]: CUDA Device Count: 6
+2025-07-22 11:02:04,581 [INFO]: Device name:
+2025-07-22 11:02:04,581 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:02:04,581 [INFO]: CUDA version:
+2025-07-22 11:02:04,581 [INFO]: 12.4
+2025-07-22 11:02:04,582 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:02:04,582 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:02:04,582 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:02:04,583 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:02:04,586 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:02:04,586 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:02:04,928 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:02:04,932 [INFO]: OBJECT INERTIA:
+2025-07-22 11:02:04,932 [INFO]: [[ 9.9687830e-05  5.1501626e-08  9.0821159e-06]
+ [ 5.1501626e-08  1.1048550e-04 -2.5030655e-08]
+ [ 9.0821159e-06 -2.5030655e-08  2.2597738e-05]]
+2025-07-22 11:02:04,945 [INFO]: attributes
+2025-07-22 11:02:04,945 [INFO]: {}
+2025-07-22 11:02:04,946 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:02:04,946 [INFO]: Object:     obj_microscope
+2025-07-22 11:02:04,946 [INFO]:   Index:      138
+2025-07-22 11:02:04,946 [INFO]:   Position:   [-0.01589157  0.21785603  0.78940072]
+2025-07-22 11:02:04,946 [INFO]:   Rotation:   [0, 0, 0]
+2025-07-22 11:02:04,946 [INFO]:   Translation:[-0.00665284  0.00741865  0.13913225]
+2025-07-22 11:02:04,946 [INFO]:   Scaling:    0.5
+2025-07-22 11:02:04,946 [INFO]:   Mass:       0.0021
+2025-07-22 11:02:04,946 [INFO]:   Inertia:    [[9.968782978830859e-05, 5.150162607492348e-08, 9.08211586647667e-06], [5.150162607492348e-08, 0.00011048549640690908, -2.5030654882129966e-08], [9.08211586647667e-06, -2.5030654882129966e-08, 2.259773827972822e-05]]
+2025-07-22 11:02:04,946 [INFO]: -----------------------------------
+2025-07-22 11:02:32,264 [INFO]: Grasps found
+2025-07-22 11:02:32,265 [INFO]: Removing boundary grasps...
+2025-07-22 11:02:32,275 [INFO]: found #0 boundary grasps and #100 in total
+2025-07-22 11:02:32,625 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:02:32,626 [INFO]: { time: 0.037421, evals: 192, done: 1, feasible: 0, eq: 5.97383, ineq: 0, sos: 0.386548, f: 0, x-dim: [14] }
+2025-07-22 11:02:32,627 [INFO]: {'o3': {'name': 'F_qLimits', 'frames': ['#113'], 'err': 0.0, 'order': 0.0, 'type': 'ineq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o5': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way3'], 'err': 4.673763101208103e-09, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [2.0], 'slices': [1.0, 1.0]}, 'o0': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.00206249361776421, 'order': 0.0, 'type': 'sos', 'scale': [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], 'times': [], 'slices': [0.0, 1.0]}, 'o2': {'name': 'F_AccumulatedCollisions', 'frames': ['#113'], 'err': 0.00963580414655607, 'order': 0.0, 'type': 'eq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o1': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.38448503038481296, 'order': 1.0, 'type': 'sos', 'scale': [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], 'times': [], 'slices': [0.0, 1.0]}, 'o4': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way2'], 'err': 5.964191623339743, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [1.0], 'slices': [0.0, 0.0]}, 'specs': {'x_dim': 14, 'dual_dim': 0, 'T': 2, 'k': 1, 'phases': 2.0, 'slicesPerPhase': 1, 'enableCollisions': True, 'tau': 1.0, '#slices': 3, '#totalDOF': 14, '#frames': 339, '#pathQueries': 30196}, 'totals': {'sos': 0.3865475240025772, 'ineq': 0.0, 'eq': 5.9738274321600615, 'f': 0.0}}
+2025-07-22 11:02:32,742 [INFO]: No grasps/paths for object found, regenerate pointcloud ..
+2025-07-22 11:02:52,400 [INFO]: Grasps found
+2025-07-22 11:02:52,401 [INFO]: Removing boundary grasps...
+2025-07-22 11:02:52,407 [INFO]: found #0 boundary grasps and #87 in total
+2025-07-22 11:02:52,894 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:02:52,894 [INFO]: { time: 0.026306, evals: 134, done: 1, feasible: 0, eq: 5.70509, ineq: 0, sos: 0.367297, f: 0, x-dim: [14] }
+2025-07-22 11:02:52,895 [INFO]: {'o3': {'name': 'F_qLimits', 'frames': ['#113'], 'err': 0.0, 'order': 0.0, 'type': 'ineq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o5': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way3'], 'err': 5.698894524921656e-11, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [2.0], 'slices': [1.0, 1.0]}, 'o0': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.0019396316814689802, 'order': 0.0, 'type': 'sos', 'scale': [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], 'times': [], 'slices': [0.0, 1.0]}, 'o2': {'name': 'F_AccumulatedCollisions', 'frames': ['#113'], 'err': 0.006737027172379423, 'order': 0.0, 'type': 'eq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o1': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.36535786490518884, 'order': 1.0, 'type': 'sos', 'scale': [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], 'times': [], 'slices': [0.0, 1.0]}, 'o4': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way2'], 'err': 5.6983491032407425, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [1.0], 'slices': [0.0, 0.0]}, 'specs': {'x_dim': 14, 'dual_dim': 0, 'T': 2, 'k': 1, 'phases': 2.0, 'slicesPerPhase': 1, 'enableCollisions': True, 'tau': 1.0, '#slices': 3, '#totalDOF': 14, '#frames': 339, '#pathQueries': 30331}, 'totals': {'sos': 0.36729749658665783, 'ineq': 0.0, 'eq': 5.705086130470111, 'f': 0.0}}
+2025-07-22 11:02:53,010 [INFO]: No grasps/paths for object found, regenerate pointcloud ..
+2025-07-22 11:03:18,465 [INFO]: Grasps found
+2025-07-22 11:03:18,466 [INFO]: Removing boundary grasps...
+2025-07-22 11:03:18,472 [INFO]: found #0 boundary grasps and #98 in total
+2025-07-22 11:03:18,761 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:03:18,762 [INFO]: { time: 0.031031, evals: 157, done: 1, feasible: 0, eq: 5.44932, ineq: 0, sos: 0.387359, f: 0, x-dim: [14] }
+2025-07-22 11:03:18,763 [INFO]: {'o3': {'name': 'F_qLimits', 'frames': ['#113'], 'err': 0.0, 'order': 0.0, 'type': 'ineq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o5': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way3'], 'err': 3.838242840087759e-11, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [2.0], 'slices': [1.0, 1.0]}, 'o0': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.0020649398169122948, 'order': 0.0, 'type': 'sos', 'scale': [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], 'times': [], 'slices': [0.0, 1.0]}, 'o2': {'name': 'F_AccumulatedCollisions', 'frames': ['#113'], 'err': 0.00630311422487656, 'order': 0.0, 'type': 'eq', 'scale': [1.0], 'times': [], 'slices': [0.0, 1.0]}, 'o1': {'name': 'F_qItself', 'frames': ['#14'], 'err': 0.3852942218111204, 'order': 1.0, 'type': 'sos', 'scale': [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], 'times': [], 'slices': [0.0, 1.0]}, 'o4': {'name': 'F_PoseDiff', 'frames': ['l_gripper', 'way2'], 'err': 5.443015870930564, 'order': 0.0, 'type': 'eq', 'scale': [10.0], 'times': [1.0], 'slices': [0.0, 0.0]}, 'specs': {'x_dim': 14, 'dual_dim': 0, 'T': 2, 'k': 1, 'phases': 2.0, 'slicesPerPhase': 1, 'enableCollisions': True, 'tau': 1.0, '#slices': 3, '#totalDOF': 14, '#frames': 339, '#pathQueries': 60489}, 'totals': {'sos': 0.3873591616280327, 'ineq': 0.0, 'eq': 5.449318985193823, 'f': 0.0}}
+2025-07-22 11:03:18,894 [INFO]: No grasps/paths for object found, regenerate pointcloud ..
+2025-07-22 11:03:38,834 [INFO]: Grasps found
+2025-07-22 11:03:38,835 [INFO]: Removing boundary grasps...
+2025-07-22 11:03:38,841 [INFO]: found #0 boundary grasps and #95 in total
+2025-07-22 11:03:39,115 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:03:39,115 [INFO]: { time: 0.008929, evals: 48, done: 1, feasible: 1, eq: 2.33348e-06, ineq: 0, sos: 0.138714, f: 0, x-dim: [14] }
+2025-07-22 11:03:39,202 [INFO]: Path and grasp found
+2025-07-22 11:03:59,169 [INFO]: evaluate pick drop grasp
+2025-07-22 11:04:01,172 [INFO]: Grasp was successful
+2025-07-22 11:04:09,297 [INFO]: Grasp successful
+2025-07-22 11:04:37,943 [INFO]: Grasps found
+2025-07-22 11:04:37,944 [INFO]: Removing boundary grasps...
+2025-07-22 11:04:37,948 [INFO]: found #4 boundary grasps and #59 in total
+2025-07-22 11:04:38,233 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:04:38,233 [INFO]: { time: 0.007499, evals: 40, done: 1, feasible: 1, eq: 1.0161e-06, ineq: 0, sos: 0.0715931, f: 0, x-dim: [14] }
+2025-07-22 11:04:38,320 [INFO]: Path and grasp found
+2025-07-22 11:04:59,414 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 299, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 258, in pick_drop
+    planner.sim_execute_pick( sim, path, back_path)
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 703, in sim_execute_pick
+    sim.run_trajectory(path2)
+  File "/home/raphael/thesis/thesis_experiments/utils/simulator.py", line 101, in run_trajectory
+    self.C.view()
+KeyboardInterrupt

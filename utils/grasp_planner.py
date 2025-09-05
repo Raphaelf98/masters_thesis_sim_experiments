@@ -269,7 +269,7 @@ class GraspPlanner:
     def plan(self, C, grasps, boundary_points=None,  VIEW=False):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
         print(f'Start planning with {len(grasps)} grasps')
-        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+        grasp,_ = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
        
         if grasp is None:
             return None, None
@@ -355,7 +355,7 @@ class GraspPlanner:
         
     def pick_drop_plan(self, C, grasps, boundary_points=None, drop_point=None,  VIEW=False):
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
-        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+        grasp, _ = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         if grasp is None:
             return None, None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])
@@ -582,7 +582,7 @@ class GraspPlanner:
     def grasp_shake_plan(self, C, grasps, boundary_points=None, shake_plan=None, VIEW=False):
         waypoints = self.build_waypoints(shake_plan) 
         # grasp = self.policy.get_optimal_grasp(grasps, boundary_points )
-        grasp = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
+        grasp,_ = self.policy.get_boundary_filtered_grasp(grasps, boundary_points )
         if grasp is None:
             return None
         C.addFrame('boundary', 'topCamera').setPointCloud(boundary_points, [0,250,0])

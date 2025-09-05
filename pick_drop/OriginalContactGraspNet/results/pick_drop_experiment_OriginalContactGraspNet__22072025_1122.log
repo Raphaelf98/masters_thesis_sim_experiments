@@ -1,0 +1,181 @@
+2025-07-22 11:22:02,463 [INFO]: CUDA is available! 🎉
+2025-07-22 11:22:02,519 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:22:03,516 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:03,517 [INFO]: CUDA Device Count: 6
+2025-07-22 11:22:03,517 [INFO]: Device name:
+2025-07-22 11:22:03,517 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:03,517 [INFO]: CUDA version:
+2025-07-22 11:22:03,517 [INFO]: 12.4
+2025-07-22 11:22:03,518 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:22:03,518 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:22:03,518 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:22:03,519 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:22:03,522 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:22:03,522 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:22:03,926 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:22:03,931 [INFO]: OBJECT INERTIA:
+2025-07-22 11:22:03,931 [INFO]: [[ 1.3191669e-02 -4.2365784e-05  2.3245940e-04]
+ [-4.2365784e-05  1.3805364e-02  4.6351517e-04]
+ [ 2.3245940e-04  4.6351517e-04  1.7932907e-03]]
+2025-07-22 11:22:03,941 [INFO]: attributes
+2025-07-22 11:22:03,941 [INFO]: {}
+2025-07-22 11:22:03,941 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:22:03,942 [INFO]: Object:     obj_statue
+2025-07-22 11:22:03,942 [INFO]:   Index:      492
+2025-07-22 11:22:03,942 [INFO]:   Position:   [-0.01589157  0.21785603  0.79120008]
+2025-07-22 11:22:03,942 [INFO]:   Rotation:   [0, 180, 0]
+2025-07-22 11:22:03,942 [INFO]:   Translation:[-0.00665284  0.00741865  0.14093161]
+2025-07-22 11:22:03,942 [INFO]:   Scaling:    0.2
+2025-07-22 11:22:03,942 [INFO]:   Mass:       0.0211
+2025-07-22 11:22:03,942 [INFO]:   Inertia:    [[0.01319166924804449, -4.236578388372436e-05, 0.00023245939519256353], [-4.236578388372436e-05, 0.01380536425858736, 0.0004635151708498597], [0.00023245939519256353, 0.0004635151708498597, 0.0017932907212525606]]
+2025-07-22 11:22:03,942 [INFO]: -----------------------------------
+2025-07-22 11:22:15,387 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 237, in pick_drop
+    grasps, pcl = model.predict(pcloud, visualize=VISUALIZE_CANDIDATES)
+  File "/home/raphael/thesis/thesis_experiments/models/tf_cgn_wrapper.py", line 11, in predict
+    result = subprocess.run([
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/subprocess.py", line 1146, in communicate
+    self.wait()
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/subprocess.py", line 1943, in _wait
+    (pid, sts) = self._try_wait(0)
+  File "/home/raphael/miniconda3/envs/contact_former/lib/python3.10/subprocess.py", line 1901, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+KeyboardInterrupt
+2025-07-22 11:22:33,341 [INFO]: CUDA is available! 🎉
+2025-07-22 11:22:33,398 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:22:34,369 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:34,370 [INFO]: CUDA Device Count: 6
+2025-07-22 11:22:34,370 [INFO]: Device name:
+2025-07-22 11:22:34,370 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:34,370 [INFO]: CUDA version:
+2025-07-22 11:22:34,370 [INFO]: 12.4
+2025-07-22 11:22:34,371 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:22:34,371 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:22:34,371 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:22:34,372 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:22:34,374 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:22:34,375 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:22:34,479 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 191, in pick_drop
+    builder.place_multiple_objects(scene)
+  File "/home/raphael/thesis/thesis_experiments/utils/shapenet.py", line 609, in place_multiple_objects
+    object_rotation = object["rotation"]
+KeyError: 'rotation'
+2025-07-22 11:22:49,717 [INFO]: CUDA is available! 🎉
+2025-07-22 11:22:49,774 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:22:50,732 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:50,732 [INFO]: CUDA Device Count: 6
+2025-07-22 11:22:50,732 [INFO]: Device name:
+2025-07-22 11:22:50,732 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:22:50,732 [INFO]: CUDA version:
+2025-07-22 11:22:50,732 [INFO]: 12.4
+2025-07-22 11:22:50,733 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:22:50,733 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:22:50,733 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:22:50,734 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:22:50,736 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:22:50,736 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:22:50,976 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:22:50,978 [INFO]: OBJECT INERTIA:
+2025-07-22 11:22:50,978 [INFO]: [[ 2.9329892e-04 -3.3774667e-11 -4.0925423e-11]
+ [-3.3774667e-11  2.9329630e-04 -2.0613269e-09]
+ [-4.0925423e-11 -2.0613269e-09  2.1038311e-04]]
+2025-07-22 11:22:50,979 [INFO]: attributes
+2025-07-22 11:22:50,979 [INFO]: {}
+2025-07-22 11:22:50,979 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:22:50,979 [INFO]: Object:     obj_box1
+2025-07-22 11:22:50,979 [INFO]:   Index:      31
+2025-07-22 11:22:50,979 [INFO]:   Position:   [-0.01589157  0.21785603  0.67509916]
+2025-07-22 11:22:50,979 [INFO]:   Rotation:   [90, 90, 90]
+2025-07-22 11:22:50,980 [INFO]:   Translation:[-0.00665284  0.00741865  0.02483069]
+2025-07-22 11:22:50,980 [INFO]:   Scaling:    0.2
+2025-07-22 11:22:50,980 [INFO]:   Mass:       0.0041
+2025-07-22 11:22:50,980 [INFO]:   Inertia:    [[0.00029329891549423337, -3.377466709086896e-11, -4.0925422772897235e-11], [-3.377466709086896e-11, 0.00029329629614949226, -2.0613268869595913e-09], [-4.0925422772897235e-11, -2.0613268869595913e-09, 0.0002103831066051498]]
+2025-07-22 11:22:50,980 [INFO]: -----------------------------------
+2025-07-22 11:23:19,657 [INFO]: Grasps found
+2025-07-22 11:23:19,658 [INFO]: Removing boundary grasps...
+2025-07-22 11:23:19,662 [INFO]: found #0 boundary grasps and #24 in total
+2025-07-22 11:23:20,268 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:23:20,269 [INFO]: { time: 0.050623, evals: 49, done: 1, feasible: 1, eq: 9.8319e-07, ineq: 0, sos: 0.130747, f: 0, x-dim: [14] }
+2025-07-22 11:23:20,385 [INFO]: Path and grasp found
+2025-07-22 11:23:20,385 [INFO]: execute pick
+2025-07-22 11:23:24,387 [INFO]: approach done
+2025-07-22 11:23:25,184 [INFO]: gripper closed
+2025-07-22 11:23:29,119 [INFO]: moved up
+2025-07-22 11:23:29,120 [INFO]: evaluate pick drop grasp
+2025-07-22 11:23:31,123 [INFO]: Grasp was successful
+2025-07-22 11:23:31,658 [INFO]: Grasp successful
+2025-07-22 11:23:58,333 [INFO]: Grasps found
+2025-07-22 11:23:58,333 [INFO]: Removing boundary grasps...
+2025-07-22 11:23:58,337 [INFO]: found #0 boundary grasps and #29 in total
+2025-07-22 11:23:58,871 [INFO]: grasp costs/feasibilities:
+2025-07-22 11:23:58,871 [INFO]: { time: 0.02061, evals: 22, done: 1, feasible: 1, eq: 3.28301e-06, ineq: 0, sos: 0.0694704, f: 0, x-dim: [14] }
+2025-07-22 11:23:59,001 [INFO]: Path and grasp found
+2025-07-22 11:23:59,001 [INFO]: execute pick
+2025-07-22 11:24:03,140 [INFO]: approach done
+2025-07-22 11:24:03,657 [INFO]: gripper closed
+2025-07-22 11:24:07,652 [INFO]: moved up
+2025-07-22 11:24:07,653 [INFO]: evaluate pick drop grasp
+2025-07-22 11:24:08,092 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 262, in pick_drop
+    grasp_success = planner.evaluate_pick_drop_grasp(C,frame,threshold=CONFIG['EXPERIMENT']['success_threshold'])
+  File "/home/raphael/thesis/thesis_experiments/utils/grasp_planner.py", line 881, in evaluate_pick_drop_grasp
+    time.sleep(2) # wait for the object to settle
+KeyboardInterrupt

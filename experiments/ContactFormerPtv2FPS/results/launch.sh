@@ -8,4 +8,6 @@ bash "$SCRIPT_DIR/../run_experiments.sh" \
   --exp_tag CFPFS \
   --results_dir /home/raphael/thesis/thesis_experiments/experiments/ContactFormerPtv2FPS/results\
   --gpu 1\
-  --num_runs 10 
+  --num_runs 5\
+  --experiments pick_drop grasp_shake table_clear \
+  --seeds 0 1 2 3 4 \

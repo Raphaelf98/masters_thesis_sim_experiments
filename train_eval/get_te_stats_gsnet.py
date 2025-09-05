@@ -97,6 +97,7 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 import sys
 import seaborn as sns
+import numpy as np
 # Import custom utils
 TABLE_CLEAR_DIR = os.path.dirname(os.path.abspath(__file__))
 EXPERIMENT_DIR = os.path.dirname(TABLE_CLEAR_DIR)
@@ -129,18 +130,27 @@ directories = [RESULTS_DIR_GSNET]
 
 plot_labels = [LABEL_GSNET]
 
-OUT_FILE="/home/raphael/mount/plots/loss_plot_gsnet.pdf"
+OUT_FILE="/home/raphael/mount/plots/train_eval_plot_gsnet.pdf"
 
-
+LINEWIDTH = 1.5
+FONTSIZE_LABEL = 14
+FONTSIZE_TITLE = 16
 # 2 shades of blue for ContactFormer
 blues = sns.color_palette("Blues", 4)[1:3]  # skip the very lightest blue
 
 # 2 shades of red for ContactGraspNet
 reds = sns.color_palette("Reds", 4)[1:3]  # skip the very lightest red
-
+green = sns.color_palette("Greens", 4)[1]
 # Combine them: [CF original, CF + loss, CGN original, CGN + loss]
-colors = blues + reds
-
+colors = [green] +blues + reds
+colors = [
+         "#9467bd",  # GSNet (Purple)
+    "#1f77b4",  # CF
+    "#ff7f0e",  # CF + SSLoss
+    "#2ca02c",  # CGN
+    "#d62728",  # CGN + SSLoss
+    
+]
 
 def load_experiment_metrics(directory):
     grasp_success_all = []
@@ -197,45 +207,110 @@ def load_experiment_metrics(directory):
 #     print(f"Saved combined plot to: {output_pdf}")
 #     plt.show()
 
-def plot_all_metrics(directories, output_pdf_base):
+def plot_all_metrics_(directories, output_pdf_base):
     # === Plot 1: Grasp Success ===
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(8, 5))
     markers = ['', '', '', '', '']  # optional: different markers
     for i, directory in enumerate(directories):
         labels, grasp_success, _ = load_experiment_metrics(directory)
         if labels:
             sorted_data = sorted(zip(labels, grasp_success), key=lambda x: x[0])
             labels_sorted, grasp_success_sorted = map(list, zip(*sorted_data))
-            plt.plot(labels_sorted, grasp_success_sorted, marker=markers[i], color=colors[i], linestyle='-', label=plot_labels[i])
-    plt.xlabel(r'Epochs')
-    plt.ylabel(r'Average Grasp Success')
-    plt.title(r'Simulator Grasp Success during Training')
-    plt.ylim(0, 1)  # Y-axis range
-    plt.legend()
-    plt.grid(True)
+            plt.plot(labels_sorted, grasp_success_sorted, marker=markers[i], color=colors[i], linestyle='-', label=plot_labels[i], linewidth=LINEWIDTH)
+    plt.xlabel(r'Epochs', fontsize=FONTSIZE_LABEL)
+    plt.ylabel(r'\(S_r\)', fontsize=FONTSIZE_LABEL+1)
+    plt.title(r'Simulator Grasp Success during Training', fontsize=FONTSIZE_TITLE, pad=40)
+    plt.legend(title="Model", bbox_to_anchor=(0.5, -0.18), loc='upper center', ncol=3, fontsize=FONTSIZE_LABEL, title_fontsize=FONTSIZE_LABEL)
+    plt.xticks(fontsize=FONTSIZE_LABEL)
+    plt.yticks(fontsize=FONTSIZE_LABEL)
+    plt.ylim(0, 1.1)  # Ensure y-axis goes from 0 to 1
+    plt.yticks(np.linspace(0, 1, 6)) 
+    plt.grid(False)
+    ax = plt.gca()
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
     plt.tight_layout()
-    plot1_path = output_pdf_base.replace(".pdf", "_grasp_success.pdf")
+    plot1_path = output_pdf_base.replace(".pdf", "_grasp_success_gsnet.pdf")
     plt.savefig(plot1_path)
     print(f"Saved Grasp Success plot to: {plot1_path}")
     plt.close()
 
     # === Plot 2: Object Grasp Ratio ===
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(8,5 ))
     for i, directory in enumerate(directories):
         labels, _, obj_ratio = load_experiment_metrics(directory)
         if labels:
             sorted_data = sorted(zip(labels, obj_ratio), key=lambda x: x[0])
             labels_sorted, obj_ratio_sorted = map(list, zip(*sorted_data))
-            plt.plot(labels_sorted, obj_ratio_sorted, marker=markers[i], color=colors[i], linestyle='-', label=plot_labels[i])
-    plt.xlabel(r'Epochs')
-    plt.ylabel(r'Average Object Grasp Ratio')
-    plt.title(r'Simulator Object Grasp Ratio during Training')
-    plt.ylim(0, 1)  # Y-axis range
-    plt.legend()
-    plt.grid(True)
+            plt.plot(labels_sorted, obj_ratio_sorted, marker=markers[i], color=colors[i], linestyle='-', label=plot_labels[i], linewidth=LINEWIDTH)
+    plt.xlabel(r'Epochs', fontsize=FONTSIZE_LABEL)
+    plt.ylabel(r'\(O_r\)', fontsize=FONTSIZE_LABEL+1)
+    plt.title(r'Simulator Object Grasp Ratio during Training', fontsize=FONTSIZE_TITLE, pad=40)
+    plt.legend(title="Model", bbox_to_anchor=(0.5, -0.18), loc='upper center', ncol=3, fontsize=FONTSIZE_LABEL, title_fontsize=FONTSIZE_LABEL)
+    plt.xticks(fontsize=FONTSIZE_LABEL)
+    plt.yticks(fontsize=FONTSIZE_LABEL)
+    plt.ylim(0, 1.1)  # Ensure y-axis goes from 0 to 1
+    plt.yticks(np.linspace(0, 1, 6)) 
+    ax = plt.gca()
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    plt.grid(False)
     plt.tight_layout()
-    plot2_path = output_pdf_base.replace(".pdf", "_obj_ratio.pdf")
+    plot2_path = output_pdf_base.replace(".pdf", "_obj_ratio_gsnet.pdf")
     plt.savefig(plot2_path)
     print(f"Saved Object Grasp Ratio plot to: {plot2_path}")
     plt.close()
-plot_all_metrics(directories, OUT_FILE)
+
+from matplotlib.ticker import ScalarFormatter
+
+def plot_all_metrics(directories):
+    fig, axes = plt.subplots(2, 1, figsize=(8, 6), sharex=True)
+
+    markers = [''] * len(directories)  # Optional: add markers if desired
+
+    # === Subplot 1: Grasp Success ===
+    for i, directory in enumerate(directories):
+        labels, grasp_success, _ = load_experiment_metrics(directory)
+        if labels:
+            sorted_data = sorted(zip(labels, grasp_success), key=lambda x: x[0])
+            labels_sorted, grasp_success_sorted = map(list, zip(*sorted_data))
+            axes[0].plot(labels_sorted, grasp_success_sorted, marker=markers[i], color=colors[i],
+                         linestyle='-', label=plot_labels[i], linewidth=LINEWIDTH)
+    axes[0].set_ylabel(r'\(S_r\)', fontsize=FONTSIZE_LABEL)
+    axes[0].set_title(r'Simulator Grasp Evaluation', fontsize=FONTSIZE_TITLE)
+    # axes[0].legend(loc='lower right', fontsize=FONTSIZE_LABEL - 1)
+    axes[0].set_ylim(0, 1.1)
+    axes[0].set_yticks(np.linspace(0, 1, 6))
+    axes[0].tick_params(axis='both', labelsize=FONTSIZE_LABEL)
+    axes[0].grid(False)
+    axes[0].spines['top'].set_visible(False)
+    axes[0].spines['right'].set_visible(False)
+
+    # === Subplot 2: Object Grasp Ratio ===
+    for i, directory in enumerate(directories):
+        labels, _, obj_ratio = load_experiment_metrics(directory)
+        if labels:
+            sorted_data = sorted(zip(labels, obj_ratio), key=lambda x: x[0])
+            labels_sorted, obj_ratio_sorted = map(list, zip(*sorted_data))
+            axes[1].plot(labels_sorted, obj_ratio_sorted, marker=markers[i], color=colors[i],
+                         linestyle='-', label=plot_labels[i], linewidth=LINEWIDTH)
+    axes[1].set_xlabel(r'Epochs', fontsize=FONTSIZE_LABEL)
+    axes[1].set_ylabel(r'\(O_r\)', fontsize=FONTSIZE_LABEL)
+    # axes[1].set_title(r'Simulator Object Grasp Ratio', fontsize=FONTSIZE_TITLE)
+    axes[1].set_ylim(0, 1.1)
+    axes[1].set_yticks(np.linspace(0, 1, 6))
+    axes[1].tick_params(axis='both', labelsize=FONTSIZE_LABEL)
+    axes[1].grid(False)
+    axes[1].spines['top'].set_visible(False)
+    axes[1].spines['right'].set_visible(False)
+
+    # Format x-axis with scientific notation
+    # for ax in axes:
+    #     ax.xaxis.set_major_formatter(ScalarFormatter(useMathText=True))
+    #     ax.ticklabel_format(axis='x', style='sci', scilimits=(4, 4))
+    plt.legend(title="Model", bbox_to_anchor=(0.5, -0.28), loc='upper center', ncol=3, fontsize=FONTSIZE_LABEL, title_fontsize=FONTSIZE_LABEL)
+    plt.tight_layout(pad=1.5)
+    plt.savefig(OUT_FILE)
+    print(f"Saved combined plot to: {OUT_FILE}")
+    plt.close()
+plot_all_metrics(directories)

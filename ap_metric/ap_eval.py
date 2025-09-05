@@ -240,7 +240,7 @@ if __name__ == "__main__":
         if FLAGS.debug:
             scene_ids=[100]
         else:
-            scene_ids = list(range(160, 190)) # eval novel scenes
+            scene_ids = list(range(100, 130)) # eval novel scenes
         evaluate(FLAGS.dataset_root, RESULTS_DIR,EVAL_SPLIT, scene_ids )
     else:
         print('inference or evaluation')

@@ -1,0 +1,53 @@
+2025-07-22 11:21:30,051 [INFO]: CUDA is available! 🎉
+2025-07-22 11:21:30,107 [ERROR]: /home/raphael/miniconda3/envs/contact_former/lib/python3.10/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+2025-07-22 11:21:31,042 [INFO]: CUDA Device Name: NVIDIA GeForce RTX 3090
+2025-07-22 11:21:31,042 [INFO]: CUDA Device Count: 6
+2025-07-22 11:21:31,042 [INFO]: Device name:
+2025-07-22 11:21:31,043 [INFO]: NVIDIA GeForce RTX 3090
+2025-07-22 11:21:31,043 [INFO]: CUDA version:
+2025-07-22 11:21:31,043 [INFO]: 12.4
+2025-07-22 11:21:31,043 [INFO]: Using TFContactGraspNetInferenceWrapper from tf_cgn_wrapper
+2025-07-22 11:21:31,043 [INFO]: Model OriginalContactGraspNet not found in /home/raphael/thesis/thesis_experiments/models
+2025-07-22 11:21:31,043 [INFO]: compile time: Apr  1 2025 07:26:13 Version 0.2.9.dev2
+2025-07-22 11:21:31,044 [INFO]: Placing scene objects with SEED 22
+2025-07-22 11:21:31,046 [INFO]: Workspace corners in camera frame:
+2025-07-22 11:21:31,046 [INFO]: [[[ 0.47721361]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[-0.49569107]
+  [-0.06011415]
+  [ 0.65026847]]
+
+ [[ 0.40908813]
+  [ 0.48098892]
+  [ 0.65022595]]
+
+ [[-0.42777849]
+  [ 0.48098892]
+  [ 0.65022595]]]
+2025-07-22 11:21:31,397 [INFO]: <KeysViewHDF5 ['faces', 'vertices']>
+2025-07-22 11:21:31,401 [INFO]: OBJECT INERTIA:
+2025-07-22 11:21:31,402 [INFO]: [[ 6.76524173e-03 -3.75084937e-07 -1.80931977e-07]
+ [-3.75084937e-07  6.76542940e-03  1.14229931e-06]
+ [-1.80931977e-07  1.14229931e-06  1.01903165e-02]]
+2025-07-22 11:21:31,415 [INFO]: attributes
+2025-07-22 11:21:31,415 [INFO]: {}
+2025-07-22 11:21:31,415 [INFO]: 
+=== Scene Object Placement Log ===
+2025-07-22 11:21:31,415 [INFO]: Object:     obj_cube2
+2025-07-22 11:21:31,415 [INFO]:   Index:      836
+2025-07-22 11:21:31,415 [INFO]:   Position:   [-0.01589157  0.21785603  0.73613327]
+2025-07-22 11:21:31,415 [INFO]:   Rotation:   [0, 0, 0]
+2025-07-22 11:21:31,415 [INFO]:   Translation:[-0.00665284  0.00741865  0.0858648 ]
+2025-07-22 11:21:31,415 [INFO]:   Scaling:    0.3
+2025-07-22 11:21:31,415 [INFO]:   Mass:       0.0450
+2025-07-22 11:21:31,415 [INFO]:   Inertia:    [[0.006765241734683514, -3.750849373318488e-07, -1.8093197695634444e-07], [-3.750849373318488e-07, 0.006765429396182299, 1.1422993111409596e-06], [-1.8093197695634444e-07, 1.1422993111409596e-06, 0.01019031647592783]]
+2025-07-22 11:21:31,415 [INFO]: -----------------------------------
+2025-07-22 11:21:38,477 [ERROR]: Traceback (most recent call last):
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 298, in <module>
+    pick_drop()
+  File "/home/raphael/thesis/thesis_experiments/pick_drop/pick_drop.py", line 223, in pick_drop
+    image, depth, points = bot.getImageDepthPcl("topCamera")
+KeyboardInterrupt

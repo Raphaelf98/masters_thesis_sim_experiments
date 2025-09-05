@@ -1,0 +1,12 @@
+Method,Task,SR,SR_std,OR,OR_std,s,s_std
+GSNet,Grasp and Shake,0.5917,0.1087,0.437,0.0111,0.0117,0.0063
+
+CGN,Grasp and Shake,0.38,0.041,0.5626,0.034,0.0205,0.0093
+
+O-CGN,Grasp and Shake,0.735,0.08,0.99,0.02,0.0299,0.0067
+
+CF,Grasp and Shake,0.7233,0.0665,0.0422,0.001,0.0328,0.0066
+
+CF+SSLoss,Grasp and Shake,0.3583,0.0762,0.1621,0.0214,0.0137,0.0069
+
+CGN+SSLoss,Grasp and Shake,0.14,0.0663,0.62,0.0748,0.0036,0.0028

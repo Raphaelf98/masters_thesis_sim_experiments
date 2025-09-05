@@ -227,7 +227,6 @@ def pick_drop():
             C.addFrame('pcl', 'topCamera').setPointCloud(pcloud, [255,0,0])
             
             C.view(VISUALIZE_VIEW)
-
             path, back_path = None, None
             found_valid_paths = False
             for _ in range(CONFIG['EXPERIMENT']['max_inference_attempts']):
